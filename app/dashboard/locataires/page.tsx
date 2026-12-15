@@ -50,7 +50,7 @@ export default async function LocatairesPage() {
                 <td className="px-4 py-3 text-ink/70">{t.email || "—"} {t.phone ? `· ${t.phone}` : ""}</td>
                 <td className="px-4 py-3 text-ink/70">{t.active_leases > 0 ? "Oui" : "Non"}</td>
                 <td className="px-4 py-3">
-                  <a href={`/portail/locataire/${t.portal_token}`} className="text-forest-700 text-xs font-medium hover:underline" target="_blank">
+                  <a href={`/portail/locataire/${t.portal_token}`} className="text-forest-700 text-xs font-medium hover:underline">
                     Ouvrir →
                   </a>
                 </td>

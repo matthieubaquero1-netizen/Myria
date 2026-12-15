@@ -51,7 +51,7 @@ export default async function ProprietairesPage() {
                 <td className="px-4 py-3 text-ink/70">{o.email || "—"} {o.phone ? `· ${o.phone}` : ""}</td>
                 <td className="px-4 py-3 text-ink/70">{o.properties_count}</td>
                 <td className="px-4 py-3">
-                  <a href={`/portail/proprietaire/${o.portal_token}`} className="text-forest-700 text-xs font-medium hover:underline" target="_blank">
+                  <a href={`/portail/proprietaire/${o.portal_token}`} className="text-forest-700 text-xs font-medium hover:underline">
                     Ouvrir →
                   </a>
                 </td>
