@@ -1,0 +1,127 @@
+import { getSession } from "@/lib/auth";
+import { query } from "@/lib/db";
+import { createMandate } from "@/lib/actions";
+
+const STAGE_LABEL: Record<string, string> = {
+  prospection: "Prospection",
+  mandat: "Mandat signé",
+  visites: "En visites",
+  offre: "Offre en cours",
+  vendu: "Vendu",
+};
+
+export default async function MandatsPage() {
+  const session = await getSession();
+  const agencyId = session!.agencyId;
+  const isCommercial = session!.role === "commercial_transaction";
+
+  const mandates = isCommercial
+    ? await query<any>(
+        `SELECT m.*, o.full_name as owner_name
+         FROM sale_mandates m
+         LEFT JOIN owners o ON o.id = m.owner_id
+         WHERE m.agency_id = $1 AND m.agent_id = $2 ORDER BY m.created_at DESC`,
+        [agencyId, session!.userId]
+      )
+    : await query<any>(
+        `SELECT m.*, o.full_name as owner_name, u.full_name as agent_name
+         FROM sale_mandates m
+         LEFT JOIN owners o ON o.id = m.owner_id
+         LEFT JOIN users u ON u.id = m.agent_id
+         WHERE m.agency_id = $1 ORDER BY m.created_at DESC`,
+        [agencyId]
+      );
+  const owners = await query<any>("SELECT id, full_name FROM owners WHERE agency_id = $1 ORDER BY full_name", [
+    agencyId,
+  ]);
+  const agents = isCommercial
+    ? []
+    : await query<any>(
+        "SELECT id, full_name FROM users WHERE agency_id = $1 AND role = 'commercial_transaction' AND status = 'actif' ORDER BY full_name",
+        [agencyId]
+      );
+
+  return (
+    <div>
+      <h1 className="text-2xl font-semibold text-white mb-1">Biens à vendre</h1>
+      <p className="text-white/75 mb-6">{mandates.length} mandat(s) de vente.</p>
+
+      <div className="mb-8 pb-8 border-b border-white/12" id="ajouter">
+        <h2 className="text-sm font-semibold text-white/90 mb-4">Ajouter un mandat</h2>
+        <form action={createMandate} className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <input name="label" placeholder="Libellé (ex. T3 vue mer)" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+          <select name="type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+            <option value="appartement">Appartement</option>
+            <option value="maison">Maison</option>
+            <option value="terrain">Terrain</option>
+            <option value="local">Local commercial</option>
+          </select>
+          <select name="mandate_type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+            <option value="simple">Mandat simple</option>
+            <option value="exclusif">Mandat exclusif</option>
+          </select>
+          <input name="address" placeholder="Adresse" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+          <input name="city" placeholder="Ville" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+          <input name="price" type="number" placeholder="Prix (€)" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+          <input name="commission_pct" type="number" step="0.1" defaultValue={4} placeholder="Commission (%)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+          <select name="owner_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+            <option value="">— Propriétaire —</option>
+            {owners.map((o: any) => (
+              <option key={o.id} value={o.id}>{o.full_name}</option>
+            ))}
+          </select>
+          {!isCommercial && (
+            <select name="agent_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">Sans commercial (géré par vous)</option>
+              {agents.map((a: any) => (
+                <option key={a.id} value={a.id}>{a.full_name}</option>
+              ))}
+            </select>
+          )}
+          <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
+            Ajouter le mandat
+          </button>
+        </form>
+      </div>
+
+      <div className="glass-card-light rounded-lg overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="text-ink/70">
+            <tr>
+              <th className="text-left px-4 py-2 font-medium">Bien</th>
+              <th className="text-left px-4 py-2 font-medium">Adresse</th>
+              <th className="text-left px-4 py-2 font-medium">Propriétaire</th>
+              <th className="text-left px-4 py-2 font-medium">Prix</th>
+              <th className="text-left px-4 py-2 font-medium">Mandat</th>
+              {!isCommercial && <th className="text-left px-4 py-2 font-medium">Commercial</th>}
+              <th className="text-left px-4 py-2 font-medium">Étape</th>
+            </tr>
+          </thead>
+          <tbody>
+            {mandates.map((m: any) => (
+              <tr key={m.id} className="border-t border-forest-50">
+                <td className="px-4 py-3">
+                  {m.label} <span className="text-ink/50">· {m.type}</span>
+                  {m.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 align-middle">DEMO</span>}
+                </td>
+                <td className="px-4 py-3 text-ink/70">{m.address}{m.city ? `, ${m.city}` : ""}</td>
+                <td className="px-4 py-3 text-ink/70">{m.owner_name || "—"}</td>
+                <td className="px-4 py-3 text-ink/70">{Number(m.price).toLocaleString("fr-FR")} €</td>
+                <td className="px-4 py-3 text-ink/70">{m.mandate_type === "exclusif" ? "Exclusif" : "Simple"}</td>
+                {!isCommercial && <td className="px-4 py-3 text-ink/70">{m.agent_name || "—"}</td>}
+                <td className="px-4 py-3">
+                  <span className="px-2 py-1 rounded-full text-xs font-medium bg-forest-50 text-forest-700">
+                    {STAGE_LABEL[m.stage]}
+                  </span>
+                </td>
+              </tr>
+            ))}
+            {mandates.length === 0 && (
+              <tr><td colSpan={isCommercial ? 6 : 7} className="px-4 py-6 text-center text-ink/50">Aucun mandat pour l'instant.</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

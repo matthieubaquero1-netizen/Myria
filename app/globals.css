@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fcfaf5;
+  --foreground: #16140f;
+
+  /* Myria palette v2 — même identité (forêt/émeraude/or), rendue beaucoup plus vive et lumineuse */
+  --color-ink: #16140f;
+  --color-cream: #fcfaf5;
+  --color-cream-dark: #f1ead8;
+  --color-forest-50: #eaf5ec;
+  --color-forest-100: #c9e8d1;
+  --color-forest-300: #5fbd7c;
+  --color-forest-500: #159952;
+  --color-forest-700: #0e5c38;
+  --color-forest-900: #092417;
+  --color-emerald-400: #2fe39b;
+  --color-emerald-500: #16d696;
+  --color-amber-100: #fff2cf;
+  --color-amber-400: #ffc233;
+  --color-amber-500: #ffb000;
+  --color-amber-600: #d98f00;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--color-ink);
+  --color-cream: var(--color-cream);
+  --color-cream-dark: var(--color-cream-dark);
+  --color-forest-50: var(--color-forest-50);
+  --color-forest-100: var(--color-forest-100);
+  --color-forest-300: var(--color-forest-300);
+  --color-forest-500: var(--color-forest-500);
+  --color-forest-700: var(--color-forest-700);
+  --color-forest-900: var(--color-forest-900);
+  --color-emerald-400: var(--color-emerald-400);
+  --color-emerald-500: var(--color-emerald-500);
+  --color-amber-100: var(--color-amber-100);
+  --color-amber-400: var(--color-amber-400);
+  --color-amber-500: var(--color-amber-500);
+  --color-amber-600: var(--color-amber-600);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------- */
+/* Fond immersif — dégradé forêt profond avec halos émeraude/or      */
+/* ---------------------------------------------------------------- */
+.app-gradient-bg {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(255, 178, 10, 0.26), transparent 42%),
+    radial-gradient(circle at 92% 12%, rgba(47, 227, 155, 0.30), transparent 48%),
+    radial-gradient(circle at 60% 85%, rgba(22, 214, 150, 0.22), transparent 55%),
+    radial-gradient(circle at 15% 95%, rgba(255, 178, 10, 0.12), transparent 50%),
+    linear-gradient(150deg, #071d13 0%, #0e5c38 42%, #159952 78%, #0e5c38 100%);
+  background-attachment: fixed;
+  background-size: 140% 140%;
+}
+
+/* ---------------------------------------------------------------- */
+/* "Liquid Glass" — verre épais, bombé, lumineux, réactif au survol  */
+/* ---------------------------------------------------------------- */
+.glass-card {
+  position: relative;
+  background:
+    radial-gradient(120% 140% at 15% 0%, rgba(255, 255, 255, 0.34), transparent 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow:
+    0 10px 36px rgba(7, 29, 19, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.28) 0%, transparent 38%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 16px 44px rgba(7, 29, 19, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Surface claire — devenue légère et plate : pour les formulaires/tableaux intégrés
+   directement à la page, plus pour un "bloc massif" imbriqué. Garde juste assez de
+   présence pour rester lisible sur le fond vert. */
+.glass-card-light {
+  position: relative;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 2px rgba(7, 29, 19, 0.06);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.glass-card-light:hover {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+/* Variante "émeraude" — pour les surfaces à mettre en avant (CA, montants clés) */
+.glass-emerald {
+  position: relative;
+  background:
+    radial-gradient(120% 140% at 15% 0%, rgba(47, 227, 155, 0.45), transparent 55%),
+    linear-gradient(160deg, rgba(22, 214, 150, 0.30), rgba(14, 92, 56, 0.25));
+  border: 1px solid rgba(47, 227, 155, 0.45);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow:
+    0 10px 36px rgba(7, 29, 19, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease;
+}
+.glass-emerald::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+.glass-emerald:hover { transform: translateY(-2px); }
+
+/* Variante "fumée" — surfaces secondaires, discrètes */
+.glass-smoke {
+  position: relative;
+  background: linear-gradient(160deg, rgba(9, 36, 23, 0.55), rgba(9, 36, 23, 0.30));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-sidebar {
+  position: relative;
+  background: linear-gradient(160deg, rgba(9, 36, 23, 0.72), rgba(9, 36, 23, 0.46));
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Pilules / boutons compacts en verre */
+.glass-pill {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------------------------------------------------------------- */
+/* Micro-interactions globales — lentille liquide au survol / clic   */
+/* ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  button, a {
+    transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+  /* Boutons pleins (bg-amber-*, bg-forest-*) : légère dilatation + lueur au survol */
+  button.bg-amber-500:hover,
+  a.bg-amber-500:hover,
+  button.bg-forest-700:hover,
+  a.bg-forest-700:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 6px 18px rgba(255, 176, 0, 0.35);
+  }
+  button.bg-forest-700:hover, a.bg-forest-700:hover {
+    box-shadow: 0 6px 18px rgba(14, 92, 56, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card, .glass-card-light, .glass-emerald, .glass-pill, button, a {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Design system — champs natifs, tableaux, badges, scrollbar        */
+/* Un seul calque global : tous les formulaires/tableaux existants   */
+/* héritent du même look sans réécrire chaque page.                  */
+/* ---------------------------------------------------------------- */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="search"],
+input:not([type]),
+textarea,
+select {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(14, 92, 56, 0.16);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 1px 2px rgba(9, 36, 23, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(22, 20, 15, 0.42);
+}
+
+input:hover, textarea:hover, select:hover {
+  border-color: rgba(14, 92, 56, 0.3);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--color-emerald-500);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(22, 214, 150, 0.22);
+}
+
+/* Les selects dans un contexte sombre (sidebar, header) restent lisibles */
+.glass-card select, .glass-card input, .glass-card textarea,
+.glass-emerald select, .glass-emerald input, .glass-emerald textarea,
+.glass-sidebar select, .glass-sidebar input {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230e5c38' stroke-width='2'%3E%3Cpath d='M5 7l5 6 5-6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 1rem;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+select:disabled, input:disabled, textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(22, 20, 15, 0.68);
+}
+.glass-card label, .glass-emerald label, .glass-sidebar label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Tableaux CRM — en-têtes sobres, lignes aérées, hover net */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.875rem;
+}
+thead th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.glass-card-light thead th, .bg-white thead th {
+  color: rgba(22, 20, 15, 0.5);
+  border-bottom-color: rgba(14, 92, 56, 0.12);
+}
+tbody td {
+  padding: 0.65rem 0.9rem;
+  vertical-align: middle;
+}
+tbody tr {
+  transition: background 0.15s ease;
+}
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.glass-card-light tbody tr:hover, .bg-white tbody tr:hover {
+  background: rgba(14, 92, 56, 0.045);
+}
+
+/* Badges de statut — surface douce + liseré, jamais criard */
+.badge, [class*="rounded-full"][class*="text-xs"] {
+  letter-spacing: 0.01em;
+}
+
+/* Scrollbar discrète, cohérente avec l'identité verre */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(47, 227, 155, 0.4) transparent;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(47, 227, 155, 0.35);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(47, 227, 155, 0.55); }
+
+/* États vides — toujours une direction artistique, jamais un bloc nu */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------------------------------------------------------- */
+/* Finition "SaaS premium" — moins de cadres massifs, angles plus    */
+/* sobres. Le verre dense reste réservé à la nav et aux widgets de   */
+/* mise en avant (.glass-card, .glass-emerald) ; .glass-card-light,  */
+/* devenu une simple surface, suit maintenant ce rayon plus discret. */
+/* ---------------------------------------------------------------- */
+.rounded-2xl { border-radius: 0.85rem; }
+.rounded-3xl { border-radius: 1.1rem; }
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"],
+input[type="date"], input[type="tel"], input[type="search"], input:not([type]),
+textarea, select {
+  border-radius: 0.5rem;
+}
+
+/* Supprime l'effet "carte dans la carte" : un .glass-card-light posé dans un
+   .glass-card ou .glass-emerald n'a plus besoin de son propre fond/bordure. */
+.glass-card .glass-card-light, .glass-emerald .glass-card-light {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
