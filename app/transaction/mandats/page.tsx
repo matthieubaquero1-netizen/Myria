@@ -1,6 +1,6 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
-import { createMandate } from "@/lib/actions";
+import { createMandate, updateMandateCommission } from "@/lib/actions";
 
 const STAGE_LABEL: Record<string, string> = {
   prospection: "Prospection",
@@ -41,10 +41,28 @@ export default async function MandatsPage() {
         [agencyId]
       );
 
+  const caRealise = mandates
+    .filter((m: any) => m.stage === "vendu")
+    .reduce((sum: number, m: any) => sum + Number(m.price) * (Number(m.commission_pct) / 100), 0);
+  const caPotentiel = mandates
+    .filter((m: any) => m.stage !== "vendu")
+    .reduce((sum: number, m: any) => sum + Number(m.price) * (Number(m.commission_pct) / 100), 0);
+
   return (
     <div>
       <h1 className="text-2xl font-semibold text-white mb-1">Biens à vendre</h1>
       <p className="text-white/75 mb-6">{mandates.length} mandat(s) de vente.</p>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        <div className="glass-emerald rounded-2xl p-5">
+          <p className="text-xs text-white/70 mb-1">Chiffre d'affaires réalisé (ventes conclues)</p>
+          <p className="text-2xl font-bold text-white">{caRealise.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
+        </div>
+        <div className="glass-card-light rounded-2xl p-5">
+          <p className="text-xs text-ink/60 mb-1">Chiffre d'affaires potentiel (mandats en cours)</p>
+          <p className="text-2xl font-bold text-ink">{caPotentiel.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
+        </div>
+      </div>
 
       <div className="mb-8 pb-8 border-b border-white/12" id="ajouter">
         <h2 className="text-sm font-semibold text-white/90 mb-4">Ajouter un mandat</h2>
@@ -95,6 +113,8 @@ export default async function MandatsPage() {
               <th className="text-left px-4 py-2 font-medium">Mandat</th>
               {!isCommercial && <th className="text-left px-4 py-2 font-medium">Commercial</th>}
               <th className="text-left px-4 py-2 font-medium">Étape</th>
+              <th className="text-left px-4 py-2 font-medium">Commission</th>
+              <th className="text-left px-4 py-2 font-medium">CA</th>
             </tr>
           </thead>
           <tbody>
@@ -114,10 +134,32 @@ export default async function MandatsPage() {
                     {STAGE_LABEL[m.stage]}
                   </span>
                 </td>
+                <td className="px-4 py-3">
+                  <form action={updateMandateCommission} className="flex items-center gap-1">
+                    <input type="hidden" name="id" value={m.id} />
+                    <input
+                      name="commission_pct"
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      max="100"
+                      defaultValue={Number(m.commission_pct)}
+                      className="w-16 rounded-lg border border-forest-100 px-2 py-1 text-sm"
+                    />
+                    <span className="text-ink/50 text-xs">%</span>
+                    <button type="submit" className="text-xs text-forest-700 font-medium hover:underline" title="Mettre à jour">
+                      OK
+                    </button>
+                  </form>
+                </td>
+                <td className={`px-4 py-3 font-medium ${m.stage === "vendu" ? "text-forest-700" : "text-ink/50"}`}>
+                  {(Number(m.price) * (Number(m.commission_pct) / 100)).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
+                  {m.stage === "vendu" && <span className="ml-1 text-[0.65rem] text-forest-500">(encaissé)</span>}
+                </td>
               </tr>
             ))}
             {mandates.length === 0 && (
-              <tr><td colSpan={isCommercial ? 6 : 7} className="px-4 py-6 text-center text-ink/50">Aucun mandat pour l'instant.</td></tr>
+              <tr><td colSpan={isCommercial ? 8 : 9} className="px-4 py-6 text-center text-ink/50">Aucun mandat pour l'instant.</td></tr>
             )}
           </tbody>
         </table>

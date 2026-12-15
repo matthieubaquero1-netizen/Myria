@@ -1,5 +1,6 @@
 import { query, queryOne } from "@/lib/db";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 
 export default async function OwnerPortal({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
@@ -17,26 +18,35 @@ export default async function OwnerPortal({ params }: { params: Promise<{ token:
   );
 
   return (
-    <div className="min-h-screen bg-cream px-6 py-10">
+    <div className="min-h-screen app-gradient-bg px-6 py-8">
       <div className="max-w-3xl mx-auto">
-        <p className="text-sm text-forest-700 font-semibold mb-1">Espace propriétaire</p>
-        <h1 className="text-2xl font-semibold text-ink mb-8">Bonjour {owner.full_name}</h1>
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-6 transition"
+        >
+          <span aria-hidden="true">←</span> Retour au CRM
+        </Link>
 
-        <h2 className="text-sm font-semibold text-ink/70 uppercase tracking-wide mb-3">Vos biens</h2>
-        <div className="grid gap-3 mb-10">
+        <div className="glass-card rounded-3xl p-8 mb-6">
+          <p className="text-white/70 text-sm mb-1">Espace propriétaire</p>
+          <h1 className="text-3xl font-bold text-white">Bonjour {owner.full_name}</h1>
+        </div>
+
+        <h2 className="text-sm font-semibold text-white/85 mb-3">Vos biens</h2>
+        <div className="grid gap-3 mb-6">
           {properties.map((p) => (
-            <div key={p.id} className="bg-white rounded-xl border border-forest-100 p-4">
+            <div key={p.id} className="glass-card-light rounded-2xl p-4">
               <p className="font-medium text-ink">{p.label}</p>
               <p className="text-sm text-ink/60">{p.address}{p.city ? `, ${p.city}` : ""}</p>
             </div>
           ))}
-          {properties.length === 0 && <p className="text-ink/50 text-sm">Aucun bien enregistré.</p>}
+          {properties.length === 0 && <p className="text-white/60 text-sm">Aucun bien enregistré.</p>}
         </div>
 
-        <h2 className="text-sm font-semibold text-ink/70 uppercase tracking-wide mb-3">Derniers encaissements</h2>
-        <div className="bg-white rounded-xl border border-forest-100 overflow-hidden">
+        <h2 className="text-sm font-semibold text-white/85 mb-3">Derniers encaissements</h2>
+        <div className="glass-card-light rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-forest-50 text-ink/70">
+            <thead className="text-ink/70">
               <tr>
                 <th className="text-left px-4 py-2 font-medium">Période</th>
                 <th className="text-left px-4 py-2 font-medium">Bien</th>

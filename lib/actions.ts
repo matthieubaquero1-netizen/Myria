@@ -417,6 +417,27 @@ export async function createMandate(formData: FormData) {
   revalidatePath("/transaction");
 }
 
+export async function updateMandateCommission(formData: FormData) {
+  const session = await requireAgency();
+  const id = Number(formData.get("id"));
+  const commissionPct = Number(formData.get("commission_pct"));
+  if (!Number.isFinite(commissionPct) || commissionPct < 0 || commissionPct > 100) return;
+  if (session.role === "commercial_transaction") {
+    await query(
+      "UPDATE sale_mandates SET commission_pct = $1 WHERE id = $2 AND agency_id = $3 AND agent_id = $4",
+      [commissionPct, id, session.agencyId, session.userId]
+    );
+  } else {
+    await query("UPDATE sale_mandates SET commission_pct = $1 WHERE id = $2 AND agency_id = $3", [
+      commissionPct,
+      id,
+      session.agencyId,
+    ]);
+  }
+  revalidatePath("/transaction/mandats");
+  revalidatePath("/transaction");
+}
+
 export async function updateMandateStage(formData: FormData) {
   const session = await requireAgency();
   const id = Number(formData.get("id"));

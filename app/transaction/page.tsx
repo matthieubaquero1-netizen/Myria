@@ -64,10 +64,16 @@ export default async function TransactionDashboard() {
               <p className="text-xl font-semibold text-amber-400">{monCA.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
             </div>
           ) : (
-            <div>
-              <p className="text-xs text-white/60 mb-1">Volume en cours</p>
-              <p className="text-xl font-semibold text-white">{volumeEnCours.toLocaleString("fr-FR")} €</p>
-            </div>
+            <>
+              <div>
+                <p className="text-xs text-white/60 mb-1">Chiffre d'affaires agence (ventes conclues)</p>
+                <p className="text-xl font-semibold text-amber-400">{monCA.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
+              </div>
+              <div>
+                <p className="text-xs text-white/60 mb-1">Volume en cours</p>
+                <p className="text-xl font-semibold text-white">{volumeEnCours.toLocaleString("fr-FR")} €</p>
+              </div>
+            </>
           )}
           <div>
             <p className="text-xs text-white/60 mb-1">Acheteurs</p>
