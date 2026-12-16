@@ -23,6 +23,7 @@ export const POLES: Pole[] = [
     homeHref: "/dashboard/biens",
     matches: (p) => LOCATION_PATHS.includes(p),
     sections: [
+      { label: "Pilotage", items: [{ href: "/dashboard/agenda", label: "Agenda partagé" }] },
       { label: "Portefeuille", items: [{ href: "/dashboard/biens", label: "Biens" }] },
       {
         label: "Contacts",
@@ -50,9 +51,14 @@ export const POLES: Pole[] = [
     key: "gestion",
     label: "Gestion",
     homeHref: "/dashboard",
-    matches: (p) => p === "/dashboard" || p === "/dashboard/baux" || p === "/dashboard/quittances" || p === "/dashboard/exploitation",
+    matches: (p) =>
+      p === "/dashboard" ||
+      p === "/dashboard/baux" ||
+      p === "/dashboard/quittances" ||
+      p === "/dashboard/exploitation" ||
+      p === "/dashboard/agenda",
     sections: [
-      { label: "Pilotage", items: [{ href: "/dashboard", label: "Mon cockpit" }] },
+      { label: "Pilotage", items: [{ href: "/dashboard", label: "Mon cockpit" }, { href: "/dashboard/agenda", label: "Agenda partagé" }] },
       {
         label: "Location & finance",
         items: [
@@ -82,7 +88,7 @@ export const POLES: Pole[] = [
     homeHref: "/transaction",
     matches: (p) => p.startsWith("/transaction"),
     sections: [
-      { label: "Pilotage", items: [{ href: "/transaction", label: "Pipeline" }] },
+      { label: "Pilotage", items: [{ href: "/transaction", label: "Pipeline" }, { href: "/transaction/agenda", label: "Agenda partagé" }] },
       {
         label: "Biens",
         items: [

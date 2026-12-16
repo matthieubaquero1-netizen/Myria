@@ -312,6 +312,58 @@ export async function updateLeaseFees(formData: FormData) {
   revalidatePath("/dashboard");
 }
 
+// ---------- AGENDA PARTAGÉ ----------
+// Un seul calendrier par agence : tout le monde (admin, commercial location,
+// commercial transaction, gestion) voit et peut y ajouter des événements.
+
+export async function createAgendaEvent(formData: FormData) {
+  const session = await requireAgency();
+  const title = String(formData.get("title") || "").trim();
+  const startDate = String(formData.get("start_date") || "");
+  if (!title || !startDate) return;
+
+  const allDay = formData.get("all_day") === "on";
+  const startTime = String(formData.get("start_time") || "09:00");
+  const startAt = allDay ? `${startDate}T00:00:00` : `${startDate}T${startTime}:00`;
+
+  const endDate = String(formData.get("end_date") || "") || startDate;
+  const endTime = String(formData.get("end_time") || "");
+  const endAt = !allDay && endTime ? `${endDate}T${endTime}:00` : null;
+
+  await query(
+    `INSERT INTO agenda_events (agency_id, title, description, category, start_at, end_at, all_day, created_by, created_by_name)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+    [
+      session.agencyId,
+      title,
+      String(formData.get("description") || "").trim() || null,
+      String(formData.get("category") || "autre"),
+      startAt,
+      endAt,
+      allDay,
+      session.userId,
+      session.fullName,
+    ]
+  );
+  revalidatePath("/dashboard/agenda");
+  revalidatePath("/transaction/agenda");
+}
+
+export async function deleteAgendaEvent(formData: FormData) {
+  const session = await requireAgency();
+  const id = Number(formData.get("id"));
+  const ev = await queryOne<any>("SELECT created_by FROM agenda_events WHERE id = $1 AND agency_id = $2", [
+    id,
+    session.agencyId,
+  ]);
+  if (!ev) return;
+  // Seul l'auteur de l'événement ou l'admin peut le supprimer.
+  if (session.role !== "admin" && ev.created_by !== session.userId) return;
+  await query("DELETE FROM agenda_events WHERE id = $1 AND agency_id = $2", [id, session.agencyId]);
+  revalidatePath("/dashboard/agenda");
+  revalidatePath("/transaction/agenda");
+}
+
 export async function terminateLease(formData: FormData) {
   const session = await requireAgency();
   const id = Number(formData.get("id"));

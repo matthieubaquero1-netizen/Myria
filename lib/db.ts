@@ -248,6 +248,23 @@ ALTER TABLE agencies ADD COLUMN IF NOT EXISTS demo_loaded_at TIMESTAMPTZ;
 -- et gestion (% des loyers encaissés, configurable par bail).
 ALTER TABLE leases ADD COLUMN IF NOT EXISTS location_fee DOUBLE PRECISION NOT NULL DEFAULT 0;
 ALTER TABLE leases ADD COLUMN IF NOT EXISTS gestion_fee_pct DOUBLE PRECISION NOT NULL DEFAULT 8;
+
+-- Agenda partagé : un seul calendrier par agence, visible par tous les profils
+-- (admin, commercial location, commercial transaction, gestion).
+CREATE TABLE IF NOT EXISTS agenda_events (
+  id SERIAL PRIMARY KEY,
+  agency_id INTEGER NOT NULL REFERENCES agencies(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT,
+  category TEXT NOT NULL DEFAULT 'autre',
+  start_at TIMESTAMPTZ NOT NULL,
+  end_at TIMESTAMPTZ,
+  all_day BOOLEAN NOT NULL DEFAULT false,
+  created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_by_name TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_agenda_events_agency_start ON agenda_events(agency_id, start_at);
 `;
 
 let initPromise: Promise<void> | null = null;
