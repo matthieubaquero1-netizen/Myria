@@ -144,7 +144,30 @@ export default async function DashboardHome() {
 
   const occupancy = propertiesCount > 0 ? Math.round((rentedCount / propertiesCount) * 100) : 0;
 
-  const caAgenceHT = monthlyRent * 0.08; // honoraires de gestion estimés à 8% des loyers+charges encaissés
+  // --- Chiffre d'affaires réel par métier (Transaction / Location / Gestion) ---
+  const caTransaction = Number(
+    (
+      await queryOne<any>(
+        "SELECT COALESCE(SUM(price * commission_pct / 100), 0) as t FROM sale_mandates WHERE agency_id = $1 AND stage = 'vendu'",
+        [agencyId]
+      )
+    )?.t ?? 0
+  );
+  const caLocation = Number(
+    (await queryOne<any>("SELECT COALESCE(SUM(location_fee), 0) as t FROM leases WHERE agency_id = $1", [agencyId]))
+      ?.t ?? 0
+  );
+  const caGestion = Number(
+    (
+      await queryOne<any>(
+        `SELECT COALESCE(SUM(r.total_amount * l.gestion_fee_pct / 100), 0) as t
+         FROM receipts r JOIN leases l ON l.id = r.lease_id
+         WHERE r.agency_id = $1 AND r.status = 'payee'`,
+        [agencyId]
+      )
+    )?.t ?? 0
+  );
+  const caAgenceHT = caTransaction + caLocation + caGestion;
 
   const radius = 54;
   const circumference = 2 * Math.PI * radius;
@@ -244,19 +267,42 @@ export default async function DashboardHome() {
         </p>
       </div>
 
+      <h2 className="text-sm font-semibold text-white/85 mb-3">Chiffre d'affaires du groupe — par métier</h2>
+      <div className="grid md:grid-cols-4 gap-4 mb-8">
+        <div className="glass-emerald rounded-2xl p-6 flex flex-col justify-between">
+          <p className="text-sm text-white/70">Total agence HT</p>
+          <p className="text-4xl font-bold text-white mt-3">
+            {caAgenceHT.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
+          </p>
+          <p className="text-xs text-white/50 mt-2">Transaction + Location + Gestion, cumulé</p>
+        </div>
+        <Link href="/transaction/mandats" className="glass-card-light rounded-2xl p-5 hover:ring-2 hover:ring-forest-200 transition">
+          <p className="text-xs text-ink/60">Honoraires Transaction</p>
+          <p className="text-2xl font-semibold text-forest-700 mt-1">
+            {caTransaction.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
+          </p>
+          <p className="text-[10px] text-ink/40 mt-1">Commissions sur ventes conclues</p>
+        </Link>
+        <Link href="/dashboard/baux" className="glass-card-light rounded-2xl p-5 hover:ring-2 hover:ring-forest-200 transition">
+          <p className="text-xs text-ink/60">Honoraires Location</p>
+          <p className="text-2xl font-semibold text-forest-700 mt-1">
+            {caLocation.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
+          </p>
+          <p className="text-[10px] text-ink/40 mt-1">Frais de mise en location uniquement</p>
+        </Link>
+        <Link href="/dashboard/quittances" className="glass-card-light rounded-2xl p-5 hover:ring-2 hover:ring-forest-200 transition">
+          <p className="text-xs text-ink/60">Honoraires Gestion</p>
+          <p className="text-2xl font-semibold text-forest-700 mt-1">
+            {caGestion.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
+          </p>
+          <p className="text-[10px] text-ink/40 mt-1">% de gestion sur quittances encaissées</p>
+        </Link>
+      </div>
+
       <h2 className="text-sm font-semibold text-white/85 mb-3">Votre espace de travail</h2>
       <div className="grid md:grid-cols-3 gap-4 mb-4">
-        <div className="glass-emerald rounded-2xl p-6 flex flex-col justify-between md:row-span-2">
-          <p className="text-sm text-white/70">Chiffre d'affaires agence HT</p>
-          <div>
-            <p className="text-4xl font-bold text-white mt-3">
-              {caAgenceHT.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
-            </p>
-            <p className="text-xs text-white/50 mt-2">Honoraires de gestion estimés (8% des loyers+charges encaissés)</p>
-          </div>
-        </div>
-        <div className="glass-card-light rounded-2xl p-5">
-          <p className="text-xs text-ink/60">Loyers encaissés</p>
+        <div className="glass-card-light rounded-2xl p-5 md:col-span-1">
+          <p className="text-xs text-ink/60">Loyers encaissés / mois</p>
           <p className="text-2xl font-semibold text-forest-700 mt-1">{monthlyRent.toLocaleString("fr-FR")} €</p>
         </div>
         <div className="glass-card-light rounded-2xl p-5">

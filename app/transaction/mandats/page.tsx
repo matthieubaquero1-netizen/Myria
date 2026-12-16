@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { createMandate, updateMandateCommission } from "@/lib/actions";
+import Link from "next/link";
 
 const STAGE_LABEL: Record<string, string> = {
   prospection: "Prospection",
@@ -109,12 +110,12 @@ export default async function MandatsPage() {
               <th className="text-left px-4 py-2 font-medium">Bien</th>
               <th className="text-left px-4 py-2 font-medium">Adresse</th>
               <th className="text-left px-4 py-2 font-medium">Propriétaire</th>
-              <th className="text-left px-4 py-2 font-medium">Prix</th>
               <th className="text-left px-4 py-2 font-medium">Mandat</th>
               {!isCommercial && <th className="text-left px-4 py-2 font-medium">Commercial</th>}
               <th className="text-left px-4 py-2 font-medium">Étape</th>
-              <th className="text-left px-4 py-2 font-medium">Commission</th>
+              <th className="text-left px-4 py-2 font-medium">Prix / Commission</th>
               <th className="text-left px-4 py-2 font-medium">CA</th>
+              <th className="text-left px-4 py-2 font-medium"></th>
             </tr>
           </thead>
           <tbody>
@@ -126,7 +127,6 @@ export default async function MandatsPage() {
                 </td>
                 <td className="px-4 py-3 text-ink/70">{m.address}{m.city ? `, ${m.city}` : ""}</td>
                 <td className="px-4 py-3 text-ink/70">{m.owner_name || "—"}</td>
-                <td className="px-4 py-3 text-ink/70">{Number(m.price).toLocaleString("fr-FR")} €</td>
                 <td className="px-4 py-3 text-ink/70">{m.mandate_type === "exclusif" ? "Exclusif" : "Simple"}</td>
                 {!isCommercial && <td className="px-4 py-3 text-ink/70">{m.agent_name || "—"}</td>}
                 <td className="px-4 py-3">
@@ -135,8 +135,16 @@ export default async function MandatsPage() {
                   </span>
                 </td>
                 <td className="px-4 py-3">
-                  <form action={updateMandateCommission} className="flex items-center gap-1">
+                  <form action={updateMandateCommission} className="flex items-center gap-1 flex-wrap">
                     <input type="hidden" name="id" value={m.id} />
+                    <input
+                      name="price"
+                      type="number"
+                      defaultValue={Number(m.price)}
+                      className="w-24 rounded-lg border border-forest-100 px-2 py-1 text-sm"
+                      title="Prix de vente"
+                    />
+                    <span className="text-ink/50 text-xs">€ ×</span>
                     <input
                       name="commission_pct"
                       type="number"
@@ -144,7 +152,8 @@ export default async function MandatsPage() {
                       min="0"
                       max="100"
                       defaultValue={Number(m.commission_pct)}
-                      className="w-16 rounded-lg border border-forest-100 px-2 py-1 text-sm"
+                      className="w-14 rounded-lg border border-forest-100 px-2 py-1 text-sm"
+                      title="Commission"
                     />
                     <span className="text-ink/50 text-xs">%</span>
                     <button type="submit" className="text-xs text-forest-700 font-medium hover:underline" title="Mettre à jour">
@@ -155,6 +164,11 @@ export default async function MandatsPage() {
                 <td className={`px-4 py-3 font-medium ${m.stage === "vendu" ? "text-forest-700" : "text-ink/50"}`}>
                   {(Number(m.price) * (Number(m.commission_pct) / 100)).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
                   {m.stage === "vendu" && <span className="ml-1 text-[0.65rem] text-forest-500">(encaissé)</span>}
+                </td>
+                <td className="px-4 py-3">
+                  <Link href={`/transaction/mandats/${m.id}`} className="text-xs text-ink/60 hover:text-ink font-medium hover:underline">
+                    Modifier
+                  </Link>
                 </td>
               </tr>
             ))}

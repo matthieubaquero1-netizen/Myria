@@ -1,6 +1,6 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
-import { createLease, terminateLease } from "@/lib/actions";
+import { createLease, terminateLease, updateLeaseFees } from "@/lib/actions";
 import { redirect } from "next/navigation";
 import { defaultPathFor } from "@/lib/rbac";
 
@@ -55,6 +55,8 @@ export default async function BauxPage() {
           <input name="start_date" type="date" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
           <input name="end_date" type="date" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
           <input name="irl_index" type="number" step="0.01" placeholder="Indice IRL" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+          <input name="location_fee" type="number" step="0.01" placeholder="Honoraires location (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+          <input name="gestion_fee_pct" type="number" step="0.1" defaultValue={8} placeholder="% gestion" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
           <select name="agent_id" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
             <option value="">Sans commercial (géré par vous)</option>
             {agents.map((a) => <option key={a.id} value={a.id}>{a.full_name}</option>)}
@@ -78,6 +80,7 @@ export default async function BauxPage() {
               <th className="text-left px-4 py-2 font-medium">Commercial</th>
               <th className="text-left px-4 py-2 font-medium">Début</th>
               <th className="text-left px-4 py-2 font-medium">Statut</th>
+              <th className="text-left px-4 py-2 font-medium">Honoraires</th>
               <th></th>
             </tr>
           </thead>
@@ -94,6 +97,34 @@ export default async function BauxPage() {
                     {l.status === "actif" ? "Actif" : "Terminé"}
                   </span>
                 </td>
+                <td className="px-4 py-3">
+                  <form action={updateLeaseFees} className="flex items-center gap-1 flex-wrap">
+                    <input type="hidden" name="id" value={l.id} />
+                    <input
+                      name="location_fee"
+                      type="number"
+                      step="0.01"
+                      defaultValue={Number(l.location_fee)}
+                      className="w-20 rounded-lg border border-forest-100 px-2 py-1 text-sm"
+                      title="Honoraires de location (€, une fois)"
+                    />
+                    <span className="text-ink/50 text-xs">€ loc ·</span>
+                    <input
+                      name="gestion_fee_pct"
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      max="100"
+                      defaultValue={Number(l.gestion_fee_pct)}
+                      className="w-14 rounded-lg border border-forest-100 px-2 py-1 text-sm"
+                      title="% de gestion sur loyers encaissés"
+                    />
+                    <span className="text-ink/50 text-xs">% gest.</span>
+                    <button type="submit" className="text-xs text-forest-700 font-medium hover:underline">
+                      OK
+                    </button>
+                  </form>
+                </td>
                 <td className="px-4 py-3 text-right">
                   {l.status === "actif" && (
                     <form action={terminateLease}>
@@ -105,7 +136,7 @@ export default async function BauxPage() {
               </tr>
             ))}
             {leases.length === 0 && (
-              <tr><td colSpan={7} className="px-4 py-6 text-center text-ink/50">Aucun bail pour l'instant.</td></tr>
+              <tr><td colSpan={8} className="px-4 py-6 text-center text-ink/50">Aucun bail pour l'instant.</td></tr>
             )}
           </tbody>
         </table>

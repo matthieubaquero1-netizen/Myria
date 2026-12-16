@@ -243,6 +243,11 @@ ALTER TABLE offers ADD COLUMN IF NOT EXISTS is_demo BOOLEAN NOT NULL DEFAULT fal
 ALTER TABLE tasks ADD COLUMN IF NOT EXISTS is_demo BOOLEAN NOT NULL DEFAULT false;
 
 ALTER TABLE agencies ADD COLUMN IF NOT EXISTS demo_loaded_at TIMESTAMPTZ;
+
+-- Honoraires par métier : location (frais uniques à la signature du bail)
+-- et gestion (% des loyers encaissés, configurable par bail).
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS location_fee DOUBLE PRECISION NOT NULL DEFAULT 0;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS gestion_fee_pct DOUBLE PRECISION NOT NULL DEFAULT 8;
 `;
 
 let initPromise: Promise<void> | null = null;

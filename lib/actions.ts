@@ -270,8 +270,8 @@ export async function createLease(formData: FormData) {
       : null;
 
   await query(
-    `INSERT INTO leases (agency_id, property_id, tenant_id, agent_id, rent_amount, charges_amount, deposit_amount, start_date, end_date, irl_index, status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'actif')`,
+    `INSERT INTO leases (agency_id, property_id, tenant_id, agent_id, rent_amount, charges_amount, deposit_amount, start_date, end_date, irl_index, location_fee, gestion_fee_pct, status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'actif')`,
     [
       session.agencyId,
       propertyId,
@@ -283,6 +283,8 @@ export async function createLease(formData: FormData) {
       String(formData.get("start_date")),
       formData.get("end_date") ? String(formData.get("end_date")) : null,
       formData.get("irl_index") ? Number(formData.get("irl_index")) : null,
+      Number(formData.get("location_fee") || 0),
+      Number(formData.get("gestion_fee_pct") || 8),
     ]
   );
 
@@ -293,6 +295,21 @@ export async function createLease(formData: FormData) {
 
   revalidatePath("/dashboard/baux");
   revalidatePath("/dashboard/biens");
+}
+
+export async function updateLeaseFees(formData: FormData) {
+  const session = await requireAgency();
+  const id = Number(formData.get("id"));
+  const locationFee = Number(formData.get("location_fee"));
+  const gestionFeePct = Number(formData.get("gestion_fee_pct"));
+  if (!Number.isFinite(locationFee) || locationFee < 0) return;
+  if (!Number.isFinite(gestionFeePct) || gestionFeePct < 0 || gestionFeePct > 100) return;
+  await query(
+    "UPDATE leases SET location_fee = $1, gestion_fee_pct = $2 WHERE id = $3 AND agency_id = $4",
+    [locationFee, gestionFeePct, id, session.agencyId]
+  );
+  revalidatePath("/dashboard/baux");
+  revalidatePath("/dashboard");
 }
 
 export async function terminateLease(formData: FormData) {
@@ -421,18 +438,66 @@ export async function updateMandateCommission(formData: FormData) {
   const session = await requireAgency();
   const id = Number(formData.get("id"));
   const commissionPct = Number(formData.get("commission_pct"));
+  const price = Number(formData.get("price"));
   if (!Number.isFinite(commissionPct) || commissionPct < 0 || commissionPct > 100) return;
+  if (!Number.isFinite(price) || price < 0) return;
   if (session.role === "commercial_transaction") {
     await query(
-      "UPDATE sale_mandates SET commission_pct = $1 WHERE id = $2 AND agency_id = $3 AND agent_id = $4",
-      [commissionPct, id, session.agencyId, session.userId]
+      "UPDATE sale_mandates SET commission_pct = $1, price = $2 WHERE id = $3 AND agency_id = $4 AND agent_id = $5",
+      [commissionPct, price, id, session.agencyId, session.userId]
     );
   } else {
-    await query("UPDATE sale_mandates SET commission_pct = $1 WHERE id = $2 AND agency_id = $3", [
-      commissionPct,
-      id,
-      session.agencyId,
-    ]);
+    await query(
+      "UPDATE sale_mandates SET commission_pct = $1, price = $2 WHERE id = $3 AND agency_id = $4",
+      [commissionPct, price, id, session.agencyId]
+    );
+  }
+  revalidatePath("/transaction/mandats");
+  revalidatePath("/transaction");
+}
+
+// Édition complète d'un mandat de vente (fiche détaillée).
+export async function updateMandate(formData: FormData) {
+  const session = await requireAgency();
+  const id = Number(formData.get("id"));
+  const ownerId = formData.get("owner_id") ? Number(formData.get("owner_id")) : null;
+  const price = Number(formData.get("price") || 0);
+  const commissionPct = Number(formData.get("commission_pct") || 0);
+  if (!Number.isFinite(price) || price < 0) return;
+  if (!Number.isFinite(commissionPct) || commissionPct < 0 || commissionPct > 100) return;
+
+  const agentId =
+    session.role === "commercial_transaction"
+      ? session.userId
+      : formData.get("agent_id")
+      ? Number(formData.get("agent_id"))
+      : null;
+
+  const baseParams = [
+    String(formData.get("label") || ""),
+    String(formData.get("address") || ""),
+    String(formData.get("city") || ""),
+    String(formData.get("type") || "appartement"),
+    price,
+    String(formData.get("mandate_type") || "simple"),
+    commissionPct,
+    ownerId,
+  ];
+
+  if (session.role === "commercial_transaction") {
+    await query(
+      `UPDATE sale_mandates
+       SET label = $1, address = $2, city = $3, type = $4, price = $5, mandate_type = $6, commission_pct = $7, owner_id = $8
+       WHERE id = $9 AND agency_id = $10 AND agent_id = $11`,
+      [...baseParams, id, session.agencyId, session.userId]
+    );
+  } else {
+    await query(
+      `UPDATE sale_mandates
+       SET label = $1, address = $2, city = $3, type = $4, price = $5, mandate_type = $6, commission_pct = $7, owner_id = $8, agent_id = $9
+       WHERE id = $10 AND agency_id = $11`,
+      [...baseParams, agentId, id, session.agencyId]
+    );
   }
   revalidatePath("/transaction/mandats");
   revalidatePath("/transaction");
