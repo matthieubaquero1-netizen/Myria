@@ -163,7 +163,10 @@ h1, h2, h3 {
 }
 
 .glass-sidebar {
-  position: relative;
+  /* Pas de position ici : le composant Sidebar choisit lui-même fixed (mobile,
+     tiroir superposé) ou sticky (desktop) via ses classes Tailwind. Une valeur
+     fixée ici écraserait silencieusement ce choix (CSS non "layered" > utilitaires
+     Tailwind "layered", quel que soit l'ordre dans le fichier). */
   background: linear-gradient(180deg, rgba(10, 10, 12, 0.88), rgba(10, 10, 12, 0.68));
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(34px) saturate(150%);
