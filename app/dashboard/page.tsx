@@ -59,9 +59,10 @@ export default async function DashboardHome() {
   );
 
   const monthlyCA = await query<any>(
-    `SELECT period, SUM(total_amount) * 0.08 as ca
-     FROM receipts WHERE agency_id = $1 AND status = 'payee'
-     GROUP BY period ORDER BY period DESC LIMIT 6`,
+    `SELECT r.period, SUM(r.total_amount * l.gestion_fee_pct / 100) as ca
+     FROM receipts r JOIN leases l ON l.id = r.lease_id
+     WHERE r.agency_id = $1 AND r.status = 'payee'
+     GROUP BY r.period ORDER BY r.period DESC LIMIT 6`,
     [agencyId]
   );
   const maxMonthlyCA = Math.max(1, ...monthlyCA.map((m: any) => Number(m.ca)));
@@ -144,31 +145,6 @@ export default async function DashboardHome() {
 
   const occupancy = propertiesCount > 0 ? Math.round((rentedCount / propertiesCount) * 100) : 0;
 
-  // --- Chiffre d'affaires réel par métier (Transaction / Location / Gestion) ---
-  const caTransaction = Number(
-    (
-      await queryOne<any>(
-        "SELECT COALESCE(SUM(price * commission_pct / 100), 0) as t FROM sale_mandates WHERE agency_id = $1 AND stage = 'vendu'",
-        [agencyId]
-      )
-    )?.t ?? 0
-  );
-  const caLocation = Number(
-    (await queryOne<any>("SELECT COALESCE(SUM(location_fee), 0) as t FROM leases WHERE agency_id = $1", [agencyId]))
-      ?.t ?? 0
-  );
-  const caGestion = Number(
-    (
-      await queryOne<any>(
-        `SELECT COALESCE(SUM(r.total_amount * l.gestion_fee_pct / 100), 0) as t
-         FROM receipts r JOIN leases l ON l.id = r.lease_id
-         WHERE r.agency_id = $1 AND r.status = 'payee'`,
-        [agencyId]
-      )
-    )?.t ?? 0
-  );
-  const caAgenceHT = caTransaction + caLocation + caGestion;
-
   const radius = 54;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (occupancy / 100) * circumference;
@@ -178,7 +154,7 @@ export default async function DashboardHome() {
       {/* Hero */}
       <div className="glass-card rounded-3xl p-8 mb-6 flex flex-col md:flex-row items-center justify-between gap-8">
         <div>
-          <p className="text-white/70 text-sm mb-2">Mon cockpit</p>
+          <p className="text-white/70 text-sm mb-2">Cockpit gestion locative</p>
           <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-2">
             Votre portefeuille tourne à <span className="text-amber-400">{occupancy >= 70 ? "plein régime" : "surveiller"}</span> cette semaine
           </h1>
@@ -265,38 +241,6 @@ export default async function DashboardHome() {
           Classement par signal réel (impayés, tâches en retard, échéances de bail, vacance) — pas de score prédictif,
           le module IA d'analyse de risque arrivera avec la phase budgetée du cahier des charges.
         </p>
-      </div>
-
-      <h2 className="text-sm font-semibold text-white/85 mb-3">Chiffre d'affaires du groupe — par métier</h2>
-      <div className="grid md:grid-cols-4 gap-4 mb-8">
-        <div className="glass-emerald rounded-2xl p-6 flex flex-col justify-between">
-          <p className="text-sm text-white/70">Total agence HT</p>
-          <p className="text-4xl font-bold text-white mt-3">
-            {caAgenceHT.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
-          </p>
-          <p className="text-xs text-white/50 mt-2">Transaction + Location + Gestion, cumulé</p>
-        </div>
-        <Link href="/transaction/mandats" className="glass-card-light rounded-2xl p-5 hover:ring-2 hover:ring-forest-200 transition">
-          <p className="text-xs text-ink/60">Honoraires Transaction</p>
-          <p className="text-2xl font-semibold text-forest-700 mt-1">
-            {caTransaction.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
-          </p>
-          <p className="text-[10px] text-ink/40 mt-1">Commissions sur ventes conclues</p>
-        </Link>
-        <Link href="/dashboard/baux" className="glass-card-light rounded-2xl p-5 hover:ring-2 hover:ring-forest-200 transition">
-          <p className="text-xs text-ink/60">Honoraires Location</p>
-          <p className="text-2xl font-semibold text-forest-700 mt-1">
-            {caLocation.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
-          </p>
-          <p className="text-[10px] text-ink/40 mt-1">Frais de mise en location uniquement</p>
-        </Link>
-        <Link href="/dashboard/quittances" className="glass-card-light rounded-2xl p-5 hover:ring-2 hover:ring-forest-200 transition">
-          <p className="text-xs text-ink/60">Honoraires Gestion</p>
-          <p className="text-2xl font-semibold text-forest-700 mt-1">
-            {caGestion.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
-          </p>
-          <p className="text-[10px] text-ink/40 mt-1">% de gestion sur quittances encaissées</p>
-        </Link>
       </div>
 
       <h2 className="text-sm font-semibold text-white/85 mb-3">Votre espace de travail</h2>
@@ -393,7 +337,7 @@ export default async function DashboardHome() {
         {/* CA HT par mois */}
         <div className="glass-card rounded-2xl p-6 lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold text-white">CA HT par mois</h2>
+            <h2 className="text-sm font-semibold text-white">Honoraires de gestion par mois</h2>
             <Link href="/dashboard/quittances" className="glass-pill px-3 py-1 text-xs text-white/80 hover:text-white">
               Détail
             </Link>

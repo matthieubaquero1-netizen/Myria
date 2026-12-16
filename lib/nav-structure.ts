@@ -4,7 +4,7 @@
 
 export type NavItem = { href: string; label: string; adminOnly?: boolean };
 export type NavSection = { label: string; items: NavItem[] };
-export type PoleKey = "gestion" | "location" | "transaction";
+export type PoleKey = "pilotage" | "gestion" | "location" | "transaction";
 
 export type Pole = {
   key: PoleKey;
@@ -17,6 +17,22 @@ export type Pole = {
 const LOCATION_PATHS = ["/dashboard/biens", "/dashboard/proprietaires", "/dashboard/locataires"];
 
 export const POLES: Pole[] = [
+  {
+    key: "pilotage",
+    label: "Pilotage",
+    homeHref: "/dashboard/pilotage",
+    matches: (p) => p === "/dashboard/pilotage",
+    sections: [
+      {
+        label: "Vue d'ensemble",
+        items: [
+          { href: "/dashboard/pilotage", label: "Chiffre d'affaires du groupe" },
+          { href: "/dashboard/agenda", label: "Agenda partagé" },
+          { href: "/dashboard/parametres/equipe", label: "Équipe" },
+        ],
+      },
+    ],
+  },
   {
     key: "location",
     label: "Location",
@@ -49,7 +65,7 @@ export const POLES: Pole[] = [
   },
   {
     key: "gestion",
-    label: "Gestion",
+    label: "Gestion locative",
     homeHref: "/dashboard",
     matches: (p) =>
       p === "/dashboard" ||
@@ -58,7 +74,7 @@ export const POLES: Pole[] = [
       p === "/dashboard/exploitation" ||
       p === "/dashboard/agenda",
     sections: [
-      { label: "Pilotage", items: [{ href: "/dashboard", label: "Mon cockpit" }, { href: "/dashboard/agenda", label: "Agenda partagé" }] },
+      { label: "Pilotage", items: [{ href: "/dashboard", label: "Cockpit gestion locative" }, { href: "/dashboard/agenda", label: "Agenda partagé" }] },
       {
         label: "Location & finance",
         items: [
@@ -124,7 +140,7 @@ export function polesForRole(role?: string): Pole[] {
   if (role === "commercial_location") return POLES.filter((p) => p.key === "location");
   if (role === "commercial_transaction") return POLES.filter((p) => p.key === "transaction");
   return POLES.filter((p) => p.key !== undefined).sort((a, b) => {
-    const order: PoleKey[] = ["location", "gestion", "transaction"];
+    const order: PoleKey[] = ["pilotage", "location", "gestion", "transaction"];
     return order.indexOf(a.key) - order.indexOf(b.key);
   });
 }

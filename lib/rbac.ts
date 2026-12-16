@@ -26,7 +26,7 @@ export function isCommercialTransaction(session: Pick<SessionPayload, "role">) {
 export function defaultPathFor(session: Pick<SessionPayload, "role">) {
   if (isCommercialTransaction(session)) return "/transaction";
   if (isCommercialLocation(session)) return "/dashboard/biens";
-  return "/dashboard";
+  return "/dashboard/pilotage";
 }
 
 export function roleLabel(role: string) {

@@ -48,7 +48,7 @@ export async function signupAction(formData: FormData) {
     role: "admin",
   });
 
-  redirect("/dashboard");
+  redirect("/dashboard/pilotage");
 }
 
 export async function loginAction(formData: FormData) {
@@ -76,7 +76,7 @@ export async function loginAction(formData: FormData) {
       ? "/transaction"
       : user.role === "commercial_location"
       ? "/dashboard/biens"
-      : "/dashboard"
+      : "/dashboard/pilotage"
   );
 }
 
