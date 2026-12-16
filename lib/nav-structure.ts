@@ -105,6 +105,27 @@ export function poleForPath(pathname: string): Pole {
   return POLES.find((p) => p.matches(pathname)) ?? POLES.find((p) => p.key === "gestion")!;
 }
 
+/** Libellé de page pour le fil d'Ariane de l'en-tête, déduit de la structure de nav. */
+export function labelForPath(pathname: string): string {
+  for (const pole of POLES) {
+    for (const section of pole.sections) {
+      const exact = section.items.find((i) => i.href === pathname);
+      if (exact) return exact.label;
+    }
+  }
+  const pole = poleForPath(pathname);
+  // Sous-page non répertoriée (ex. /dashboard/biens/12) : rattache au lien parent le plus proche.
+  let best: NavItem | undefined;
+  for (const section of pole.sections) {
+    for (const item of section.items) {
+      if (item.href !== "/dashboard" && pathname.startsWith(item.href) && (!best || item.href.length > best.href.length)) {
+        best = item;
+      }
+    }
+  }
+  return best?.label ?? pole.label;
+}
+
 export function polesForRole(role?: string): Pole[] {
   if (role === "commercial_location") return POLES.filter((p) => p.key === "location");
   return POLES.filter((p) => p.key !== undefined).sort((a, b) => {

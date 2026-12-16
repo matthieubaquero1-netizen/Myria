@@ -1,6 +1,8 @@
 import Sidebar from "@/components/Sidebar";
 import GlobalSearch from "@/components/GlobalSearch";
 import QuickCreate from "@/components/QuickCreate";
+import Breadcrumb from "@/components/Breadcrumb";
+import NotificationBell from "@/components/NotificationBell";
 import { logoutAction } from "@/lib/actions";
 
 export default function AppShell({
@@ -23,10 +25,14 @@ export default function AppShell({
     <div className="min-h-screen app-gradient-bg flex">
       <Sidebar role={role} />
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="flex items-center justify-between gap-3 pl-16 pr-4 md:pl-6 md:pr-6 h-16 shrink-0">
-          <GlobalSearch />
-          <div className="flex items-center gap-3 shrink-0">
+        <header className="flex items-center gap-3 pl-16 pr-4 md:pl-6 md:pr-6 h-16 shrink-0">
+          <Breadcrumb />
+          <div className="flex-1 min-w-0 max-w-xl">
+            <GlobalSearch />
+          </div>
+          <div className="flex items-center gap-2 shrink-0 ml-auto">
             <QuickCreate role={role} />
+            <NotificationBell />
             <div className="glass-card rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-2 shrink-0">
             <span className="h-8 w-8 rounded-full bg-amber-500 text-white text-xs font-semibold flex items-center justify-center">
               {initials || "MB"}
