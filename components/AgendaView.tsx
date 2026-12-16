@@ -79,7 +79,7 @@ export default async function AgendaView({
   agencyId: number;
   userId: number;
   isAdmin: boolean;
-  basePath: string; // "/dashboard/agenda" ou "/transaction/agenda"
+  basePath: string; // "/dashboard/agenda"
   view: "day" | "week" | "month";
   dateParam?: string;
 }) {
@@ -161,7 +161,7 @@ export default async function AgendaView({
         <div>
           <h1 className="text-2xl font-semibold text-ink mb-1">Agenda partagé</h1>
           <p className="text-ink/60 text-sm">
-            Un seul calendrier pour toute l'équipe — location, transaction et gestion voient les mêmes événements.
+            Un seul calendrier pour toute l'équipe — location et gestion voient les mêmes événements.
           </p>
         </div>
         <details className="relative">

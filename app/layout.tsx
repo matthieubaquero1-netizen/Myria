@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Myria — CRM immobilier gestion, location & transaction",
+  title: "Myria — CRM immobilier gestion locative & location",
   description:
-    "Myria centralise la gestion locative, la location et la transaction immobilière dans un seul outil clair.",
+    "Myria centralise la gestion locative et la location immobilière dans un seul outil clair.",
 };
 
 // Sans ce réglage explicite, certains navigateurs mobiles (Safari iOS) rendent la page

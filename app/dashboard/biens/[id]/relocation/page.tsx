@@ -33,7 +33,6 @@ export default async function RelocationPage({
 }) {
   const session = await getSession();
   if (!session) redirect("/login");
-  if (session.role === "commercial_transaction") redirect("/transaction");
 
   const { id } = await params;
   const { done } = await searchParams;

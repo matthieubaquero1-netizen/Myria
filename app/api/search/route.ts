@@ -14,10 +14,8 @@ export async function GET(req: NextRequest) {
   const agencyId = session.agencyId;
   const like = `%${q}%`;
   const hits: Hit[] = [];
-  const canLocation = session.role !== "commercial_transaction";
-  const canTransaction = session.role !== "commercial_location";
 
-  if (canLocation) {
+  {
     const [properties, owners, tenants, tasks] = await Promise.all([
       query<any>(
         `SELECT id, label, address FROM properties WHERE agency_id = $1 AND (label ILIKE $2 OR address ILIKE $2) LIMIT 5`,
@@ -40,21 +38,6 @@ export async function GET(req: NextRequest) {
     for (const o of owners) hits.push({ href: "/dashboard/proprietaires", label: o.full_name, subtitle: o.email || "Propriétaire", group: "Propriétaires" });
     for (const t of tenants) hits.push({ href: "/dashboard/locataires", label: t.full_name, subtitle: t.email || "Locataire", group: "Locataires" });
     for (const t of tasks) hits.push({ href: "/dashboard/taches", label: t.title, subtitle: `Tâche · ${t.status}`, group: "Tâches" });
-  }
-
-  if (canTransaction) {
-    const [mandates, buyers] = await Promise.all([
-      query<any>(
-        `SELECT id, label, address FROM sale_mandates WHERE agency_id = $1 AND (label ILIKE $2 OR address ILIKE $2) LIMIT 5`,
-        [agencyId, like]
-      ),
-      query<any>(
-        `SELECT id, full_name, email FROM buyers WHERE agency_id = $1 AND (full_name ILIKE $2 OR email ILIKE $2) LIMIT 5`,
-        [agencyId, like]
-      ),
-    ]);
-    for (const m of mandates) hits.push({ href: "/transaction/mandats", label: m.label, subtitle: m.address, group: "Mandats" });
-    for (const b of buyers) hits.push({ href: "/transaction/acheteurs", label: b.full_name, subtitle: b.email || "Acheteur", group: "Acheteurs" });
   }
 
   return NextResponse.json({ hits: hits.slice(0, 20) });

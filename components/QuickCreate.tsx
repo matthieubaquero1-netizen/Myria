@@ -8,20 +8,15 @@ const ITEMS_ALL = [
   { href: "/dashboard/proprietaires#ajouter", label: "Nouveau propriétaire" },
   { href: "/dashboard/locataires#ajouter", label: "Nouveau locataire" },
   { href: "/dashboard/taches#ajouter", label: "Nouvelle tâche" },
-  { href: "/transaction/mandats#ajouter", label: "Nouveau mandat" },
-  { href: "/transaction/acheteurs#ajouter", label: "Nouvel acheteur" },
 ];
 
-export default function QuickCreate({ role }: { role?: string }) {
+// Un seul pôle de création rapide désormais (gestion locative / location) ;
+// le prop role est conservé pour compat d'appel (AppShell le passe toujours).
+export default function QuickCreate({ role: _role }: { role?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  const items =
-    role === "commercial_location"
-      ? ITEMS_ALL.filter((i) => i.href.startsWith("/dashboard"))
-      : role === "commercial_transaction"
-      ? ITEMS_ALL.filter((i) => i.href.startsWith("/transaction"))
-      : ITEMS_ALL;
+  const items = ITEMS_ALL;
 
   useEffect(() => {
     function onClick(e: MouseEvent) {

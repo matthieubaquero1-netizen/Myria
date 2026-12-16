@@ -15,17 +15,9 @@ export default async function EquipePage() {
     [session.agencyId]
   );
 
-  // CA individuel : transaction = commissions sur mandats vendus ; location = 8% des loyers+charges des baux actifs.
+  // CA individuel : location = 8% des loyers+charges des baux actifs.
   const withCA = await Promise.all(
     members.map(async (m: any) => {
-      if (m.pole === "transaction") {
-        const r = await queryOne<any>(
-          `SELECT COALESCE(SUM(price * commission_pct / 100.0), 0) as ca, COUNT(*) as ventes
-           FROM sale_mandates WHERE agent_id = $1 AND stage = 'vendu'`,
-          [m.id]
-        );
-        return { ...m, ca: Number(r?.ca ?? 0), detail: `${r?.ventes ?? 0} vente(s) conclue(s)` };
-      }
       if (m.pole === "location") {
         const r = await queryOne<any>(
           `SELECT COALESCE(SUM((rent_amount + charges_amount) * 0.08), 0) as ca, COUNT(*) as baux
@@ -39,13 +31,12 @@ export default async function EquipePage() {
   );
 
   const totalCALocation = withCA.filter((m) => m.pole === "location").reduce((s, m) => s + m.ca, 0);
-  const totalCATransaction = withCA.filter((m) => m.pole === "transaction").reduce((s, m) => s + m.ca, 0);
 
   return (
     <div>
       <h1 className="text-2xl font-semibold text-ink mb-1">Équipe et accès</h1>
       <p className="text-ink/75 mb-6">
-        Crée un profil commercial par email pour Location ou Transaction. Seul toi, en tant que patron, vois le CA
+        Crée un profil commercial par email pour le pôle Location. Seul toi, en tant que patron, vois le CA
         global de l'agence et le CA individuel de chaque commercial — chaque commercial ne voit que le sien.
       </p>
 
@@ -54,12 +45,6 @@ export default async function EquipePage() {
           <p className="text-xs text-ink/60">CA mensuel cumulé — commerciaux Location</p>
           <p className="text-2xl font-semibold text-forest-700 mt-1">
             {totalCALocation.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
-          </p>
-        </div>
-        <div className="glass-card-light rounded-2xl p-5">
-          <p className="text-xs text-ink/60">CA cumulé — commerciaux Transaction (ventes conclues)</p>
-          <p className="text-2xl font-semibold text-forest-700 mt-1">
-            {totalCATransaction.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
           </p>
         </div>
       </div>
@@ -79,7 +64,6 @@ export default async function EquipePage() {
             <label className="text-xs text-ink/70 block mb-1">Pôle</label>
             <select name="pole" required className="w-full rounded-xl px-3 py-2 text-sm bg-white/90">
               <option value="location">Location</option>
-              <option value="transaction">Transaction</option>
             </select>
           </div>
           <button className="rounded-xl px-4 py-2 text-sm font-medium bg-amber-500 text-white hover:bg-amber-400 transition">

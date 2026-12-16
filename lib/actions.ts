@@ -98,14 +98,14 @@ export async function inviteCommercial(formData: FormData) {
   const pole = String(formData.get("pole") || "");
 
   if (!email || !fullName) throw new Error("Email et nom requis.");
-  if (pole !== "location" && pole !== "transaction") {
-    throw new Error("Pôle invalide : seuls Location et Transaction acceptent des profils commerciaux.");
+  if (pole !== "location") {
+    throw new Error("Pôle invalide : seul Location accepte des profils commerciaux.");
   }
 
   const existing = await queryOne("SELECT id FROM users WHERE email = $1", [email]);
   if (existing) throw new Error("Cet email est déjà utilisé.");
 
-  const role = pole === "location" ? "commercial_location" : "commercial_transaction";
+  const role = "commercial_location";
   const inviteToken = crypto.randomBytes(20).toString("hex");
 
   await query(

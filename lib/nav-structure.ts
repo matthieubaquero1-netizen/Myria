@@ -1,10 +1,11 @@
-// Structure de navigation Myria — 3 pôles métiers (Gestion locative, Location, Transaction).
-// Le syndic a été retiré du produit (UI + navigation) ; voir lib/actions.ts pour le détail
-// des fonctions condos/condo_calls conservées en base sans interface (aucune donnée supprimée).
+// Structure de navigation Myria — 2 pôles métiers (Gestion locative, Location).
+// Le syndic et la transaction ont été retirés du produit (UI + navigation) ; voir
+// lib/actions.ts pour le détail des fonctions condos/condo_calls/mandats/acheteurs
+// conservées en base sans interface (aucune donnée supprimée).
 
 export type NavItem = { href: string; label: string; adminOnly?: boolean };
 export type NavSection = { label: string; items: NavItem[] };
-export type PoleKey = "pilotage" | "gestion" | "location" | "transaction";
+export type PoleKey = "pilotage" | "gestion" | "location";
 
 export type Pole = {
   key: PoleKey;
@@ -98,38 +99,6 @@ export const POLES: Pole[] = [
       },
     ],
   },
-  {
-    key: "transaction",
-    label: "Transaction",
-    homeHref: "/transaction",
-    matches: (p) => p.startsWith("/transaction"),
-    sections: [
-      { label: "Pilotage", items: [{ href: "/transaction", label: "Pipeline" }, { href: "/transaction/agenda", label: "Agenda partagé" }] },
-      {
-        label: "Biens",
-        items: [
-          { href: "/transaction/mandats", label: "Mandats" },
-          { href: "/transaction/estimation", label: "Estimation" },
-        ],
-      },
-      {
-        label: "Contacts",
-        items: [
-          { href: "/transaction/acheteurs", label: "Acheteurs" },
-          { href: "/transaction/visites", label: "Visites" },
-          { href: "/transaction/offres", label: "Offres" },
-        ],
-      },
-      { label: "Prospection", items: [{ href: "/transaction/prospection", label: "Prospection" }] },
-      {
-        label: "Plus",
-        items: [
-          { href: "/transaction/communication", label: "Communication" },
-          { href: "/transaction/parametres", label: "Réglages" },
-        ],
-      },
-    ],
-  },
 ];
 
 export function poleForPath(pathname: string): Pole {
@@ -138,9 +107,8 @@ export function poleForPath(pathname: string): Pole {
 
 export function polesForRole(role?: string): Pole[] {
   if (role === "commercial_location") return POLES.filter((p) => p.key === "location");
-  if (role === "commercial_transaction") return POLES.filter((p) => p.key === "transaction");
   return POLES.filter((p) => p.key !== undefined).sort((a, b) => {
-    const order: PoleKey[] = ["pilotage", "location", "gestion", "transaction"];
+    const order: PoleKey[] = ["pilotage", "location", "gestion"];
     return order.indexOf(a.key) - order.indexOf(b.key);
   });
 }

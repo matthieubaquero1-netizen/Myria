@@ -10,24 +10,16 @@ const FEATURES = [
     desc: "Vos encaissements rapprochés automatiquement de vos quittances et appels de fonds.",
   },
   {
-    title: "Estimation de biens",
-    desc: "Une estimation locative ou de vente en quelques clics pour vos rendez-vous propriétaires.",
-  },
-  {
     title: "États des lieux",
     desc: "Entrée et sortie, pièce par pièce, directement depuis l'outil — plus de papier.",
   },
   {
     title: "Signature électronique",
-    desc: "Baux et mandats signés en ligne, avec valeur légale, sans add-on séparé.",
+    desc: "Baux signés en ligne, avec valeur légale, sans add-on séparé.",
   },
   {
     title: "Encaissement automatisé",
     desc: "Prélèvement SEPA récurrent et relance automatique des impayés.",
-  },
-  {
-    title: "Prospection DPE & annonces",
-    desc: "Détection de mandats potentiels et diffusion d'annonces, inclus dans l'abonnement.",
   },
   {
     title: "Assistant IA",
@@ -44,7 +36,7 @@ const PLANS = [
     name: "Essentiel",
     price: "0 €",
     note: "jusqu'à 25 biens, 2 collaborateurs — sans carte bancaire",
-    features: ["Gestion locative, location et transaction", "Rapprochement bancaire, estimation, états des lieux", "Espaces propriétaire & locataire"],
+    features: ["Gestion locative et location", "Rapprochement bancaire, états des lieux", "Espaces propriétaire & locataire"],
   },
   {
     name: "Croissance",
@@ -57,7 +49,7 @@ const PLANS = [
     name: "Agence",
     price: "179,90 €",
     note: "HT/mois — biens illimités, 10 collaborateurs (+10 € HT/mois/collab. au-delà)",
-    features: ["Tout Croissance", "Prospection DPE & annonces incluse", "Assistant IA inclus"],
+    features: ["Tout Croissance", "Assistant IA inclus"],
   },
 ];
 
@@ -79,13 +71,13 @@ export default function Home() {
       <section className="max-w-6xl mx-auto px-6 pt-16 pb-20 grid md:grid-cols-2 gap-12 items-center">
         <div>
           <span className="inline-block bg-amber-100 text-amber-600 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-            CRM immobilier — gestion, location &amp; transaction
+            CRM immobilier — gestion locative &amp; location
           </span>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight text-ink mb-5">
-            Le logiciel qui réunit gestion, location et transaction, sans vous noyer sous les options.
+            Le logiciel qui réunit gestion locative et location, sans vous noyer sous les options.
           </h1>
           <p className="text-lg text-ink/70 mb-8">
-            Myria centralise vos biens, vos baux, vos quittances et vos mandats dans une
+            Myria centralise vos biens, vos baux et vos quittances dans une
             seule interface claire. Essai gratuit sans carte bancaire, tarifs sans add-ons cachés.
           </p>
           <div className="flex gap-4">
