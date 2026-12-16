@@ -181,7 +181,7 @@ export default async function DashboardHome() {
               cy="70"
               r={radius}
               fill="none"
-              stroke="#e9b44c"
+              stroke="#2f6bff"
               strokeWidth="12"
               strokeLinecap="round"
               strokeDasharray={circumference}
@@ -213,7 +213,7 @@ export default async function DashboardHome() {
               <Link
                 key={i}
                 href={p.href}
-                className="flex items-center justify-between gap-4 glass-card-light rounded-xl p-3.5 hover:ring-2 hover:ring-amber-400/50 transition"
+                className="flex items-center justify-between gap-4 glass-card-light rounded-xl p-3.5 hover:ring-2 hover:ring-forest-300/60 transition"
               >
                 <div className="min-w-0 flex items-start gap-3">
                   <span

@@ -49,7 +49,7 @@ export default async function ParametresPage() {
             <Link
               key={s.title}
               href={s.href}
-              className="glass-card-light rounded-2xl p-5 flex items-start justify-between gap-4 hover:ring-2 hover:ring-amber-400/50 transition"
+              className="glass-card-light rounded-2xl p-5 flex items-start justify-between gap-4 hover:ring-2 hover:ring-forest-300/60 transition"
             >
               {inner}
             </Link>
