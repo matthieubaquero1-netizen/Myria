@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf6ef;
-  --foreground: #1c1a16;
+  --background: #f5f5f6;
+  --foreground: #121214;
 
-  /* Myria palette v5 — identité premium vert/or/crème.
+  /* Myria palette v4 — sobre et "corporate" : noir/graphite/blanc, UNE seule couleur
+     d'accent (bleu électrique) qui porte toutes les actions, montants clés et focus.
      Les noms de variables (forest/emerald/amber) sont conservés pour ne pas casser les
-     classes Tailwind déjà utilisées dans tout le produit : forest = la gamme verte
-     (vert profond #1A3D2E = forest-700, utilisé sidebar/boutons primaires), emerald =
-     l'accent or (#E9B44C, halos/focus/highlights), amber = la gamme neutre chaude
-     (texte secondaire, bordures). */
-  --color-ink: #1c1a16;
-  --color-cream: #faf6ef;
-  --color-cream-dark: #efe7d8;
-  --color-forest-50: #eaf2ec;
-  --color-forest-100: #cfe3d5;
-  --color-forest-300: #7fae90;
-  --color-forest-500: #2f6b4a;
-  --color-forest-700: #1a3d2e;
-  --color-forest-900: #0d1f17;
-  --color-emerald-400: #f0c97a;
-  --color-emerald-500: #e9b44c;
-  --color-amber-100: #ede7da;
-  --color-amber-400: #9c9284;
-  --color-amber-500: #4a4538;
-  --color-amber-600: #2e2b22;
+     classes Tailwind déjà utilisées dans tout le produit : forest = l'accent bleu,
+     emerald = le même accent en version claire (halos/focus), amber = la gamme de gris
+     neutre (texte, bordures, actions secondaires). */
+  --color-ink: #121214;
+  --color-cream: #f5f5f6;
+  --color-cream-dark: #e4e4e7;
+  --color-forest-50: #eaf1ff;
+  --color-forest-100: #d3e2ff;
+  --color-forest-300: #7aa6ff;
+  --color-forest-500: #2f6bff;
+  --color-forest-700: #1f4fd1;
+  --color-forest-900: #0f1f4d;
+  --color-emerald-400: #7aa6ff;
+  --color-emerald-500: #2f6bff;
+  --color-amber-100: #e4e4e7;
+  --color-amber-400: #8a8a92;
+  --color-amber-500: #3f3f46;
+  --color-amber-600: #26262b;
 }
 
 @theme inline {
@@ -68,8 +68,8 @@ h1, h2, h3 {
 /* ---------------------------------------------------------------- */
 .app-gradient-bg {
   background:
-    radial-gradient(circle at 90% 0%, rgba(233, 180, 76, 0.08), transparent 45%),
-    linear-gradient(180deg, #faf6ef 0%, #f2ead9 100%);
+    radial-gradient(circle at 90% 0%, rgba(47, 107, 255, 0.10), transparent 45%),
+    linear-gradient(180deg, #f7f7f9 0%, #eeeef1 100%);
   background-attachment: fixed;
   background-size: 140% 140%;
 }
@@ -97,7 +97,7 @@ h1, h2, h3 {
 
 .glass-card:hover {
   transform: translateY(-1px);
-  border-color: rgba(47, 107, 74, 0.35);
+  border-color: rgba(47, 107, 255, 0.35);
   box-shadow:
     0 8px 24px rgba(18, 18, 20, 0.09),
     0 1px 2px rgba(18, 18, 20, 0.05);
@@ -125,9 +125,9 @@ h1, h2, h3 {
 .glass-emerald {
   position: relative;
   background:
-    radial-gradient(120% 140% at 15% 0%, rgba(233, 180, 76, 0.40), transparent 55%),
-    linear-gradient(160deg, rgba(233, 180, 76, 0.22), rgba(26, 61, 46, 0.55));
-  border: 1px solid rgba(240, 201, 122, 0.45);
+    radial-gradient(120% 140% at 15% 0%, rgba(47, 107, 255, 0.40), transparent 55%),
+    linear-gradient(160deg, rgba(47, 107, 255, 0.28), rgba(15, 31, 77, 0.35));
+  border: 1px solid rgba(122, 166, 255, 0.45);
   backdrop-filter: blur(32px) saturate(160%);
   -webkit-backdrop-filter: blur(32px) saturate(160%);
   box-shadow:
@@ -159,7 +159,7 @@ h1, h2, h3 {
 
 .glass-sidebar {
   position: relative;
-  background: linear-gradient(180deg, rgba(26, 61, 46, 0.94), rgba(13, 31, 23, 0.86));
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.88), rgba(10, 10, 12, 0.68));
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(34px) saturate(150%);
   -webkit-backdrop-filter: blur(34px) saturate(150%);
@@ -211,7 +211,7 @@ h1, h2, h3 {
   }
   button.bg-forest-700:hover, a.bg-forest-700:hover {
     filter: brightness(1.08);
-    box-shadow: 0 6px 18px rgba(47, 107, 74, 0.45);
+    box-shadow: 0 6px 18px rgba(47, 107, 255, 0.45);
   }
 }
 
@@ -261,7 +261,7 @@ input:hover, textarea:hover, select:hover {
 input:focus, textarea:focus, select:focus {
   border-color: var(--color-emerald-500);
   background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 0 3px rgba(47, 107, 74, 0.22);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.22);
 }
 
 /* Les selects dans un contexte sombre (sidebar, header) restent lisibles */
@@ -274,7 +274,7 @@ input:focus, textarea:focus, select:focus {
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232f6b4a' stroke-width='2'%3E%3Cpath d='M5 7l5 6 5-6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232f6bff' stroke-width='2'%3E%3Cpath d='M5 7l5 6 5-6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.6rem center;
   background-size: 1rem;
@@ -325,7 +325,7 @@ tbody tr {
   transition: background 0.15s ease;
 }
 tbody tr:hover {
-  background: rgba(47, 107, 74, 0.05);
+  background: rgba(47, 107, 255, 0.05);
 }
 .glass-sidebar tbody tr:hover, .glass-emerald tbody tr:hover {
   background: rgba(255, 255, 255, 0.06);
@@ -339,15 +339,15 @@ tbody tr:hover {
 /* Scrollbar discrète, cohérente avec l'identité verre */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(47, 107, 74, 0.4) transparent;
+  scrollbar-color: rgba(47, 107, 255, 0.4) transparent;
 }
 *::-webkit-scrollbar { width: 9px; height: 9px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb {
-  background: rgba(47, 107, 74, 0.35);
+  background: rgba(47, 107, 255, 0.35);
   border-radius: 999px;
 }
-*::-webkit-scrollbar-thumb:hover { background: rgba(47, 107, 74, 0.55); }
+*::-webkit-scrollbar-thumb:hover { background: rgba(47, 107, 255, 0.55); }
 
 /* États vides — toujours une direction artistique, jamais un bloc nu */
 .empty-state {
