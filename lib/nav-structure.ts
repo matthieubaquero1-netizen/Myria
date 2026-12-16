@@ -3,13 +3,14 @@
 // lib/actions.ts pour le détail des fonctions condos/condo_calls/mandats/acheteurs
 // conservées en base sans interface (aucune donnée supprimée).
 
-export type NavItem = { href: string; label: string; adminOnly?: boolean };
+export type NavItem = { href: string; label: string; icon: string; adminOnly?: boolean };
 export type NavSection = { label: string; items: NavItem[] };
 export type PoleKey = "pilotage" | "gestion" | "location";
 
 export type Pole = {
   key: PoleKey;
   label: string;
+  icon: string;
   homeHref: string;
   sections: NavSection[];
   matches: (pathname: string) => boolean;
@@ -21,15 +22,16 @@ export const POLES: Pole[] = [
   {
     key: "pilotage",
     label: "Pilotage",
+    icon: "📊",
     homeHref: "/dashboard/pilotage",
     matches: (p) => p === "/dashboard/pilotage",
     sections: [
       {
         label: "Vue d'ensemble",
         items: [
-          { href: "/dashboard/pilotage", label: "Chiffre d'affaires du groupe" },
-          { href: "/dashboard/agenda", label: "Agenda partagé" },
-          { href: "/dashboard/parametres/equipe", label: "Équipe" },
+          { href: "/dashboard/pilotage", label: "Chiffre d'affaires du groupe", icon: "📊" },
+          { href: "/dashboard/agenda", label: "Agenda partagé", icon: "📅" },
+          { href: "/dashboard/parametres/equipe", label: "Équipe", icon: "👥" },
         ],
       },
     ],
@@ -37,29 +39,30 @@ export const POLES: Pole[] = [
   {
     key: "location",
     label: "Location",
+    icon: "🏠",
     homeHref: "/dashboard/biens",
     matches: (p) => LOCATION_PATHS.includes(p),
     sections: [
-      { label: "Pilotage", items: [{ href: "/dashboard/agenda", label: "Agenda partagé" }] },
-      { label: "Portefeuille", items: [{ href: "/dashboard/biens", label: "Biens" }] },
+      { label: "Pilotage", items: [{ href: "/dashboard/agenda", label: "Agenda partagé", icon: "📅" }] },
+      { label: "Portefeuille", items: [{ href: "/dashboard/biens", label: "Biens", icon: "🏠" }] },
       {
         label: "Contacts",
         items: [
-          { href: "/dashboard/proprietaires", label: "Propriétaires" },
-          { href: "/dashboard/locataires", label: "Locataires" },
+          { href: "/dashboard/proprietaires", label: "Propriétaires", icon: "🧑‍💼" },
+          { href: "/dashboard/locataires", label: "Locataires", icon: "🧍" },
         ],
       },
-      { label: "Tâches", items: [{ href: "/dashboard/taches", label: "Tâches" }] },
+      { label: "Tâches", items: [{ href: "/dashboard/taches", label: "Tâches", icon: "✅" }] },
       {
         label: "Plus",
         items: [
-          { href: "/dashboard/communication", label: "Communication" },
-          { href: "/dashboard/automatisation", label: "Automatisation" },
-          { href: "/dashboard/ia", label: "Votre IA" },
-          { href: "/dashboard/video-ia", label: "Vidéo IA" },
-          { href: "/dashboard/notifications", label: "Notifications" },
-          { href: "/dashboard/parametres", label: "Réglages" },
-          { href: "/dashboard/parametres/equipe", label: "Équipe", adminOnly: true },
+          { href: "/dashboard/communication", label: "Communication", icon: "💬" },
+          { href: "/dashboard/automatisation", label: "Automatisation", icon: "🔁" },
+          { href: "/dashboard/ia", label: "Votre IA", icon: "🤖" },
+          { href: "/dashboard/video-ia", label: "Vidéo IA", icon: "🎬" },
+          { href: "/dashboard/notifications", label: "Notifications", icon: "🔔" },
+          { href: "/dashboard/parametres", label: "Réglages", icon: "⚙️" },
+          { href: "/dashboard/parametres/equipe", label: "Équipe", icon: "👥", adminOnly: true },
         ],
       },
     ],
@@ -67,6 +70,7 @@ export const POLES: Pole[] = [
   {
     key: "gestion",
     label: "Gestion locative",
+    icon: "🗂️",
     homeHref: "/dashboard",
     matches: (p) =>
       p === "/dashboard" ||
@@ -75,26 +79,32 @@ export const POLES: Pole[] = [
       p === "/dashboard/exploitation" ||
       p === "/dashboard/agenda",
     sections: [
-      { label: "Pilotage", items: [{ href: "/dashboard", label: "Cockpit gestion locative" }, { href: "/dashboard/agenda", label: "Agenda partagé" }] },
+      {
+        label: "Pilotage",
+        items: [
+          { href: "/dashboard", label: "Cockpit gestion locative", icon: "📊" },
+          { href: "/dashboard/agenda", label: "Agenda partagé", icon: "📅" },
+        ],
+      },
       {
         label: "Location & finance",
         items: [
-          { href: "/dashboard/baux", label: "Baux" },
-          { href: "/dashboard/quittances", label: "Finance" },
+          { href: "/dashboard/baux", label: "Baux", icon: "📄" },
+          { href: "/dashboard/quittances", label: "Finance", icon: "💶" },
         ],
       },
-      { label: "Exploitation", items: [{ href: "/dashboard/exploitation", label: "Exploitation" }] },
-      { label: "Tâches", items: [{ href: "/dashboard/taches", label: "Tâches" }] },
+      { label: "Exploitation", items: [{ href: "/dashboard/exploitation", label: "Exploitation", icon: "🛠️" }] },
+      { label: "Tâches", items: [{ href: "/dashboard/taches", label: "Tâches", icon: "✅" }] },
       {
         label: "Plus",
         items: [
-          { href: "/dashboard/communication", label: "Communication" },
-          { href: "/dashboard/automatisation", label: "Automatisation" },
-          { href: "/dashboard/ia", label: "Votre IA" },
-          { href: "/dashboard/video-ia", label: "Vidéo IA" },
-          { href: "/dashboard/notifications", label: "Notifications" },
-          { href: "/dashboard/parametres", label: "Réglages" },
-          { href: "/dashboard/parametres/equipe", label: "Équipe", adminOnly: true },
+          { href: "/dashboard/communication", label: "Communication", icon: "💬" },
+          { href: "/dashboard/automatisation", label: "Automatisation", icon: "🔁" },
+          { href: "/dashboard/ia", label: "Votre IA", icon: "🤖" },
+          { href: "/dashboard/video-ia", label: "Vidéo IA", icon: "🎬" },
+          { href: "/dashboard/notifications", label: "Notifications", icon: "🔔" },
+          { href: "/dashboard/parametres", label: "Réglages", icon: "⚙️" },
+          { href: "/dashboard/parametres/equipe", label: "Équipe", icon: "👥", adminOnly: true },
         ],
       },
     ],

@@ -72,11 +72,11 @@ export default function Sidebar({ role, isOwner }: { role?: string; isOwner?: bo
                 key={p.key}
                 href={p.homeHref}
                 title={p.label}
-                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   active ? "bg-amber-500 text-white" : "text-cream/70 hover:text-white hover:bg-white/8"
                 }`}
               >
-                <span className="h-2 w-2 rounded-full bg-current shrink-0" />
+                <span className="text-base leading-none shrink-0 w-4 text-center">{p.icon}</span>
                 {!collapsed && <span className="truncate">{p.label}</span>}
               </Link>
             );
@@ -104,17 +104,13 @@ export default function Sidebar({ role, isOwner }: { role?: string; isOwner?: bo
                       key={item.href}
                       href={item.href}
                       title={item.label}
-                      className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition ${
+                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition ${
                         active
                           ? "bg-white/14 text-white border border-white/20"
                           : "text-cream/65 hover:text-white hover:bg-white/8 border border-transparent"
                       }`}
                     >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                          active ? "bg-emerald-400" : "bg-white/25"
-                        }`}
-                      />
+                      <span className="text-[0.95rem] leading-none shrink-0 w-4 text-center">{item.icon}</span>
                       {!collapsed && <span className="truncate">{item.label}</span>}
                     </Link>
                   );
