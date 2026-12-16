@@ -2,6 +2,7 @@ import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { createTask, updateTaskStatus, deleteTask } from "@/lib/actions";
 import { redirect } from "next/navigation";
+import Modal from "@/components/Modal";
 
 const VIEWS = [
   { key: "mes_taches", label: "Mes tâches" },
@@ -85,7 +86,48 @@ export default async function TachesPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-ink mb-1">Tâches</h1>
+      <div className="flex items-start justify-between gap-4 mb-1">
+        <h1 className="text-2xl font-semibold text-ink">Tâches</h1>
+        <Modal buttonLabel="Nouvelle tâche" title="Nouvelle tâche" id="ajouter">
+          <form action={createTask} className="grid sm:grid-cols-2 gap-3">
+            <input
+              name="title"
+              required
+              placeholder="Titre"
+              className="sm:col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm"
+            />
+            <select name="property_id" defaultValue={prefillPropertyId} className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">Bien lié —</option>
+              {properties.map((p: any) => (
+                <option key={p.id} value={p.id}>{p.label}</option>
+              ))}
+            </select>
+            <select name="category" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="autre">Catégorie —</option>
+              <option value="administratif">Administratif</option>
+              <option value="technique">Technique</option>
+              <option value="financier">Financier</option>
+              <option value="relance">Relance</option>
+              <option value="commercial">Commercial</option>
+            </select>
+            <select name="priority" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="normale">Priorité normale</option>
+              <option value="haute">Priorité haute</option>
+              <option value="basse">Priorité basse</option>
+            </select>
+            <input name="due_date" type="date" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <select name="assigned_to" className="sm:col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">Assigné à (moi par défaut)</option>
+              {team.map((u: any) => (
+                <option key={u.id} value={u.id}>{u.full_name}</option>
+              ))}
+            </select>
+            <button className="sm:col-span-2 rounded-lg px-4 py-2 text-sm font-medium bg-forest-700 text-white hover:bg-forest-900 transition">
+              Créer
+            </button>
+          </form>
+        </Modal>
+      </div>
       <p className="text-ink/75 mb-6">Moteur de tâches — relances, interventions, suivis administratifs.</p>
 
       <div className="glass-card rounded-full p-1 flex flex-wrap gap-1 text-xs font-medium mb-6 w-fit">
@@ -94,53 +136,12 @@ export default async function TachesPage({
             key={v.key}
             href={`/dashboard/taches?view=${v.key}`}
             className={`px-3 py-1.5 rounded-full transition ${
-              view === v.key ? "bg-amber-500 text-white" : "text-ink/75 hover:text-ink"
+              view === v.key ? "bg-forest-700 text-white" : "text-ink/75 hover:text-ink"
             }`}
           >
             {v.label}
           </a>
         ))}
-      </div>
-
-      <div className="glass-card rounded-2xl p-6 mb-6" id="ajouter">
-        <h2 className="text-sm font-semibold text-ink mb-4">Nouvelle tâche</h2>
-        <form action={createTask} className="grid sm:grid-cols-6 gap-3 items-end">
-          <input
-            name="title"
-            required
-            placeholder="Titre"
-            className="sm:col-span-2 rounded-lg px-3 py-2 text-sm bg-ink/90"
-          />
-          <select name="property_id" defaultValue={prefillPropertyId} className="rounded-lg px-3 py-2 text-sm bg-ink/90">
-            <option value="">Bien lié —</option>
-            {properties.map((p: any) => (
-              <option key={p.id} value={p.id}>{p.label}</option>
-            ))}
-          </select>
-          <select name="category" className="rounded-lg px-3 py-2 text-sm bg-ink/90">
-            <option value="autre">Catégorie —</option>
-            <option value="administratif">Administratif</option>
-            <option value="technique">Technique</option>
-            <option value="financier">Financier</option>
-            <option value="relance">Relance</option>
-            <option value="commercial">Commercial</option>
-          </select>
-          <select name="priority" className="rounded-lg px-3 py-2 text-sm bg-ink/90">
-            <option value="normale">Priorité normale</option>
-            <option value="haute">Priorité haute</option>
-            <option value="basse">Priorité basse</option>
-          </select>
-          <input name="due_date" type="date" className="rounded-lg px-3 py-2 text-sm bg-ink/90" />
-          <select name="assigned_to" className="rounded-lg px-3 py-2 text-sm bg-ink/90">
-            <option value="">Assigné à (moi par défaut)</option>
-            {team.map((u: any) => (
-              <option key={u.id} value={u.id}>{u.full_name}</option>
-            ))}
-          </select>
-          <button className="rounded-lg px-4 py-2 text-sm font-medium bg-amber-500 text-white hover:bg-amber-400 transition sm:col-span-1">
-            Créer
-          </button>
-        </form>
       </div>
 
       <div className="space-y-3">

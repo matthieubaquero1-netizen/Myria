@@ -69,15 +69,15 @@ export default async function EquipePage() {
         <form action={inviteCommercial} className="grid sm:grid-cols-4 gap-3 items-end">
           <div>
             <label className="text-xs text-ink/70 block mb-1">Nom complet</label>
-            <input name="full_name" required className="w-full rounded-xl px-3 py-2 text-sm bg-ink/90" />
+            <input name="full_name" required className="w-full rounded-xl px-3 py-2 text-sm bg-white/90" />
           </div>
           <div>
             <label className="text-xs text-ink/70 block mb-1">Email</label>
-            <input name="email" type="email" required className="w-full rounded-xl px-3 py-2 text-sm bg-ink/90" />
+            <input name="email" type="email" required className="w-full rounded-xl px-3 py-2 text-sm bg-white/90" />
           </div>
           <div>
             <label className="text-xs text-ink/70 block mb-1">Pôle</label>
-            <select name="pole" required className="w-full rounded-xl px-3 py-2 text-sm bg-ink/90">
+            <select name="pole" required className="w-full rounded-xl px-3 py-2 text-sm bg-white/90">
               <option value="location">Location</option>
               <option value="transaction">Transaction</option>
             </select>

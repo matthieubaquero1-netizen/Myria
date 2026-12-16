@@ -2,6 +2,7 @@ import { getSession } from "@/lib/auth";
 import { query, queryOne } from "@/lib/db";
 import { createProperty, deleteProperty } from "@/lib/actions";
 import { redirect } from "next/navigation";
+import Modal from "@/components/Modal";
 
 const STATUS_FILTERS = [
   { key: "tous", label: "Tous" },
@@ -58,7 +59,35 @@ export default async function BiensPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-ink mb-1">Biens</h1>
+      <div className="flex items-start justify-between gap-4 mb-1">
+        <h1 className="text-2xl font-semibold text-ink">Biens</h1>
+        <Modal buttonLabel="Ajouter un bien" title="Ajouter un bien" id="ajouter">
+          <form action={createProperty} className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <input name="label" placeholder="Libellé (ex. T3 Centre-ville)" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <select name="type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="local">Local commercial</option>
+              <option value="garage">Garage</option>
+            </select>
+            <input name="address" placeholder="Adresse" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="postal_code" placeholder="Code postal" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="city" placeholder="Ville" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="surface_m2" type="number" step="0.1" placeholder="Surface (m²)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="rooms" type="number" placeholder="Pièces" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <select name="owner_id" className="col-span-2 sm:col-span-1 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">Sans propriétaire</option>
+              {owners.map((o) => (
+                <option key={o.id} value={o.id}>{o.full_name}</option>
+              ))}
+            </select>
+            <input name="estimated_value" type="number" placeholder="Valeur estimée (€)" className="col-span-2 sm:col-span-3 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <button type="submit" className="col-span-2 sm:col-span-3 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
+              Ajouter
+            </button>
+          </form>
+        </Modal>
+      </div>
       <p className="text-ink/60 mb-4">{properties.length} bien(s) en portefeuille.</p>
 
       <div className="glass-card rounded-full p-1 flex flex-wrap gap-1 text-xs font-medium mb-6 w-fit">
@@ -91,33 +120,6 @@ export default async function BiensPage({
         </div>
       )}
 
-      <div className="glass-card-light rounded-2xl p-5 mb-8" id="ajouter">
-        <h2 className="text-sm font-semibold text-ink mb-3">Ajouter un bien</h2>
-        <form action={createProperty} className="grid grid-cols-3 gap-3">
-          <input name="label" placeholder="Libellé (ex. T3 Centre-ville)" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <select name="type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="appartement">Appartement</option>
-            <option value="maison">Maison</option>
-            <option value="local">Local commercial</option>
-            <option value="garage">Garage</option>
-          </select>
-          <input name="address" placeholder="Adresse" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="postal_code" placeholder="Code postal" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="city" placeholder="Ville" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="surface_m2" type="number" step="0.1" placeholder="Surface (m²)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="rooms" type="number" placeholder="Pièces" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <select name="owner_id" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="">Sans propriétaire</option>
-            {owners.map((o) => (
-              <option key={o.id} value={o.id}>{o.full_name}</option>
-            ))}
-          </select>
-          <input name="estimated_value" type="number" placeholder="Valeur estimée (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <button type="submit" className="bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
-            Ajouter
-          </button>
-        </form>
-      </div>
 
       <div className="glass-card-light rounded-2xl overflow-hidden">
         <table className="w-full text-sm">

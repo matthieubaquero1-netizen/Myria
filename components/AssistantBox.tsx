@@ -64,7 +64,7 @@ export default function AssistantBox({ routes, suggestions }: Props) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Que puis-je faire pour vous ?"
-          className="flex-1 rounded-xl px-4 py-2.5 text-sm bg-ink/90 text-ink placeholder:text-ink/40 focus:outline-none"
+          className="flex-1 rounded-xl px-4 py-2.5 text-sm bg-white/90 text-ink placeholder:text-ink/40 focus:outline-none"
         />
         <button
           type="submit"

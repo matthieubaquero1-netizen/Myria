@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { createOwner, deleteOwner } from "@/lib/actions";
+import Modal from "@/components/Modal";
 
 export default async function ProprietairesPage() {
   const session = await getSession();
@@ -14,21 +15,21 @@ export default async function ProprietairesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-ink mb-1">Propriétaires</h1>
-      <p className="text-ink/75 mb-6">{owners.length} propriétaire(s).</p>
-
-      <div className="glass-card-light rounded-2xl p-5 mb-8" id="ajouter">
-        <h2 className="text-sm font-semibold text-ink mb-3">Ajouter un propriétaire</h2>
-        <form action={createOwner} className="grid grid-cols-4 gap-3">
-          <input name="full_name" placeholder="Nom complet" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="email" type="email" placeholder="Email" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="phone" placeholder="Téléphone" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="address" placeholder="Adresse" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <button type="submit" className="col-span-4 md:col-span-1 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
-            Ajouter
-          </button>
-        </form>
+      <div className="flex items-start justify-between gap-4 mb-1">
+        <h1 className="text-2xl font-semibold text-ink">Propriétaires</h1>
+        <Modal buttonLabel="Ajouter un propriétaire" title="Ajouter un propriétaire" id="ajouter">
+          <form action={createOwner} className="grid grid-cols-2 gap-3">
+            <input name="full_name" placeholder="Nom complet" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="email" type="email" placeholder="Email" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="phone" placeholder="Téléphone" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="address" placeholder="Adresse" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
+              Ajouter
+            </button>
+          </form>
+        </Modal>
       </div>
+      <p className="text-ink/75 mb-6">{owners.length} propriétaire(s).</p>
 
       <div className="glass-card-light rounded-2xl overflow-hidden">
         <table className="w-full text-sm">

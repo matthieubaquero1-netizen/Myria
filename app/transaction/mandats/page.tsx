@@ -2,6 +2,7 @@ import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { createMandate, updateMandateCommission } from "@/lib/actions";
 import Link from "next/link";
+import Modal from "@/components/Modal";
 
 const STAGE_LABEL: Record<string, string> = {
   prospection: "Prospection",
@@ -51,7 +52,45 @@ export default async function MandatsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-ink mb-1">Biens à vendre</h1>
+      <div className="flex items-start justify-between gap-4 mb-1">
+        <h1 className="text-2xl font-semibold text-ink">Biens à vendre</h1>
+        <Modal buttonLabel="Ajouter un mandat" title="Ajouter un mandat" id="ajouter">
+          <form action={createMandate} className="grid grid-cols-2 gap-3">
+            <input name="label" placeholder="Libellé (ex. T3 vue mer)" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <select name="type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="terrain">Terrain</option>
+              <option value="local">Local commercial</option>
+            </select>
+            <select name="mandate_type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="simple">Mandat simple</option>
+              <option value="exclusif">Mandat exclusif</option>
+            </select>
+            <input name="address" placeholder="Adresse" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="city" placeholder="Ville" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="price" type="number" placeholder="Prix (€)" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="commission_pct" type="number" step="0.1" defaultValue={4} placeholder="Commission (%)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <select name="owner_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">— Propriétaire —</option>
+              {owners.map((o: any) => (
+                <option key={o.id} value={o.id}>{o.full_name}</option>
+              ))}
+            </select>
+            {!isCommercial && (
+              <select name="agent_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+                <option value="">Sans commercial (géré par vous)</option>
+                {agents.map((a: any) => (
+                  <option key={a.id} value={a.id}>{a.full_name}</option>
+                ))}
+              </select>
+            )}
+            <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
+              Ajouter le mandat
+            </button>
+          </form>
+        </Modal>
+      </div>
       <p className="text-ink/75 mb-6">{mandates.length} mandat(s) de vente.</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
@@ -65,43 +104,6 @@ export default async function MandatsPage() {
         </div>
       </div>
 
-      <div className="mb-8 pb-8 border-b border-ink/12" id="ajouter">
-        <h2 className="text-sm font-semibold text-ink/90 mb-4">Ajouter un mandat</h2>
-        <form action={createMandate} className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <input name="label" placeholder="Libellé (ex. T3 vue mer)" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <select name="type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="appartement">Appartement</option>
-            <option value="maison">Maison</option>
-            <option value="terrain">Terrain</option>
-            <option value="local">Local commercial</option>
-          </select>
-          <select name="mandate_type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="simple">Mandat simple</option>
-            <option value="exclusif">Mandat exclusif</option>
-          </select>
-          <input name="address" placeholder="Adresse" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="city" placeholder="Ville" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="price" type="number" placeholder="Prix (€)" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="commission_pct" type="number" step="0.1" defaultValue={4} placeholder="Commission (%)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <select name="owner_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="">— Propriétaire —</option>
-            {owners.map((o: any) => (
-              <option key={o.id} value={o.id}>{o.full_name}</option>
-            ))}
-          </select>
-          {!isCommercial && (
-            <select name="agent_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
-              <option value="">Sans commercial (géré par vous)</option>
-              {agents.map((a: any) => (
-                <option key={a.id} value={a.id}>{a.full_name}</option>
-              ))}
-            </select>
-          )}
-          <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
-            Ajouter le mandat
-          </button>
-        </form>
-      </div>
 
       <div className="glass-card-light rounded-lg overflow-hidden">
         <table className="w-full text-sm">

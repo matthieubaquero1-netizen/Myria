@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { createOffer, updateOfferStatus } from "@/lib/actions";
+import Modal from "@/components/Modal";
 
 const STATUS_LABEL: Record<string, string> = {
   en_attente: "En attente",
@@ -34,30 +35,30 @@ export default async function OffresPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-ink mb-1">Offres</h1>
-      <p className="text-ink/75 mb-6">{offers.length} offre(s) reçue(s).</p>
-
-      <div className="glass-card-light rounded-2xl p-5 mb-8">
-        <h2 className="text-sm font-semibold text-ink mb-3">Enregistrer une offre</h2>
-        <form action={createOffer} className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <select name="mandate_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="">— Bien —</option>
-            {mandates.map((m: any) => (
-              <option key={m.id} value={m.id}>{m.label}</option>
-            ))}
-          </select>
-          <select name="buyer_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="">— Acheteur —</option>
-            {buyers.map((b: any) => (
-              <option key={b.id} value={b.id}>{b.full_name}</option>
-            ))}
-          </select>
-          <input name="amount" type="number" placeholder="Montant (€)" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <button type="submit" className="bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
-            Enregistrer
-          </button>
-        </form>
+      <div className="flex items-start justify-between gap-4 mb-1">
+        <h1 className="text-2xl font-semibold text-ink">Offres</h1>
+        <Modal buttonLabel="Enregistrer une offre" title="Enregistrer une offre" id="ajouter">
+          <form action={createOffer} className="grid grid-cols-2 gap-3">
+            <select name="mandate_id" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">— Bien —</option>
+              {mandates.map((m: any) => (
+                <option key={m.id} value={m.id}>{m.label}</option>
+              ))}
+            </select>
+            <select name="buyer_id" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">— Acheteur —</option>
+              {buyers.map((b: any) => (
+                <option key={b.id} value={b.id}>{b.full_name}</option>
+              ))}
+            </select>
+            <input name="amount" type="number" placeholder="Montant (€)" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
+              Enregistrer
+            </button>
+          </form>
+        </Modal>
       </div>
+      <p className="text-ink/75 mb-6">{offers.length} offre(s) reçue(s).</p>
 
       <div className="glass-card-light rounded-2xl overflow-hidden">
         <table className="w-full text-sm">

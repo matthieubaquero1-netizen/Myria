@@ -3,6 +3,7 @@ import { query } from "@/lib/db";
 import { createLease, terminateLease, updateLeaseFees } from "@/lib/actions";
 import { redirect } from "next/navigation";
 import { defaultPathFor } from "@/lib/rbac";
+import Modal from "@/components/Modal";
 
 export default async function BauxPage() {
   const session = await getSession();
@@ -35,40 +36,40 @@ export default async function BauxPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-ink mb-1">Baux</h1>
-      <p className="text-ink/75 mb-6">{leases.length} bail / baux.</p>
-
-      <div className="glass-card-light rounded-2xl p-5 mb-8">
-        <h2 className="text-sm font-semibold text-ink mb-3">Créer un bail</h2>
-        <form action={createLease} className="grid grid-cols-4 gap-3">
-          <select name="property_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="">Bien</option>
-            {properties.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-          </select>
-          <select name="tenant_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="">Locataire</option>
-            {tenants.map((t) => <option key={t.id} value={t.id}>{t.full_name}</option>)}
-          </select>
-          <input name="rent_amount" type="number" step="0.01" placeholder="Loyer (€)" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="charges_amount" type="number" step="0.01" placeholder="Charges (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="deposit_amount" type="number" step="0.01" placeholder="Dépôt de garantie (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="start_date" type="date" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="end_date" type="date" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="irl_index" type="number" step="0.01" placeholder="Indice IRL" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="location_fee" type="number" step="0.01" placeholder="Honoraires location (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <input name="gestion_fee_pct" type="number" step="0.1" defaultValue={8} placeholder="% gestion" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-          <select name="agent_id" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-            <option value="">Sans commercial (géré par vous)</option>
-            {agents.map((a) => <option key={a.id} value={a.id}>{a.full_name}</option>)}
-          </select>
-          <button type="submit" className="bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
-            Créer le bail
-          </button>
-        </form>
-        {properties.length === 0 && (
-          <p className="text-xs text-amber-600 mt-3">Aucun bien disponible — ajoutez d'abord un bien non loué.</p>
-        )}
+      <div className="flex items-start justify-between gap-4 mb-1">
+        <h1 className="text-2xl font-semibold text-ink">Baux</h1>
+        <Modal buttonLabel="Créer un bail" title="Créer un bail" id="ajouter">
+          <form action={createLease} className="grid grid-cols-2 gap-3">
+            <select name="property_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">Bien</option>
+              {properties.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+            </select>
+            <select name="tenant_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">Locataire</option>
+              {tenants.map((t) => <option key={t.id} value={t.id}>{t.full_name}</option>)}
+            </select>
+            <input name="rent_amount" type="number" step="0.01" placeholder="Loyer (€)" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="charges_amount" type="number" step="0.01" placeholder="Charges (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="deposit_amount" type="number" step="0.01" placeholder="Dépôt de garantie (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="start_date" type="date" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="end_date" type="date" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="irl_index" type="number" step="0.01" placeholder="Indice IRL" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="location_fee" type="number" step="0.01" placeholder="Honoraires location (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <input name="gestion_fee_pct" type="number" step="0.1" defaultValue={8} placeholder="% gestion" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
+            <select name="agent_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
+              <option value="">Sans commercial (géré par vous)</option>
+              {agents.map((a) => <option key={a.id} value={a.id}>{a.full_name}</option>)}
+            </select>
+            <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
+              Créer le bail
+            </button>
+          </form>
+          {properties.length === 0 && (
+            <p className="text-xs text-amber-600 mt-3">Aucun bien disponible — ajoutez d'abord un bien non loué.</p>
+          )}
+        </Modal>
       </div>
+      <p className="text-ink/75 mb-6">{leases.length} bail / baux.</p>
 
       <div className="glass-card-light rounded-2xl overflow-hidden">
         <table className="w-full text-sm">
