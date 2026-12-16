@@ -5,6 +5,15 @@ import { useRouter } from "next/navigation";
 
 type Hit = { href: string; label: string; subtitle: string; group: string };
 
+const QUICK_ACTIONS: Hit[] = [
+  { href: "/dashboard/biens#ajouter", label: "Ajouter un bien", subtitle: "Création rapide", group: "Action" },
+  { href: "/dashboard/locataires#ajouter", label: "Ajouter un locataire", subtitle: "Création rapide", group: "Action" },
+  { href: "/dashboard/taches#ajouter", label: "Ajouter une tâche", subtitle: "Création rapide", group: "Action" },
+  { href: "/transaction/mandats#ajouter", label: "Créer un mandat", subtitle: "Création rapide", group: "Action" },
+  { href: "/dashboard/agenda", label: "Ouvrir l'agenda", subtitle: "Navigation", group: "Aller à" },
+  { href: "/dashboard/pilotage", label: "Ouvrir le pilotage", subtitle: "Navigation", group: "Aller à" },
+];
+
 export default function GlobalSearch() {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -54,14 +63,15 @@ export default function GlobalSearch() {
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
+    const list = q.trim().length >= 2 ? hits : QUICK_ACTIONS;
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActive((a) => Math.min(a + 1, hits.length - 1));
+      setActive((a) => Math.min(a + 1, list.length - 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActive((a) => Math.max(a - 1, 0));
-    } else if (e.key === "Enter" && hits[active]) {
-      go(hits[active]);
+    } else if (e.key === "Enter" && list[active]) {
+      go(list[active]);
     }
   }
 
@@ -100,20 +110,20 @@ export default function GlobalSearch() {
               {q.trim().length >= 2 && hits.length === 0 && (
                 <p className="px-4 py-6 text-sm text-ink/50 text-center">Aucun résultat pour « {q} ».</p>
               )}
-              {hits.map((h, i) => (
+              {(q.trim().length >= 2 ? hits : QUICK_ACTIONS).map((h, i) => (
                 <button
                   key={`${h.group}-${h.label}-${i}`}
                   onClick={() => go(h)}
                   onMouseEnter={() => setActive(i)}
                   className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 text-sm transition ${
-                    i === active ? "bg-ink/12" : ""
+                    i === active ? "bg-forest-500/10 border-l-2 border-forest-500" : "border-l-2 border-transparent"
                   }`}
                 >
                   <span className="min-w-0">
                     <span className="block text-ink truncate">{h.label}</span>
                     <span className="block text-ink/50 text-xs truncate">{h.subtitle}</span>
                   </span>
-                  <span className="text-[0.68rem] uppercase tracking-wide text-emerald-400 shrink-0">{h.group}</span>
+                  <span className="text-[0.68rem] uppercase tracking-wide text-emerald-500 shrink-0">{h.group}</span>
                 </button>
               ))}
             </div>

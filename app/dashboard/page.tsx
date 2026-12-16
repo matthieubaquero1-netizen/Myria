@@ -181,7 +181,7 @@ export default async function DashboardHome() {
               cy="70"
               r={radius}
               fill="none"
-              stroke="#2f6bff"
+              stroke="#1a3d2e"
               strokeWidth="12"
               strokeLinecap="round"
               strokeDasharray={circumference}

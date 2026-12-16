@@ -72,7 +72,7 @@ export default async function QuittancesPage() {
                 cy="46"
                 r={radius}
                 fill="none"
-                stroke="#2f6bff"
+                stroke="#1a3d2e"
                 strokeWidth="9"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
