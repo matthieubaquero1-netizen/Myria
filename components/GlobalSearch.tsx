@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-type Hit = { href: string; label: string; subtitle: string; group: string };
+type Hit = { href: string; label: string; subtitle: string; group: string; photo?: string | null };
 
 export default function GlobalSearch() {
   const [open, setOpen] = useState(false);
@@ -109,9 +109,21 @@ export default function GlobalSearch() {
                     i === active ? "bg-ink/12" : ""
                   }`}
                 >
-                  <span className="min-w-0">
-                    <span className="block text-ink truncate">{h.label}</span>
-                    <span className="block text-ink/50 text-xs truncate">{h.subtitle}</span>
+                  <span className="min-w-0 flex items-center gap-2.5">
+                    {h.group === "Biens" && (
+                      <span className="h-8 w-8 shrink-0 rounded-md overflow-hidden bg-forest-50 flex items-center justify-center">
+                        {h.photo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={h.photo} alt="" className="h-full w-full object-cover" />
+                        ) : (
+                          <span className="text-forest-300 text-xs" aria-hidden>🏠</span>
+                        )}
+                      </span>
+                    )}
+                    <span className="min-w-0">
+                      <span className="block text-ink truncate">{h.label}</span>
+                      <span className="block text-ink/50 text-xs truncate">{h.subtitle}</span>
+                    </span>
                   </span>
                   <span className="text-[0.68rem] uppercase tracking-wide text-emerald-400 shrink-0">{h.group}</span>
                 </button>

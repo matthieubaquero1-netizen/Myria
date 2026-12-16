@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
+import { getCoverPhotosForProperties } from "@/lib/photo-actions";
 
-type Hit = { href: string; label: string; subtitle: string; group: string };
+type Hit = { href: string; label: string; subtitle: string; group: string; photo?: string | null };
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -34,7 +35,8 @@ export async function GET(req: NextRequest) {
         [agencyId, like]
       ),
     ]);
-    for (const p of properties) hits.push({ href: "/dashboard/biens", label: p.label, subtitle: p.address, group: "Biens" });
+    const coverPhotos = await getCoverPhotosForProperties(properties.map((p: any) => p.id));
+    for (const p of properties) hits.push({ href: `/dashboard/biens/${p.id}`, label: p.label, subtitle: p.address, group: "Biens", photo: coverPhotos[p.id] || null });
     for (const o of owners) hits.push({ href: "/dashboard/proprietaires", label: o.full_name, subtitle: o.email || "Propriétaire", group: "Propriétaires" });
     for (const t of tenants) hits.push({ href: "/dashboard/locataires", label: t.full_name, subtitle: t.email || "Locataire", group: "Locataires" });
     for (const t of tasks) hits.push({ href: "/dashboard/taches", label: t.title, subtitle: `Tâche · ${t.status}`, group: "Tâches" });

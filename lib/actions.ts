@@ -257,6 +257,46 @@ export async function deleteProperty(formData: FormData) {
   revalidatePath("/dashboard/biens");
 }
 
+export async function updateProperty(formData: FormData) {
+  const session = await requireAgency();
+  const id = Number(formData.get("id"));
+  const ownerId = formData.get("owner_id") ? Number(formData.get("owner_id")) : null;
+  await query(
+    `UPDATE properties SET
+       owner_id = $1, label = $2, address = $3, city = $4, postal_code = $5,
+       type = $6, surface_m2 = $7, rooms = $8, estimated_value = $9, description = $10,
+       floor = $11, features = $12, updated_at = now()
+     WHERE id = $13 AND agency_id = $14`,
+    [
+      ownerId,
+      String(formData.get("label") || ""),
+      String(formData.get("address") || ""),
+      String(formData.get("city") || ""),
+      String(formData.get("postal_code") || ""),
+      String(formData.get("type") || "appartement"),
+      formData.get("surface_m2") ? Number(formData.get("surface_m2")) : null,
+      formData.get("rooms") ? Number(formData.get("rooms")) : null,
+      formData.get("estimated_value") ? Number(formData.get("estimated_value")) : null,
+      String(formData.get("description") || "").trim() || null,
+      String(formData.get("floor") || "").trim() || null,
+      String(formData.get("features") || "").trim() || null,
+      id,
+      session.agencyId,
+    ]
+  );
+  revalidatePath(`/dashboard/biens/${id}`);
+  revalidatePath("/dashboard/biens");
+}
+
+export async function setBiensViewMode(formData: FormData) {
+  const session = await requireAgency();
+  const mode = String(formData.get("mode") || "grid") === "table" ? "table" : "grid";
+  await query("UPDATE users SET biens_view_mode = $1 WHERE id = $2", [mode, session.userId]);
+  revalidatePath("/dashboard/biens");
+  const returnTo = String(formData.get("return_to") || "/dashboard/biens");
+  redirect(returnTo);
+}
+
 // ---------- LEASES ----------
 
 export async function createLease(formData: FormData) {

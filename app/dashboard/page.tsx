@@ -5,6 +5,8 @@ import Link from "next/link";
 import { defaultPathFor } from "@/lib/rbac";
 import AssistantBox from "@/components/AssistantBox";
 import OnboardingChecklist from "@/components/OnboardingChecklist";
+import PropertyCard from "@/components/PropertyCard";
+import { getCoverPhotosForProperties } from "@/lib/photo-actions";
 import { GESTION_LOCATION_ROUTES, GESTION_SUGGESTIONS } from "@/lib/assistant-routes";
 
 export default async function DashboardHome() {
@@ -144,6 +146,20 @@ export default async function DashboardHome() {
     })),
   ].slice(0, 8);
 
+  const portfolioProperties = await query<any>(
+    `SELECT p.id, p.label, p.address, p.city, p.type, p.rooms, p.surface_m2, p.status, p.estimated_value,
+       o.full_name as owner_name, o.id as owner_id, te.full_name as tenant_name, l.rent_amount as rent
+     FROM properties p
+     LEFT JOIN owners o ON o.id = p.owner_id
+     LEFT JOIN leases l ON l.property_id = p.id AND l.status = 'actif'
+     LEFT JOIN tenants te ON te.id = l.tenant_id
+     WHERE p.agency_id = $1
+     ORDER BY (p.status != 'loue') DESC, p.created_at DESC
+     LIMIT 4`,
+    [agencyId]
+  );
+  const portfolioCovers = await getCoverPhotosForProperties(portfolioProperties.map((p: any) => p.id));
+
   const occupancy = propertiesCount > 0 ? Math.round((rentedCount / propertiesCount) * 100) : 0;
 
   const radius = 54;
@@ -197,6 +213,41 @@ export default async function DashboardHome() {
           </div>
         </div>
       </div>
+
+      {/* Votre portefeuille immobilier */}
+      {propertiesCount > 0 && (
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-sm font-semibold text-ink/85">Votre portefeuille immobilier</h2>
+            <Link href="/dashboard/biens" className="glass-pill px-3 py-1 text-xs text-ink/80 hover:text-ink">
+              Voir tous les biens →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {portfolioProperties.map((p: any) => (
+              <PropertyCard
+                key={p.id}
+                property={{
+                  id: p.id,
+                  label: p.label,
+                  address: p.address,
+                  city: p.city,
+                  type: p.type,
+                  rooms: p.rooms,
+                  surface_m2: p.surface_m2,
+                  status: p.status,
+                  owner_name: p.owner_name,
+                  owner_id: p.owner_id,
+                  tenant_name: p.tenant_name,
+                  rent: p.rent,
+                  estimated_value: p.estimated_value,
+                  coverUrl: portfolioCovers[p.id] || null,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Priorités intelligentes */}
       <div className="glass-card rounded-2xl p-6 mb-6">

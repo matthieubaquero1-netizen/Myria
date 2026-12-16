@@ -1,5 +1,6 @@
 import { getSession } from "@/lib/auth";
 import { getEtatLocatif } from "@/lib/actions";
+import { getCoverPhotosForProperties } from "@/lib/photo-actions";
 import { redirect, notFound } from "next/navigation";
 import { defaultPathFor } from "@/lib/rbac";
 import Link from "next/link";
@@ -20,6 +21,7 @@ export default async function EtatLocatifPage({ params }: { params: Promise<{ id
   if (!data) notFound();
 
   const { owner, properties, lines, totals } = data;
+  const coverPhotos = await getCoverPhotosForProperties(properties.map((p: any) => p.id));
 
   return (
     <div>
@@ -62,10 +64,20 @@ export default async function EtatLocatifPage({ params }: { params: Promise<{ id
       <h2 className="text-sm font-semibold text-ink/85 mb-3">Biens du propriétaire</h2>
       <div className="grid sm:grid-cols-2 gap-3 mb-8">
         {properties.map((p: any) => (
-          <div key={p.id} className="glass-card-light rounded-2xl p-4">
-            <p className="font-medium text-ink">{p.label}</p>
-            <p className="text-sm text-ink/60">{p.address}{p.city ? `, ${p.city}` : ""}</p>
-          </div>
+          <Link key={p.id} href={`/dashboard/biens/${p.id}`} className="glass-card-light rounded-2xl p-4 flex items-center gap-3 hover:ring-2 hover:ring-forest-300/60 transition">
+            <div className="h-12 w-12 shrink-0 rounded-lg overflow-hidden bg-forest-50 flex items-center justify-center">
+              {coverPhotos[p.id] ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={coverPhotos[p.id]} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <span className="text-forest-300" aria-hidden>🏠</span>
+              )}
+            </div>
+            <div className="min-w-0">
+              <p className="font-medium text-ink truncate">{p.label}</p>
+              <p className="text-sm text-ink/60 truncate">{p.address}{p.city ? `, ${p.city}` : ""}</p>
+            </div>
+          </Link>
         ))}
         {properties.length === 0 && <p className="text-ink/50 text-sm">Aucun bien enregistré pour ce propriétaire.</p>}
       </div>

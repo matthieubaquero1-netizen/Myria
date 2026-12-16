@@ -338,6 +338,33 @@ CREATE TABLE IF NOT EXISTS rent_revisions (
   applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_rent_revisions_lease ON rent_revisions(lease_id);
+
+-- Photos des biens (stockage réel sur Vercel Blob ; blob_pathname sert à
+-- supprimer le fichier côté stockage quand la photo est retirée).
+CREATE TABLE IF NOT EXISTS property_photos (
+  id SERIAL PRIMARY KEY,
+  agency_id INTEGER NOT NULL REFERENCES agencies(id) ON DELETE CASCADE,
+  property_id INTEGER NOT NULL REFERENCES properties(id) ON DELETE CASCADE,
+  url TEXT NOT NULL,
+  blob_pathname TEXT,
+  category TEXT NOT NULL DEFAULT 'autre',
+  is_cover BOOLEAN NOT NULL DEFAULT false,
+  position INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_property_photos_property ON property_photos(property_id, position);
+
+-- Préférence d'affichage du catalogue (grille visuelle ou table compacte),
+-- mémorisée par utilisateur.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS biens_view_mode TEXT NOT NULL DEFAULT 'grid';
+
+-- Pour le tri "récemment mis à jour" du catalogue de biens.
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();
+
+-- Fiche bien détaillée : description, étage, équipements.
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS description TEXT;
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS floor TEXT;
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS features TEXT;
 `;
 
 let initPromise: Promise<void> | null = null;

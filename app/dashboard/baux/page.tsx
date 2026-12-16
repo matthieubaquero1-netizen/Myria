@@ -6,6 +6,7 @@ import { defaultPathFor } from "@/lib/rbac";
 import Modal from "@/components/Modal";
 import CreateLeaseForm from "@/components/CreateLeaseForm";
 import Link from "next/link";
+import { getCoverPhotosForProperties } from "@/lib/photo-actions";
 
 export default async function BauxPage() {
   const session = await getSession();
@@ -22,6 +23,7 @@ export default async function BauxPage() {
      WHERE l.agency_id = $1 ORDER BY l.created_at DESC`,
     [agencyId]
   );
+  const coverPhotos = await getCoverPhotosForProperties(leases.map((l: any) => l.property_id));
 
   const properties = await query<any>(
     "SELECT id, label FROM properties WHERE agency_id = $1 AND status != 'loue' ORDER BY label",
@@ -58,6 +60,7 @@ export default async function BauxPage() {
         <table className="w-full text-sm">
           <thead className="bg-forest-50 text-ink/70">
             <tr>
+              <th className="text-left px-4 py-2 font-medium"></th>
               <th className="text-left px-4 py-2 font-medium">Bien</th>
               <th className="text-left px-4 py-2 font-medium">Locataire</th>
               <th className="text-left px-4 py-2 font-medium">Catégorie</th>
@@ -72,7 +75,19 @@ export default async function BauxPage() {
           <tbody>
             {leases.map((l) => (
               <tr key={l.id} className="border-t border-forest-50">
-                <td className="px-4 py-3">{l.property_label}</td>
+                <td className="px-4 py-2">
+                  <div className="h-10 w-10 rounded-lg overflow-hidden bg-forest-50 flex items-center justify-center">
+                    {coverPhotos[l.property_id] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={coverPhotos[l.property_id]} alt="" className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="text-forest-300 text-sm" aria-hidden>🏠</span>
+                    )}
+                  </div>
+                </td>
+                <td className="px-4 py-3">
+                  <Link href={`/dashboard/biens/${l.property_id}`} className="hover:underline">{l.property_label}</Link>
+                </td>
                 <td className="px-4 py-3">{l.tenant_name}</td>
                 <td className="px-4 py-3">
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${l.bail_category === "commercial" ? "bg-amber-100 text-amber-700" : "bg-ink/5 text-ink/60"}`}>
@@ -126,7 +141,7 @@ export default async function BauxPage() {
               </tr>
             ))}
             {leases.length === 0 && (
-              <tr><td colSpan={9} className="px-4 py-6 text-center text-ink/50">Aucun bail pour l'instant.</td></tr>
+              <tr><td colSpan={10} className="px-4 py-6 text-center text-ink/50">Aucun bail pour l'instant.</td></tr>
             )}
           </tbody>
         </table>

@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { createTask, updateTaskStatus, deleteTask } from "@/lib/actions";
+import { getCoverPhotosForProperties } from "@/lib/photo-actions";
 import { redirect } from "next/navigation";
 import Modal from "@/components/Modal";
 
@@ -79,6 +80,7 @@ export default async function TachesPage({
     "SELECT id, label FROM properties WHERE agency_id = $1 ORDER BY label",
     [agencyId]
   );
+  const coverPhotos = await getCoverPhotosForProperties(tasks.map((t: any) => t.property_id).filter(Boolean));
   const team = await query<any>(
     "SELECT id, full_name FROM users WHERE agency_id = $1 AND status = 'actif' ORDER BY full_name",
     [agencyId]
@@ -147,7 +149,18 @@ export default async function TachesPage({
       <div className="space-y-3">
         {tasks.map((t: any) => (
           <div key={t.id} className="glass-card-light rounded-2xl p-4 flex items-center justify-between gap-4">
-            <div className="min-w-0">
+            <div className="min-w-0 flex items-center gap-3">
+              {t.property_id && (
+                <div className="h-10 w-10 shrink-0 rounded-lg overflow-hidden bg-forest-50 flex items-center justify-center">
+                  {coverPhotos[t.property_id] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={coverPhotos[t.property_id]} alt="" className="h-full w-full object-cover" />
+                  ) : (
+                    <span className="text-forest-300 text-sm" aria-hidden>🏠</span>
+                  )}
+                </div>
+              )}
+              <div className="min-w-0">
               <div className="flex items-center gap-2 mb-1">
                 <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${PRIORITY_COLOR[t.priority]}`}>
                   {t.priority}
@@ -159,6 +172,7 @@ export default async function TachesPage({
                 {t.assignee_name ? `${t.assignee_name} · ` : ""}
                 {t.due_date ? `échéance ${t.due_date}` : "sans échéance"}
               </p>
+              </div>
             </div>
             <form action={updateTaskStatus} className="flex items-center gap-2 shrink-0">
               <input type="hidden" name="id" value={t.id} />

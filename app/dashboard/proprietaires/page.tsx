@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { createOwner, deleteOwner } from "@/lib/actions";
+import { getCoverPhotosForProperties } from "@/lib/photo-actions";
 import Modal from "@/components/Modal";
 
 export default async function ProprietairesPage() {
@@ -12,6 +13,18 @@ export default async function ProprietairesPage() {
      FROM owners o WHERE o.agency_id = $1 ORDER BY o.created_at DESC`,
     [agencyId]
   );
+
+  const ownerProperties = await query<any>(
+    `SELECT id, owner_id FROM properties WHERE agency_id = $1 AND owner_id IS NOT NULL`,
+    [agencyId]
+  );
+  const coverPhotos = await getCoverPhotosForProperties(ownerProperties.map((p: any) => p.id));
+  const thumbsByOwner: Record<number, string[]> = {};
+  for (const p of ownerProperties) {
+    const url = coverPhotos[p.id];
+    if (!url) continue;
+    (thumbsByOwner[p.owner_id] ||= []).push(url);
+  }
 
   return (
     <div>
@@ -35,6 +48,7 @@ export default async function ProprietairesPage() {
         <table className="w-full text-sm">
           <thead className="bg-forest-50 text-ink/70">
             <tr>
+              <th className="text-left px-4 py-2 font-medium"></th>
               <th className="text-left px-4 py-2 font-medium">Nom</th>
               <th className="text-left px-4 py-2 font-medium">Contact</th>
               <th className="text-left px-4 py-2 font-medium">Biens</th>
@@ -46,6 +60,18 @@ export default async function ProprietairesPage() {
           <tbody>
             {owners.map((o) => (
               <tr key={o.id} className="border-t border-forest-50">
+                <td className="px-4 py-2">
+                  {thumbsByOwner[o.id]?.length ? (
+                    <div className="flex -space-x-2">
+                      {thumbsByOwner[o.id].slice(0, 3).map((url, i) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img key={i} src={url} alt="" className="h-8 w-8 rounded-lg object-cover border-2 border-white" />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="h-8 w-8 rounded-lg bg-forest-50 flex items-center justify-center text-forest-300 text-xs">🏠</div>
+                  )}
+                </td>
                 <td className="px-4 py-3">
                   {o.full_name}
                   {o.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-600 align-middle">DEMO</span>}
@@ -71,7 +97,7 @@ export default async function ProprietairesPage() {
               </tr>
             ))}
             {owners.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-6 text-center text-ink/50">Aucun propriétaire pour l'instant.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-6 text-center text-ink/50">Aucun propriétaire pour l'instant.</td></tr>
             )}
           </tbody>
         </table>
