@@ -47,7 +47,7 @@ export default function Sidebar({ role }: { role?: string }) {
                 href={p.homeHref}
                 title={p.label}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  active ? "bg-amber-500 text-forest-900" : "text-cream/70 hover:text-white hover:bg-white/8"
+                  active ? "bg-amber-500 text-white" : "text-cream/70 hover:text-white hover:bg-white/8"
                 }`}
               >
                 <span className="h-2 w-2 rounded-full bg-current shrink-0" />

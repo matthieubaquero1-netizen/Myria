@@ -31,7 +31,7 @@ export default async function QuittancesPage() {
     en_retard: "En retard",
   };
   const statusColor: Record<string, string> = {
-    emise: "bg-amber-400/20 text-amber-700",
+    emise: "bg-amber-400/20 text-amber-600",
     payee: "bg-forest-50 text-forest-700",
     en_retard: "bg-amber-100 text-amber-600",
   };
@@ -81,26 +81,26 @@ export default async function QuittancesPage() {
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-lg font-bold text-white">{recoveryRate}%</span>
+              <span className="text-lg font-bold text-ink">{recoveryRate}%</span>
             </div>
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-white leading-tight">Encaissement automatique</h1>
-            <p className="text-white/70 text-sm mt-1">Génération et suivi des quittances de loyer.</p>
+            <h1 className="text-2xl md:text-3xl font-bold text-ink leading-tight">Encaissement automatique</h1>
+            <p className="text-ink/70 text-sm mt-1">Génération et suivi des quittances de loyer.</p>
           </div>
         </div>
         <div className="flex gap-8">
           <div>
-            <p className="text-xs text-white/60 mb-1">Encaissé ce mois</p>
-            <p className="text-xl font-semibold text-white">{totalCollected.toLocaleString("fr-FR")} €</p>
+            <p className="text-xs text-ink/60 mb-1">Encaissé ce mois</p>
+            <p className="text-xl font-semibold text-ink">{totalCollected.toLocaleString("fr-FR")} €</p>
           </div>
           <div>
-            <p className="text-xs text-white/60 mb-1">En attente</p>
-            <p className="text-xl font-semibold text-white">{totalPending.toLocaleString("fr-FR")} €</p>
+            <p className="text-xs text-ink/60 mb-1">En attente</p>
+            <p className="text-xl font-semibold text-ink">{totalPending.toLocaleString("fr-FR")} €</p>
           </div>
           <div>
-            <p className="text-xs text-white/60 mb-1">Quittances</p>
-            <p className="text-xl font-semibold text-white">{totalCount}</p>
+            <p className="text-xs text-ink/60 mb-1">Quittances</p>
+            <p className="text-xl font-semibold text-ink">{totalCount}</p>
           </div>
         </div>
       </div>

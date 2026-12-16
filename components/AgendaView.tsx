@@ -11,19 +11,22 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 // Couleurs par catégorie — fond + bordure + texte, façon blocs calendrier.
+// Note : "amber" et "emerald" sont les noms de l'accent de marque (bleu) dans ce thème,
+// donc les catégories utilisent d'autres teintes Tailwind (orange, green) pour rester
+// de vraies couleurs distinctes et lisibles sur fond clair.
 const CATEGORY_STYLE: Record<string, string> = {
-  rdv: "bg-sky-500/20 border-sky-400/40 text-sky-100",
-  visite: "bg-amber-500/20 border-amber-400/40 text-amber-100",
-  signature: "bg-emerald-500/20 border-emerald-400/40 text-emerald-100",
-  etat_des_lieux: "bg-violet-500/20 border-violet-400/40 text-violet-100",
-  autre: "bg-white/10 border-white/20 text-white/80",
+  rdv: "bg-sky-100 border-sky-300 text-sky-700",
+  visite: "bg-orange-100 border-orange-300 text-orange-700",
+  signature: "bg-green-100 border-green-300 text-green-700",
+  etat_des_lieux: "bg-violet-100 border-violet-300 text-violet-700",
+  autre: "bg-ink/8 border-ink/20 text-ink/70",
 };
 const CATEGORY_DOT: Record<string, string> = {
-  rdv: "bg-sky-400",
-  visite: "bg-amber-400",
-  signature: "bg-emerald-400",
-  etat_des_lieux: "bg-violet-400",
-  autre: "bg-white/50",
+  rdv: "bg-sky-500",
+  visite: "bg-orange-500",
+  signature: "bg-green-500",
+  etat_des_lieux: "bg-violet-500",
+  autre: "bg-ink/50",
 };
 
 const DAY_LABELS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -156,8 +159,8 @@ export default async function AgendaView({
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-white mb-1">Agenda partagé</h1>
-          <p className="text-white/60 text-sm">
+          <h1 className="text-2xl font-semibold text-ink mb-1">Agenda partagé</h1>
+          <p className="text-ink/60 text-sm">
             Un seul calendrier pour toute l'équipe — location, transaction et gestion voient les mêmes événements.
           </p>
         </div>
@@ -247,7 +250,7 @@ export default async function AgendaView({
                       selected
                         ? "bg-forest-700 text-white font-semibold"
                         : isToday
-                        ? "bg-amber-100 text-amber-700 font-semibold"
+                        ? "bg-amber-100 text-amber-600 font-semibold"
                         : inMonth
                         ? "text-ink/70 hover:bg-forest-50"
                         : "text-ink/25"
@@ -357,7 +360,7 @@ export default async function AgendaView({
                   >
                     <span
                       className={`text-xs h-5 w-5 flex items-center justify-center rounded-full ${
-                        isToday ? "bg-amber-400 text-white font-semibold" : inMonth ? "text-ink/70" : "text-ink/30"
+                        isToday ? "bg-forest-500 text-white font-semibold" : inMonth ? "text-ink/70" : "text-ink/30"
                       }`}
                     >
                       {d.getDate()}
@@ -393,9 +396,9 @@ export default async function AgendaView({
                   const isToday = isSameDay(d, today);
                   return (
                     <div key={di} className="border-l border-forest-50 first:border-l-0">
-                      <div className={`h-12 border-b border-forest-50 flex flex-col items-center justify-center ${isToday ? "bg-amber-50/60" : ""}`}>
+                      <div className={`h-12 border-b border-forest-50 flex flex-col items-center justify-center ${isToday ? "bg-forest-50/70" : ""}`}>
                         <span className="text-[0.65rem] text-ink/40 uppercase">{DAY_LABELS[(d.getDay() + 6) % 7]}</span>
-                        <span className={`text-sm font-semibold ${isToday ? "text-amber-700" : "text-ink/80"}`}>{d.getDate()}</span>
+                        <span className={`text-sm font-semibold ${isToday ? "text-forest-700" : "text-ink/80"}`}>{d.getDate()}</span>
                       </div>
                       {allDayEvents.length > 0 && (
                         <div className="px-1 py-1 border-b border-forest-50 space-y-0.5">

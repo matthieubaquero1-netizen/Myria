@@ -64,8 +64,8 @@ export default async function RelocationPage({
   if (!openRelocation && property.status === "loue" && !done) {
     return (
       <div className="max-w-xl mx-auto text-center py-20">
-        <p className="text-white/80 mb-2">{property.label} est actuellement loué.</p>
-        <p className="text-white/50 text-sm mb-6">
+        <p className="text-ink/80 mb-2">{property.label} est actuellement loué.</p>
+        <p className="text-ink/50 text-sm mb-6">
           {lastLease?.tenant_name && `Locataire : ${lastLease.tenant_name} · `}
           Loyer : {lastLease ? `${Number(lastLease.rent_amount).toLocaleString("fr-FR")} €` : "—"}
         </p>
@@ -114,7 +114,7 @@ export default async function RelocationPage({
             <div><p className="text-white/50">Date d'entrée</p><p className="text-white font-medium">{newLease?.start_date || "—"}</p></div>
             <div><p className="text-white/50">Bail</p><p className="text-white font-medium">Créé et actif</p></div>
           </div>
-          <Link href="/dashboard/baux" className="bg-amber-500 text-forest-900 rounded-lg px-5 py-2.5 text-sm font-semibold hover:brightness-105 transition">
+          <Link href="/dashboard/baux" className="bg-forest-700 text-white rounded-lg px-5 py-2.5 text-sm font-semibold hover:bg-forest-900 transition">
             Accéder à la fiche de gestion →
           </Link>
         </div>
@@ -124,10 +124,10 @@ export default async function RelocationPage({
 
   return (
     <div className="max-w-4xl mx-auto">
-      <Link href="/dashboard/biens" className="text-xs text-white/50 hover:text-white">← Retour au portefeuille</Link>
-      <h1 className="text-2xl font-semibold text-white mt-2 mb-1">Remise en location</h1>
-      <p className="text-white/75 mb-1">{property.label} · {property.address}{property.city ? `, ${property.city}` : ""}</p>
-      <p className="text-white/50 text-sm mb-6">
+      <Link href="/dashboard/biens" className="text-xs text-ink/50 hover:text-ink">← Retour au portefeuille</Link>
+      <h1 className="text-2xl font-semibold text-ink mt-2 mb-1">Remise en location</h1>
+      <p className="text-ink/75 mb-1">{property.label} · {property.address}{property.city ? `, ${property.city}` : ""}</p>
+      <p className="text-ink/50 text-sm mb-6">
         Propriétaire : {property.owner_name || "—"}
         {lastLease && ` · Ancien loyer : ${Number(lastLease.rent_amount).toLocaleString("fr-FR")} €`}
         {vacantSince && ` · Vacant depuis le ${vacantSince}`}
@@ -137,23 +137,23 @@ export default async function RelocationPage({
       <div className="glass-card rounded-xl p-4 mb-8 flex items-center gap-2">
         {["Logement", "Conditions", "Annonce", "Candidatures", "Entrée"].map((label, i) => (
           <div key={label} className="flex-1 flex items-center gap-2">
-            <div className={`h-1.5 flex-1 rounded-full ${i < stepsDone ? "bg-emerald-400" : "bg-white/15"}`} />
-            <span className={`text-xs hidden sm:inline ${i < stepsDone ? "text-emerald-400" : "text-white/40"}`}>{label}</span>
+            <div className={`h-1.5 flex-1 rounded-full ${i < stepsDone ? "bg-emerald-400" : "bg-ink/15"}`} />
+            <span className={`text-xs hidden sm:inline ${i < stepsDone ? "text-emerald-400" : "text-ink/40"}`}>{label}</span>
           </div>
         ))}
       </div>
 
       {/* Cockpit vacance */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-        <div><p className="text-xs text-white/50">Jours de vacance</p><p className="text-lg font-semibold text-white">{vacancyDays ?? "—"}</p></div>
-        <div><p className="text-xs text-white/50">Loyer cible</p><p className="text-lg font-semibold text-white">{targetRent ? `${Number(targetRent).toLocaleString("fr-FR")} €` : "—"}</p></div>
-        <div><p className="text-xs text-white/50">Perte locative estimée</p><p className="text-lg font-semibold text-amber-400">{estimatedLoss ? `${estimatedLoss.toLocaleString("fr-FR")} €` : "—"}</p></div>
-        <div><p className="text-xs text-white/50">Candidatures</p><p className="text-lg font-semibold text-white">{candidates.length}</p></div>
+        <div><p className="text-xs text-ink/50">Jours de vacance</p><p className="text-lg font-semibold text-ink">{vacancyDays ?? "—"}</p></div>
+        <div><p className="text-xs text-ink/50">Loyer cible</p><p className="text-lg font-semibold text-ink">{targetRent ? `${Number(targetRent).toLocaleString("fr-FR")} €` : "—"}</p></div>
+        <div><p className="text-xs text-ink/50">Perte locative estimée</p><p className="text-lg font-semibold text-forest-700">{estimatedLoss ? `${estimatedLoss.toLocaleString("fr-FR")} €` : "—"}</p></div>
+        <div><p className="text-xs text-ink/50">Candidatures</p><p className="text-lg font-semibold text-ink">{candidates.length}</p></div>
       </div>
 
       {/* Étape 1 */}
-      <section className="mb-8 pb-8 border-b border-white/12">
-        <h2 className="text-sm font-semibold text-white mb-3">1. Préparer le logement {step1Done && <span className="text-emerald-400">✓</span>}</h2>
+      <section className="mb-8 pb-8 border-b border-ink/12">
+        <h2 className="text-sm font-semibold text-ink mb-3">1. Préparer le logement {step1Done && <span className="text-emerald-400">✓</span>}</h2>
         <form action={updateRelocationStep1} className="space-y-2">
           <input type="hidden" name="relocation_id" value={relocation.id} />
           <input type="hidden" name="property_id" value={propertyId} />
@@ -163,21 +163,21 @@ export default async function RelocationPage({
             ["step1_nettoyage_fait", "Nettoyage effectué"],
             ["step1_diagnostics_verifies", "Diagnostics vérifiés et à jour"],
           ].map(([key, label]) => (
-            <label key={key} className="flex items-center gap-2 text-sm text-white/80">
+            <label key={key} className="flex items-center gap-2 text-sm text-ink/80">
               <input type="checkbox" name={key} defaultChecked={relocation[key]} className="accent-emerald-500" />
               {label}
             </label>
           ))}
           <div className="flex gap-3 pt-2">
             <button type="submit" className="bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">Enregistrer</button>
-            <Link href={`/dashboard/taches?property_id=${propertyId}`} className="glass-pill rounded-lg px-4 py-2 text-sm text-white/80 flex items-center">+ Créer une intervention / tâche</Link>
+            <Link href={`/dashboard/taches?property_id=${propertyId}`} className="glass-pill rounded-lg px-4 py-2 text-sm text-ink/80 flex items-center">+ Créer une intervention / tâche</Link>
           </div>
         </form>
       </section>
 
       {/* Étape 2 */}
-      <section className="mb-8 pb-8 border-b border-white/12">
-        <h2 className="text-sm font-semibold text-white mb-3">2. Définir les conditions de location {step2Done && <span className="text-emerald-400">✓</span>}</h2>
+      <section className="mb-8 pb-8 border-b border-ink/12">
+        <h2 className="text-sm font-semibold text-ink mb-3">2. Définir les conditions de location {step2Done && <span className="text-emerald-400">✓</span>}</h2>
         <form action={updateRelocationStep2} className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <input type="hidden" name="relocation_id" value={relocation.id} />
           <input type="hidden" name="property_id" value={propertyId} />
@@ -188,7 +188,7 @@ export default async function RelocationPage({
             <option value="nue">Location nue</option>
             <option value="meublee">Location meublée</option>
           </select>
-          <label className="col-span-2 flex items-center gap-2 text-sm text-white/80">
+          <label className="col-span-2 flex items-center gap-2 text-sm text-ink/80">
             <input type="checkbox" name="furnished" defaultChecked={relocation.furnished} className="accent-emerald-500" /> Logement meublé
           </label>
           <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">Enregistrer les conditions</button>
@@ -196,9 +196,9 @@ export default async function RelocationPage({
       </section>
 
       {/* Étape 3 */}
-      <section className="mb-8 pb-8 border-b border-white/12">
-        <h2 className="text-sm font-semibold text-white mb-3">3. Préparer l'annonce {step3Done && <span className="text-emerald-400">✓</span>}</h2>
-        <p className="text-xs text-white/50 mb-3">
+      <section className="mb-8 pb-8 border-b border-ink/12">
+        <h2 className="text-sm font-semibold text-ink mb-3">3. Préparer l'annonce {step3Done && <span className="text-emerald-400">✓</span>}</h2>
+        <p className="text-xs text-ink/50 mb-3">
           Diffusion et génération IA de l'annonce : bientôt disponible (aucune intégration de publication n'existe encore). Vous pouvez dès maintenant rédiger la description pour la garder prête.
         </p>
         <form action={updateRelocationStep3} className="space-y-3">
@@ -210,8 +210,8 @@ export default async function RelocationPage({
       </section>
 
       {/* Étape 4 */}
-      <section className="mb-8 pb-8 border-b border-white/12">
-        <h2 className="text-sm font-semibold text-white mb-3">4. Gérer les candidatures et les visites</h2>
+      <section className="mb-8 pb-8 border-b border-ink/12">
+        <h2 className="text-sm font-semibold text-ink mb-3">4. Gérer les candidatures et les visites</h2>
         <form action={addRentalCandidate} className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
           <input type="hidden" name="relocation_id" value={relocation.id} />
           <input type="hidden" name="property_id" value={propertyId} />
@@ -222,14 +222,14 @@ export default async function RelocationPage({
         </form>
 
         {candidates.length === 0 ? (
-          <p className="text-sm text-white/50">Aucune candidature pour l'instant.</p>
+          <p className="text-sm text-ink/50">Aucune candidature pour l'instant.</p>
         ) : (
           <div className="space-y-2">
             {candidates.map((c: any) => (
-              <div key={c.id} className="flex items-center justify-between gap-3 text-sm py-2 border-b border-white/8">
+              <div key={c.id} className="flex items-center justify-between gap-3 text-sm py-2 border-b border-ink/8">
                 <div>
-                  <p className="text-white">{c.full_name}</p>
-                  <p className="text-white/50 text-xs">{c.email || c.phone || "—"}</p>
+                  <p className="text-ink">{c.full_name}</p>
+                  <p className="text-ink/50 text-xs">{c.email || c.phone || "—"}</p>
                 </div>
                 <form action={updateCandidateStatus} className="flex items-center gap-2">
                   <input type="hidden" name="id" value={c.id} />
@@ -244,9 +244,9 @@ export default async function RelocationPage({
 
       {/* Étape 5 */}
       <section className="mb-8">
-        <h2 className="text-sm font-semibold text-white mb-3">5. Préparer l'entrée du locataire</h2>
+        <h2 className="text-sm font-semibold text-ink mb-3">5. Préparer l'entrée du locataire</h2>
         {candidates.filter((c: any) => c.status === "retenu" || c.status === "a_etudier" || c.status === "dossier_recu").length === 0 ? (
-          <p className="text-sm text-white/50">Sélectionnez d'abord un candidat ci-dessus (statut « Dossier reçu » ou plus avancé) pour finaliser son entrée.</p>
+          <p className="text-sm text-ink/50">Sélectionnez d'abord un candidat ci-dessus (statut « Dossier reçu » ou plus avancé) pour finaliser son entrée.</p>
         ) : (
           <form action={finalizeRelocation} className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <input type="hidden" name="relocation_id" value={relocation.id} />
@@ -264,7 +264,7 @@ export default async function RelocationPage({
             <input name="rent_amount" type="number" required placeholder="Loyer (€)" defaultValue={relocation.target_rent || ""} className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
             <input name="charges_amount" type="number" placeholder="Charges (€)" defaultValue={relocation.target_charges || ""} className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
             <input name="deposit_amount" type="number" placeholder="Dépôt (€)" defaultValue={relocation.target_deposit || ""} className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <button type="submit" className="bg-amber-500 text-forest-900 rounded-lg px-3 py-2 text-sm font-semibold hover:brightness-105 transition">
+            <button type="submit" className="bg-amber-500 text-white rounded-lg px-3 py-2 text-sm font-semibold hover:brightness-105 transition">
               Créer le bail & finaliser
             </button>
           </form>

@@ -25,14 +25,14 @@ export default async function TenantPortal({ params }: { params: Promise<{ token
       <div className="max-w-3xl mx-auto">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-6 transition"
+          className="inline-flex items-center gap-2 text-ink/80 hover:text-ink text-sm font-medium mb-6 transition"
         >
           <span aria-hidden="true">←</span> Retour au CRM
         </Link>
 
         <div className="glass-card rounded-3xl p-8 mb-6">
-          <p className="text-white/70 text-sm mb-1">Espace locataire</p>
-          <h1 className="text-3xl font-bold text-white">Bonjour {tenant.full_name}</h1>
+          <p className="text-ink/70 text-sm mb-1">Espace locataire</p>
+          <h1 className="text-3xl font-bold text-ink">Bonjour {tenant.full_name}</h1>
         </div>
 
         {lease ? (
@@ -44,10 +44,10 @@ export default async function TenantPortal({ params }: { params: Promise<{ token
             </p>
           </div>
         ) : (
-          <p className="text-white/60 text-sm mb-6">Aucun bail actif.</p>
+          <p className="text-ink/60 text-sm mb-6">Aucun bail actif.</p>
         )}
 
-        <h2 className="text-sm font-semibold text-white/85 mb-3">Vos quittances</h2>
+        <h2 className="text-sm font-semibold text-ink/85 mb-3">Vos quittances</h2>
         <div className="glass-card-light rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
             <thead className="text-ink/70">

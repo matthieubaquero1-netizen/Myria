@@ -85,8 +85,8 @@ export default async function TachesPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Tâches</h1>
-      <p className="text-white/75 mb-6">Moteur de tâches — relances, interventions, suivis administratifs.</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Tâches</h1>
+      <p className="text-ink/75 mb-6">Moteur de tâches — relances, interventions, suivis administratifs.</p>
 
       <div className="glass-card rounded-full p-1 flex flex-wrap gap-1 text-xs font-medium mb-6 w-fit">
         {VIEWS.map((v) => (
@@ -94,7 +94,7 @@ export default async function TachesPage({
             key={v.key}
             href={`/dashboard/taches?view=${v.key}`}
             className={`px-3 py-1.5 rounded-full transition ${
-              view === v.key ? "bg-amber-500 text-forest-900" : "text-white/75 hover:text-white"
+              view === v.key ? "bg-amber-500 text-white" : "text-ink/75 hover:text-ink"
             }`}
           >
             {v.label}
@@ -103,21 +103,21 @@ export default async function TachesPage({
       </div>
 
       <div className="glass-card rounded-2xl p-6 mb-6" id="ajouter">
-        <h2 className="text-sm font-semibold text-white mb-4">Nouvelle tâche</h2>
+        <h2 className="text-sm font-semibold text-ink mb-4">Nouvelle tâche</h2>
         <form action={createTask} className="grid sm:grid-cols-6 gap-3 items-end">
           <input
             name="title"
             required
             placeholder="Titre"
-            className="sm:col-span-2 rounded-lg px-3 py-2 text-sm bg-white/90"
+            className="sm:col-span-2 rounded-lg px-3 py-2 text-sm bg-ink/90"
           />
-          <select name="property_id" defaultValue={prefillPropertyId} className="rounded-lg px-3 py-2 text-sm bg-white/90">
+          <select name="property_id" defaultValue={prefillPropertyId} className="rounded-lg px-3 py-2 text-sm bg-ink/90">
             <option value="">Bien lié —</option>
             {properties.map((p: any) => (
               <option key={p.id} value={p.id}>{p.label}</option>
             ))}
           </select>
-          <select name="category" className="rounded-lg px-3 py-2 text-sm bg-white/90">
+          <select name="category" className="rounded-lg px-3 py-2 text-sm bg-ink/90">
             <option value="autre">Catégorie —</option>
             <option value="administratif">Administratif</option>
             <option value="technique">Technique</option>
@@ -125,19 +125,19 @@ export default async function TachesPage({
             <option value="relance">Relance</option>
             <option value="commercial">Commercial</option>
           </select>
-          <select name="priority" className="rounded-lg px-3 py-2 text-sm bg-white/90">
+          <select name="priority" className="rounded-lg px-3 py-2 text-sm bg-ink/90">
             <option value="normale">Priorité normale</option>
             <option value="haute">Priorité haute</option>
             <option value="basse">Priorité basse</option>
           </select>
-          <input name="due_date" type="date" className="rounded-lg px-3 py-2 text-sm bg-white/90" />
-          <select name="assigned_to" className="rounded-lg px-3 py-2 text-sm bg-white/90">
+          <input name="due_date" type="date" className="rounded-lg px-3 py-2 text-sm bg-ink/90" />
+          <select name="assigned_to" className="rounded-lg px-3 py-2 text-sm bg-ink/90">
             <option value="">Assigné à (moi par défaut)</option>
             {team.map((u: any) => (
               <option key={u.id} value={u.id}>{u.full_name}</option>
             ))}
           </select>
-          <button className="rounded-lg px-4 py-2 text-sm font-medium bg-amber-500 text-forest-900 hover:bg-amber-400 transition sm:col-span-1">
+          <button className="rounded-lg px-4 py-2 text-sm font-medium bg-amber-500 text-white hover:bg-amber-400 transition sm:col-span-1">
             Créer
           </button>
         </form>

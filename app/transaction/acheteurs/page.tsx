@@ -12,8 +12,8 @@ export default async function AcheteursPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Acheteurs</h1>
-      <p className="text-white/75 mb-6">{buyers.length} acheteur(s) en recherche.</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Acheteurs</h1>
+      <p className="text-ink/75 mb-6">{buyers.length} acheteur(s) en recherche.</p>
 
       <div className="glass-card-light rounded-2xl p-5 mb-8" id="ajouter">
         <h2 className="text-sm font-semibold text-ink mb-3">Ajouter un acheteur</h2>

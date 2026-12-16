@@ -35,8 +35,8 @@ export default async function BauxPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Baux</h1>
-      <p className="text-white/75 mb-6">{leases.length} bail / baux.</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Baux</h1>
+      <p className="text-ink/75 mb-6">{leases.length} bail / baux.</p>
 
       <div className="glass-card-light rounded-2xl p-5 mb-8">
         <h2 className="text-sm font-semibold text-ink mb-3">Créer un bail</h2>

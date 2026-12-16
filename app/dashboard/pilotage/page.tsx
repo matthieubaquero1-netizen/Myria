@@ -72,17 +72,17 @@ export default async function PilotagePage() {
   return (
     <div>
       <div className="glass-card rounded-3xl p-8 mb-6">
-        <p className="text-white/70 text-sm mb-2">Pilotage de l'agence</p>
-        <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-2">
+        <p className="text-ink/70 text-sm mb-2">Pilotage de l'agence</p>
+        <h1 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-2">
           Vue d'ensemble, tous métiers confondus
         </h1>
-        <p className="text-white/60 text-sm">
+        <p className="text-ink/60 text-sm">
           Transaction, location et gestion locative — un seul coup d'œil sur la performance globale de l'agence,
           indépendamment des cockpits opérationnels de chaque pôle.
         </p>
       </div>
 
-      <h2 className="text-sm font-semibold text-white/85 mb-3">Chiffre d'affaires du groupe — par métier</h2>
+      <h2 className="text-sm font-semibold text-ink/85 mb-3">Chiffre d'affaires du groupe — par métier</h2>
       <div className="grid md:grid-cols-4 gap-4 mb-8">
         <div className="glass-emerald rounded-2xl p-6 flex flex-col justify-between">
           <p className="text-sm text-white/70">Total agence HT</p>
@@ -134,18 +134,18 @@ export default async function PilotagePage() {
 
       <div className="grid lg:grid-cols-2 gap-4">
         <div className="glass-card rounded-2xl p-6">
-          <h2 className="text-sm font-semibold text-white mb-4">Dernières ventes conclues</h2>
+          <h2 className="text-sm font-semibold text-ink mb-4">Dernières ventes conclues</h2>
           {recentSales.length === 0 ? (
-            <p className="text-sm text-white/60">Aucune vente conclue pour l'instant.</p>
+            <p className="text-sm text-ink/60">Aucune vente conclue pour l'instant.</p>
           ) : (
             <ul className="space-y-3">
               {recentSales.map((s: any, i: number) => (
                 <li key={i} className="flex items-center justify-between text-sm">
                   <div>
-                    <p className="text-white/90">{s.label}{s.city ? ` — ${s.city}` : ""}</p>
-                    <p className="text-xs text-white/50">{s.agent_name || "—"}</p>
+                    <p className="text-ink/90">{s.label}{s.city ? ` — ${s.city}` : ""}</p>
+                    <p className="text-xs text-ink/50">{s.agent_name || "—"}</p>
                   </div>
-                  <p className="font-semibold text-amber-400">
+                  <p className="font-semibold text-forest-700">
                     {(Number(s.price) * (Number(s.commission_pct) / 100)).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
                   </p>
                 </li>
@@ -154,18 +154,18 @@ export default async function PilotagePage() {
           )}
         </div>
         <div className="glass-card rounded-2xl p-6">
-          <h2 className="text-sm font-semibold text-white mb-4">Derniers baux (honoraires de location)</h2>
+          <h2 className="text-sm font-semibold text-ink mb-4">Derniers baux (honoraires de location)</h2>
           {recentLeases.length === 0 ? (
-            <p className="text-sm text-white/60">Aucun bail pour l'instant.</p>
+            <p className="text-sm text-ink/60">Aucun bail pour l'instant.</p>
           ) : (
             <ul className="space-y-3">
               {recentLeases.map((l: any, i: number) => (
                 <li key={i} className="flex items-center justify-between text-sm">
                   <div>
-                    <p className="text-white/90">{l.property_label}</p>
-                    <p className="text-xs text-white/50">{l.tenant_name} · {l.start_date}</p>
+                    <p className="text-ink/90">{l.property_label}</p>
+                    <p className="text-xs text-ink/50">{l.tenant_name} · {l.start_date}</p>
                   </div>
-                  <p className="font-semibold text-amber-400">
+                  <p className="font-semibold text-forest-700">
                     {Number(l.location_fee).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
                   </p>
                 </li>

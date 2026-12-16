@@ -35,13 +35,13 @@ export default async function EditMandatePage({ params }: { params: Promise<{ id
     <div className="max-w-2xl">
       <Link
         href="/transaction/mandats"
-        className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-6 transition"
+        className="inline-flex items-center gap-2 text-ink/80 hover:text-ink text-sm font-medium mb-6 transition"
       >
         <span aria-hidden="true">←</span> Retour aux mandats
       </Link>
 
-      <h1 className="text-2xl font-semibold text-white mb-1">Modifier le mandat</h1>
-      <p className="text-white/75 mb-6">{mandate.label}</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Modifier le mandat</h1>
+      <p className="text-ink/75 mb-6">{mandate.label}</p>
 
       <form action={updateMandate} className="glass-card-light rounded-2xl p-6 grid grid-cols-2 gap-3">
         <input type="hidden" name="id" value={mandate.id} />

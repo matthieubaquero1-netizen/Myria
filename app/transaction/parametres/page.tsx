@@ -14,8 +14,8 @@ export default async function TransactionParametresPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Réglages — Transaction</h1>
-      <p className="text-white/75 mb-6">Ces réglages sont communs avec le pôle Location (même agence, même équipe).</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Réglages — Transaction</h1>
+      <p className="text-ink/75 mb-6">Ces réglages sont communs avec le pôle Location (même agence, même équipe).</p>
 
       <div className="grid md:grid-cols-2 gap-4">
         {SECTIONS.map((s) => (

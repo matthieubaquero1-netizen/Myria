@@ -51,15 +51,15 @@ export default async function BiensPage({
   };
   const statusColor: Record<string, string> = {
     disponible: "bg-forest-50 text-forest-700",
-    loue: "bg-amber-400/20 text-amber-700",
+    loue: "bg-amber-400/20 text-amber-600",
     vendu: "bg-amber-100 text-amber-600",
     en_syndic: "bg-forest-100 text-forest-700",
   };
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Biens</h1>
-      <p className="text-white/75 mb-4">{properties.length} bien(s) en portefeuille.</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Biens</h1>
+      <p className="text-ink/60 mb-4">{properties.length} bien(s) en portefeuille.</p>
 
       <div className="glass-card rounded-full p-1 flex flex-wrap gap-1 text-xs font-medium mb-6 w-fit">
         {STATUS_FILTERS.map((f) => (
@@ -67,7 +67,7 @@ export default async function BiensPage({
             key={f.key}
             href={f.key === "tous" ? "/dashboard/biens" : `/dashboard/biens?statut=${f.key}`}
             className={`px-3 py-1.5 rounded-full transition ${
-              statut === f.key ? "bg-amber-500 text-forest-900" : "text-white/75 hover:text-white"
+              statut === f.key ? "bg-forest-700 text-white" : "text-ink/60 hover:text-ink"
             }`}
           >
             {f.label}
@@ -85,7 +85,7 @@ export default async function BiensPage({
             </p>
           </div>
           <div className="text-right">
-            <p className="text-2xl font-semibold text-amber-400">{myStats.baux}</p>
+            <p className="text-2xl font-semibold text-forest-700">{myStats.baux}</p>
             <p className="text-xs text-white/60">bail/baux en gestion active</p>
           </div>
         </div>
@@ -136,7 +136,7 @@ export default async function BiensPage({
               <tr key={p.id} className="border-t border-forest-50">
                 <td className="px-4 py-3">
                   {p.label} <span className="text-ink/50">· {p.type}</span>
-                  {p.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 align-middle">DEMO</span>}
+                  {p.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-600 align-middle">DEMO</span>}
                 </td>
                 <td className="px-4 py-3 text-ink/70">{p.address}{p.city ? `, ${p.city}` : ""}</td>
                 <td className="px-4 py-3 text-ink/70">{p.owner_name || "—"}</td>

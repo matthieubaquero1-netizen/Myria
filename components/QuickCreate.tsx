@@ -35,7 +35,7 @@ export default function QuickCreate({ role }: { role?: string }) {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((o) => !o)}
-        className="h-9 w-9 rounded-lg bg-amber-500 text-forest-900 font-bold text-lg flex items-center justify-center hover:brightness-105 transition"
+        className="h-9 w-9 rounded-lg bg-amber-500 text-white font-bold text-lg flex items-center justify-center hover:brightness-105 transition"
         title="Création rapide"
       >
         +
@@ -47,7 +47,7 @@ export default function QuickCreate({ role }: { role?: string }) {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block px-3.5 py-2 text-sm text-white/80 hover:text-white hover:bg-white/10 transition"
+              className="block px-3.5 py-2 text-sm text-ink/80 hover:text-ink hover:bg-ink/10 transition"
             >
               {item.label}
             </Link>

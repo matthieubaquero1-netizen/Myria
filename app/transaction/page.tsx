@@ -52,41 +52,41 @@ export default async function TransactionDashboard() {
     <div>
       <div className="glass-card rounded-3xl p-8 mb-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div>
-          <p className="text-white/70 text-sm mb-2">Pôle Transaction{isCommercial ? " — votre activité" : ""}</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+          <p className="text-ink/70 text-sm mb-2">Pôle Transaction{isCommercial ? " — votre activité" : ""}</p>
+          <h1 className="text-3xl md:text-4xl font-bold text-ink leading-tight">
             {mandates.length} mandat(s) {isCommercial ? "à votre nom" : "en portefeuille"}
           </h1>
         </div>
         <div className="flex gap-8">
           {isCommercial ? (
             <div>
-              <p className="text-xs text-white/60 mb-1">Votre chiffre d'affaires (ventes conclues)</p>
-              <p className="text-xl font-semibold text-amber-400">{monCA.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
+              <p className="text-xs text-ink/60 mb-1">Votre chiffre d'affaires (ventes conclues)</p>
+              <p className="text-xl font-semibold text-forest-700">{monCA.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
             </div>
           ) : (
             <>
               <div>
-                <p className="text-xs text-white/60 mb-1">Chiffre d'affaires agence (ventes conclues)</p>
-                <p className="text-xl font-semibold text-amber-400">{monCA.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
+                <p className="text-xs text-ink/60 mb-1">Chiffre d'affaires agence (ventes conclues)</p>
+                <p className="text-xl font-semibold text-forest-700">{monCA.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €</p>
               </div>
               <div>
-                <p className="text-xs text-white/60 mb-1">Volume en cours</p>
-                <p className="text-xl font-semibold text-white">{volumeEnCours.toLocaleString("fr-FR")} €</p>
+                <p className="text-xs text-ink/60 mb-1">Volume en cours</p>
+                <p className="text-xl font-semibold text-ink">{volumeEnCours.toLocaleString("fr-FR")} €</p>
               </div>
             </>
           )}
           <div>
-            <p className="text-xs text-white/60 mb-1">Acheteurs</p>
-            <p className="text-xl font-semibold text-white">{buyersCount}</p>
+            <p className="text-xs text-ink/60 mb-1">Acheteurs</p>
+            <p className="text-xl font-semibold text-ink">{buyersCount}</p>
           </div>
           <div>
-            <p className="text-xs text-white/60 mb-1">Offres en attente</p>
-            <p className="text-xl font-semibold text-white">{activeOffersCount}</p>
+            <p className="text-xs text-ink/60 mb-1">Offres en attente</p>
+            <p className="text-xl font-semibold text-ink">{activeOffersCount}</p>
           </div>
         </div>
       </div>
 
-      <h2 className="text-sm font-semibold text-white/85 mb-3">Pipeline</h2>
+      <h2 className="text-sm font-semibold text-ink/85 mb-3">Pipeline</h2>
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         {STAGES.map((stage) => {
           const items = mandates.filter((m: any) => m.stage === stage.key);

@@ -43,8 +43,8 @@ export default async function EquipePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Équipe et accès</h1>
-      <p className="text-white/75 mb-6">
+      <h1 className="text-2xl font-semibold text-ink mb-1">Équipe et accès</h1>
+      <p className="text-ink/75 mb-6">
         Crée un profil commercial par email pour Location ou Transaction. Seul toi, en tant que patron, vois le CA
         global de l'agence et le CA individuel de chaque commercial — chaque commercial ne voit que le sien.
       </p>
@@ -65,28 +65,28 @@ export default async function EquipePage() {
       </div>
 
       <div className="glass-card rounded-2xl p-6 mb-6">
-        <h2 className="text-sm font-semibold text-white mb-4">Inviter un profil commercial</h2>
+        <h2 className="text-sm font-semibold text-ink mb-4">Inviter un profil commercial</h2>
         <form action={inviteCommercial} className="grid sm:grid-cols-4 gap-3 items-end">
           <div>
-            <label className="text-xs text-white/70 block mb-1">Nom complet</label>
-            <input name="full_name" required className="w-full rounded-xl px-3 py-2 text-sm bg-white/90" />
+            <label className="text-xs text-ink/70 block mb-1">Nom complet</label>
+            <input name="full_name" required className="w-full rounded-xl px-3 py-2 text-sm bg-ink/90" />
           </div>
           <div>
-            <label className="text-xs text-white/70 block mb-1">Email</label>
-            <input name="email" type="email" required className="w-full rounded-xl px-3 py-2 text-sm bg-white/90" />
+            <label className="text-xs text-ink/70 block mb-1">Email</label>
+            <input name="email" type="email" required className="w-full rounded-xl px-3 py-2 text-sm bg-ink/90" />
           </div>
           <div>
-            <label className="text-xs text-white/70 block mb-1">Pôle</label>
-            <select name="pole" required className="w-full rounded-xl px-3 py-2 text-sm bg-white/90">
+            <label className="text-xs text-ink/70 block mb-1">Pôle</label>
+            <select name="pole" required className="w-full rounded-xl px-3 py-2 text-sm bg-ink/90">
               <option value="location">Location</option>
               <option value="transaction">Transaction</option>
             </select>
           </div>
-          <button className="rounded-xl px-4 py-2 text-sm font-medium bg-amber-500 text-forest-900 hover:bg-amber-400 transition">
+          <button className="rounded-xl px-4 py-2 text-sm font-medium bg-amber-500 text-white hover:bg-amber-400 transition">
             Créer le profil
           </button>
         </form>
-        <p className="text-xs text-white/50 mt-3">
+        <p className="text-xs text-ink/50 mt-3">
           L'envoi automatique d'email d'invitation nécessite de relier une boîte mail (voir « Connexion email », bientôt
           disponible). En attendant, un lien d'activation à transmettre toi-même apparaît ci-dessous après création.
         </p>

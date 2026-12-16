@@ -72,11 +72,11 @@ export default function GlobalSearch() {
           setOpen(true);
           setTimeout(() => inputRef.current?.focus(), 0);
         }}
-        className="glass-pill rounded-lg px-3 py-2 text-sm text-white/65 hover:text-white flex items-center gap-2 w-64"
+        className="glass-pill rounded-lg px-3 py-2 text-sm text-ink/65 hover:text-ink flex items-center gap-2 w-64"
       >
         <span>🔍</span>
         <span className="flex-1 text-left">Rechercher…</span>
-        <span className="text-xs text-white/40 border border-white/15 rounded px-1.5 py-0.5">⌘K</span>
+        <span className="text-xs text-ink/40 border border-ink/15 rounded px-1.5 py-0.5">⌘K</span>
       </button>
 
       {open && (
@@ -94,11 +94,11 @@ export default function GlobalSearch() {
               onChange={(e) => setQ(e.target.value)}
               onKeyDown={onKeyDown}
               placeholder="Rechercher un bien, un propriétaire, un locataire, un mandat, une tâche…"
-              className="w-full bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/40 border-b border-white/12 outline-none"
+              className="w-full bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink/40 border-b border-ink/12 outline-none"
             />
             <div className="max-h-80 overflow-y-auto">
               {q.trim().length >= 2 && hits.length === 0 && (
-                <p className="px-4 py-6 text-sm text-white/50 text-center">Aucun résultat pour « {q} ».</p>
+                <p className="px-4 py-6 text-sm text-ink/50 text-center">Aucun résultat pour « {q} ».</p>
               )}
               {hits.map((h, i) => (
                 <button
@@ -106,12 +106,12 @@ export default function GlobalSearch() {
                   onClick={() => go(h)}
                   onMouseEnter={() => setActive(i)}
                   className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 text-sm transition ${
-                    i === active ? "bg-white/12" : ""
+                    i === active ? "bg-ink/12" : ""
                   }`}
                 >
                   <span className="min-w-0">
-                    <span className="block text-white truncate">{h.label}</span>
-                    <span className="block text-white/50 text-xs truncate">{h.subtitle}</span>
+                    <span className="block text-ink truncate">{h.label}</span>
+                    <span className="block text-ink/50 text-xs truncate">{h.subtitle}</span>
                   </span>
                   <span className="text-[0.68rem] uppercase tracking-wide text-emerald-400 shrink-0">{h.group}</span>
                 </button>

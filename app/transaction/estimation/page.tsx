@@ -19,8 +19,8 @@ export default function EstimationPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Assistant d'estimation</h1>
-      <p className="text-white/75 mb-6">Estimation indicative basée sur la surface, le prix au m² du secteur et l'état du bien.</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Assistant d'estimation</h1>
+      <p className="text-ink/75 mb-6">Estimation indicative basée sur la surface, le prix au m² du secteur et l'état du bien.</p>
 
       <div className="grid md:grid-cols-2 gap-6">
         <div className="glass-card-light rounded-2xl p-6 space-y-4">
@@ -60,9 +60,9 @@ export default function EstimationPage() {
         </div>
 
         <div className="glass-card rounded-2xl p-6 flex flex-col justify-center items-center text-center">
-          <p className="text-white/70 text-sm mb-2">Valeur estimée</p>
-          <p className="text-4xl font-bold text-white mb-3">{estimation.toLocaleString("fr-FR")} €</p>
-          <p className="text-white/60 text-sm">
+          <p className="text-ink/70 text-sm mb-2">Valeur estimée</p>
+          <p className="text-4xl font-bold text-ink mb-3">{estimation.toLocaleString("fr-FR")} €</p>
+          <p className="text-ink/60 text-sm">
             Fourchette : {fourchetteBasse.toLocaleString("fr-FR")} € — {fourchetteHaute.toLocaleString("fr-FR")} €
           </p>
         </div>

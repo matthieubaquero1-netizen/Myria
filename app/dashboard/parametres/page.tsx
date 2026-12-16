@@ -25,8 +25,8 @@ export default async function ParametresPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Réglages</h1>
-      <p className="text-white/75 mb-6">Configuration de l'agence, de l'équipe et des intégrations.</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Réglages</h1>
+      <p className="text-ink/75 mb-6">Configuration de l'agence, de l'équipe et des intégrations.</p>
 
       <div className="grid md:grid-cols-2 gap-4">
         {SECTIONS.map((s) => {

@@ -9,8 +9,8 @@ export default function ComingSoon({
 }) {
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">{title}</h1>
-      <p className="text-white/75 mb-6">{description}</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">{title}</h1>
+      <p className="text-ink/75 mb-6">{description}</p>
       <div className="glass-card-light rounded-2xl p-8 text-center">
         <span className="inline-block bg-amber-100 text-amber-600 text-xs font-semibold px-3 py-1 rounded-full mb-4">
           BIENTÔT DISPONIBLE

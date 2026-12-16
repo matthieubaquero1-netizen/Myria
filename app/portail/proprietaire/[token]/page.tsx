@@ -22,17 +22,17 @@ export default async function OwnerPortal({ params }: { params: Promise<{ token:
       <div className="max-w-3xl mx-auto">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-6 transition"
+          className="inline-flex items-center gap-2 text-ink/80 hover:text-ink text-sm font-medium mb-6 transition"
         >
           <span aria-hidden="true">←</span> Retour au CRM
         </Link>
 
         <div className="glass-card rounded-3xl p-8 mb-6">
-          <p className="text-white/70 text-sm mb-1">Espace propriétaire</p>
-          <h1 className="text-3xl font-bold text-white">Bonjour {owner.full_name}</h1>
+          <p className="text-ink/70 text-sm mb-1">Espace propriétaire</p>
+          <h1 className="text-3xl font-bold text-ink">Bonjour {owner.full_name}</h1>
         </div>
 
-        <h2 className="text-sm font-semibold text-white/85 mb-3">Vos biens</h2>
+        <h2 className="text-sm font-semibold text-ink/85 mb-3">Vos biens</h2>
         <div className="grid gap-3 mb-6">
           {properties.map((p) => (
             <div key={p.id} className="glass-card-light rounded-2xl p-4">
@@ -40,10 +40,10 @@ export default async function OwnerPortal({ params }: { params: Promise<{ token:
               <p className="text-sm text-ink/60">{p.address}{p.city ? `, ${p.city}` : ""}</p>
             </div>
           ))}
-          {properties.length === 0 && <p className="text-white/60 text-sm">Aucun bien enregistré.</p>}
+          {properties.length === 0 && <p className="text-ink/60 text-sm">Aucun bien enregistré.</p>}
         </div>
 
-        <h2 className="text-sm font-semibold text-white/85 mb-3">Derniers encaissements</h2>
+        <h2 className="text-sm font-semibold text-ink/85 mb-3">Derniers encaissements</h2>
         <div className="glass-card-light rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
             <thead className="text-ink/70">

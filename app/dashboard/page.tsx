@@ -154,22 +154,22 @@ export default async function DashboardHome() {
       {/* Hero */}
       <div className="glass-card rounded-3xl p-8 mb-6 flex flex-col md:flex-row items-center justify-between gap-8">
         <div>
-          <p className="text-white/70 text-sm mb-2">Cockpit gestion locative</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-2">
-            Votre portefeuille tourne à <span className="text-amber-400">{occupancy >= 70 ? "plein régime" : "surveiller"}</span> cette semaine
+          <p className="text-ink/70 text-sm mb-2">Cockpit gestion locative</p>
+          <h1 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-2">
+            Votre portefeuille tourne à <span className="text-forest-700">{occupancy >= 70 ? "plein régime" : "surveiller"}</span> cette semaine
           </h1>
           <div className="flex gap-6 mt-5">
             <div>
-              <p className="text-2xl font-semibold text-white">{propertiesCount}</p>
-              <p className="text-xs text-white/60">Biens</p>
+              <p className="text-2xl font-semibold text-ink">{propertiesCount}</p>
+              <p className="text-xs text-ink/60">Biens</p>
             </div>
             <div>
-              <p className="text-2xl font-semibold text-white">{tenantsCount}</p>
-              <p className="text-xs text-white/60">Locataires</p>
+              <p className="text-2xl font-semibold text-ink">{tenantsCount}</p>
+              <p className="text-xs text-ink/60">Locataires</p>
             </div>
             <div>
-              <p className="text-2xl font-semibold text-white">{monthlyRent.toLocaleString("fr-FR")} €</p>
-              <p className="text-xs text-white/60">Loyers / mois</p>
+              <p className="text-2xl font-semibold text-ink">{monthlyRent.toLocaleString("fr-FR")} €</p>
+              <p className="text-xs text-ink/60">Loyers / mois</p>
             </div>
           </div>
         </div>
@@ -190,7 +190,7 @@ export default async function DashboardHome() {
             />
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-2xl font-bold text-white">{occupancy}%</span>
+            <span className="text-2xl font-bold text-ink">{occupancy}%</span>
           </div>
         </div>
       </div>
@@ -198,13 +198,13 @@ export default async function DashboardHome() {
       {/* Priorités intelligentes */}
       <div className="glass-card rounded-2xl p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-semibold text-white">Ce que vous devez traiter aujourd'hui</h2>
-          <Link href="/dashboard/taches" className="glass-pill px-3 py-1 text-xs text-white/80 hover:text-white">
+          <h2 className="text-sm font-semibold text-ink">Ce que vous devez traiter aujourd'hui</h2>
+          <Link href="/dashboard/taches" className="glass-pill px-3 py-1 text-xs text-ink/80 hover:text-ink">
             Voir toutes les tâches
           </Link>
         </div>
         {priorities.length === 0 ? (
-          <p className="text-sm text-white/60">
+          <p className="text-sm text-ink/60">
             Rien à signaler : aucun impayé, aucune tâche en retard, aucune échéance proche, aucun logement vacant.
           </p>
         ) : (
@@ -237,13 +237,13 @@ export default async function DashboardHome() {
             ))}
           </div>
         )}
-        <p className="text-[10px] text-white/35 mt-3">
+        <p className="text-[10px] text-ink/35 mt-3">
           Classement par signal réel (impayés, tâches en retard, échéances de bail, vacance) — pas de score prédictif,
           le module IA d'analyse de risque arrivera avec la phase budgetée du cahier des charges.
         </p>
       </div>
 
-      <h2 className="text-sm font-semibold text-white/85 mb-3">Votre espace de travail</h2>
+      <h2 className="text-sm font-semibold text-ink/85 mb-3">Votre espace de travail</h2>
       <div className="grid md:grid-cols-3 gap-4 mb-4">
         <div className="glass-card-light rounded-2xl p-5 md:col-span-1">
           <p className="text-xs text-ink/60">Loyers encaissés / mois</p>
@@ -280,15 +280,15 @@ export default async function DashboardHome() {
         {/* Derniers paiements */}
         <div className="glass-card rounded-2xl p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold text-white">Derniers paiements</h2>
-            <Link href="/dashboard/quittances" className="glass-pill px-3 py-1 text-xs text-white/80 hover:text-white">
+            <h2 className="text-sm font-semibold text-ink">Derniers paiements</h2>
+            <Link href="/dashboard/quittances" className="glass-pill px-3 py-1 text-xs text-ink/80 hover:text-ink">
               Tout voir
             </Link>
           </div>
           {latestPayments.length === 0 ? (
-            <p className="text-sm text-white/60">
+            <p className="text-sm text-ink/60">
               Aucun paiement enregistré.{" "}
-              <Link href="/dashboard/quittances" className="text-amber-400 hover:underline">
+              <Link href="/dashboard/quittances" className="text-forest-700 hover:underline">
                 En créer un
               </Link>
               .
@@ -298,12 +298,12 @@ export default async function DashboardHome() {
               {latestPayments.map((r: any) => (
                 <li key={r.id} className="flex items-center justify-between text-sm">
                   <div>
-                    <p className="text-white/90">{r.tenant_name}</p>
-                    <p className="text-xs text-white/50">
+                    <p className="text-ink/90">{r.tenant_name}</p>
+                    <p className="text-xs text-ink/50">
                       {r.property_label} · {r.period}
                     </p>
                   </div>
-                  <p className="font-semibold text-amber-400">
+                  <p className="font-semibold text-forest-700">
                     {Number(r.total_amount).toLocaleString("fr-FR")} €
                   </p>
                 </li>
@@ -315,10 +315,10 @@ export default async function DashboardHome() {
         {/* Interventions en cours */}
         <div className="glass-card rounded-2xl p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold text-white">Interventions en cours</h2>
+            <h2 className="text-sm font-semibold text-ink">Interventions en cours</h2>
             <Link
               href="/dashboard/exploitation"
-              className="glass-pill px-3 py-1 text-xs text-white/80 hover:text-white flex items-center gap-1"
+              className="glass-pill px-3 py-1 text-xs text-ink/80 hover:text-ink flex items-center gap-1"
             >
               Tout voir ↗
             </Link>
@@ -326,8 +326,8 @@ export default async function DashboardHome() {
           <div className="flex items-start gap-3">
             <span className="text-forest-400 text-xl leading-none mt-0.5">🛡️</span>
             <div>
-              <p className="text-sm text-white/80">Aucune intervention en cours.</p>
-              <p className="text-xs text-white/45 mt-1">
+              <p className="text-sm text-ink/80">Aucune intervention en cours.</p>
+              <p className="text-xs text-ink/45 mt-1">
                 Le suivi des prestataires et interventions (module Exploitation) arrive bientôt.
               </p>
             </div>
@@ -337,13 +337,13 @@ export default async function DashboardHome() {
         {/* CA HT par mois */}
         <div className="glass-card rounded-2xl p-6 lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold text-white">Honoraires de gestion par mois</h2>
-            <Link href="/dashboard/quittances" className="glass-pill px-3 py-1 text-xs text-white/80 hover:text-white">
+            <h2 className="text-sm font-semibold text-ink">Honoraires de gestion par mois</h2>
+            <Link href="/dashboard/quittances" className="glass-pill px-3 py-1 text-xs text-ink/80 hover:text-ink">
               Détail
             </Link>
           </div>
           {monthlyCA.length === 0 ? (
-            <p className="text-sm text-white/60">Aucun honoraire encaissé ni prestation facturée.</p>
+            <p className="text-sm text-ink/60">Aucun honoraire encaissé ni prestation facturée.</p>
           ) : (
             <div className="space-y-3">
               {[...monthlyCA].reverse().map((m: any) => {
@@ -351,20 +351,20 @@ export default async function DashboardHome() {
                 const pct = Math.max(4, Math.round((value / maxMonthlyCA) * 100));
                 return (
                   <div key={m.period} className="flex items-center gap-3">
-                    <span className="text-xs text-white/60 w-16 shrink-0">{m.period}</span>
-                    <div className="flex-1 h-2.5 rounded-full bg-white/10 overflow-hidden">
+                    <span className="text-xs text-ink/60 w-16 shrink-0">{m.period}</span>
+                    <div className="flex-1 h-2.5 rounded-full bg-ink/10 overflow-hidden">
                       <div
                         className="h-full rounded-full bg-amber-400"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <span className="text-sm font-semibold text-white w-20 text-right shrink-0">
+                    <span className="text-sm font-semibold text-ink w-20 text-right shrink-0">
                       {value.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} €
                     </span>
                   </div>
                 );
               })}
-              <p className="text-xs text-white/40 pt-1">
+              <p className="text-xs text-ink/40 pt-1">
                 Honoraires de gestion estimés (8% des quittances payées, par mois).
               </p>
             </div>

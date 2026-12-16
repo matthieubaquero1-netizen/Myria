@@ -23,8 +23,8 @@ export default async function VisitesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Visites</h1>
-      <p className="text-white/75 mb-6">{visits.length} visite(s) planifiée(s) ou réalisée(s).</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Visites</h1>
+      <p className="text-ink/75 mb-6">{visits.length} visite(s) planifiée(s) ou réalisée(s).</p>
 
       <div className="glass-card-light rounded-2xl p-5 mb-8">
         <h2 className="text-sm font-semibold text-ink mb-3">Planifier une visite</h2>

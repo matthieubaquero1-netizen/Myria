@@ -31,9 +31,9 @@ export default function AppShell({
             <span className="h-8 w-8 rounded-full bg-amber-500 text-white text-xs font-semibold flex items-center justify-center">
               {initials || "MB"}
             </span>
-            <span className="text-sm text-white/90 hidden sm:inline truncate max-w-[9rem]">{fullName}</span>
+            <span className="text-sm text-ink/90 hidden sm:inline truncate max-w-[9rem]">{fullName}</span>
               <form action={logoutAction}>
-                <button className="text-xs text-white/70 hover:text-white transition ml-1" title="Déconnexion">
+                <button className="text-xs text-ink/70 hover:text-ink transition ml-1" title="Déconnexion">
                   ⏻
                 </button>
               </form>

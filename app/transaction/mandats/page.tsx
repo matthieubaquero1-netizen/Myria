@@ -51,8 +51,8 @@ export default async function MandatsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Biens à vendre</h1>
-      <p className="text-white/75 mb-6">{mandates.length} mandat(s) de vente.</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Biens à vendre</h1>
+      <p className="text-ink/75 mb-6">{mandates.length} mandat(s) de vente.</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         <div className="glass-emerald rounded-2xl p-5">
@@ -65,8 +65,8 @@ export default async function MandatsPage() {
         </div>
       </div>
 
-      <div className="mb-8 pb-8 border-b border-white/12" id="ajouter">
-        <h2 className="text-sm font-semibold text-white/90 mb-4">Ajouter un mandat</h2>
+      <div className="mb-8 pb-8 border-b border-ink/12" id="ajouter">
+        <h2 className="text-sm font-semibold text-ink/90 mb-4">Ajouter un mandat</h2>
         <form action={createMandate} className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <input name="label" placeholder="Libellé (ex. T3 vue mer)" required className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm" />
           <select name="type" className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
@@ -123,7 +123,7 @@ export default async function MandatsPage() {
               <tr key={m.id} className="border-t border-forest-50">
                 <td className="px-4 py-3">
                   {m.label} <span className="text-ink/50">· {m.type}</span>
-                  {m.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 align-middle">DEMO</span>}
+                  {m.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-600 align-middle">DEMO</span>}
                 </td>
                 <td className="px-4 py-3 text-ink/70">{m.address}{m.city ? `, ${m.city}` : ""}</td>
                 <td className="px-4 py-3 text-ink/70">{m.owner_name || "—"}</td>

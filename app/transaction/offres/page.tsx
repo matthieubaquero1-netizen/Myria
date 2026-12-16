@@ -34,8 +34,8 @@ export default async function OffresPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Offres</h1>
-      <p className="text-white/75 mb-6">{offers.length} offre(s) reçue(s).</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Offres</h1>
+      <p className="text-ink/75 mb-6">{offers.length} offre(s) reçue(s).</p>
 
       <div className="glass-card-light rounded-2xl p-5 mb-8">
         <h2 className="text-sm font-semibold text-ink mb-3">Enregistrer une offre</h2>

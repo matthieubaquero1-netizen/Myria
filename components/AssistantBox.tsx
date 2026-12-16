@@ -47,12 +47,12 @@ export default function AssistantBox({ routes, suggestions }: Props) {
   return (
     <div className="glass-card rounded-3xl p-6">
       <div className="flex items-start gap-3 mb-4">
-        <span className="h-9 w-9 rounded-full bg-amber-500 text-forest-900 flex items-center justify-center text-sm font-bold shrink-0">
+        <span className="h-9 w-9 rounded-full bg-amber-500 text-white flex items-center justify-center text-sm font-bold shrink-0">
           M
         </span>
         <div>
-          <h2 className="text-sm font-semibold text-white">Assistant de navigation</h2>
-          <p className="text-xs text-white/50">
+          <h2 className="text-sm font-semibold text-ink">Assistant de navigation</h2>
+          <p className="text-xs text-ink/50">
             Tape ce que tu cherches, je t'y emmène directement. (L'assistant conversationnel complet arrive avec le
             module Votre IA — bientôt disponible.)
           </p>
@@ -64,11 +64,11 @@ export default function AssistantBox({ routes, suggestions }: Props) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Que puis-je faire pour vous ?"
-          className="flex-1 rounded-xl px-4 py-2.5 text-sm bg-white/90 text-ink placeholder:text-ink/40 focus:outline-none"
+          className="flex-1 rounded-xl px-4 py-2.5 text-sm bg-ink/90 text-ink placeholder:text-ink/40 focus:outline-none"
         />
         <button
           type="submit"
-          className="rounded-xl px-4 py-2.5 text-sm font-medium bg-amber-500 text-forest-900 hover:bg-amber-400 transition"
+          className="rounded-xl px-4 py-2.5 text-sm font-medium bg-amber-500 text-white hover:bg-amber-400 transition"
         >
           →
         </button>
@@ -87,7 +87,7 @@ export default function AssistantBox({ routes, suggestions }: Props) {
             key={s.text}
             type="button"
             onClick={() => go(s.href)}
-            className="glass-pill px-3 py-1.5 text-xs text-white/85 hover:text-white transition"
+            className="glass-pill px-3 py-1.5 text-xs text-ink/85 hover:text-ink transition"
           >
             {s.text}
           </button>

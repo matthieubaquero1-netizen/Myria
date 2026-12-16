@@ -14,8 +14,8 @@ export default async function LocatairesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-white mb-1">Locataires</h1>
-      <p className="text-white/75 mb-6">{tenants.length} locataire(s).</p>
+      <h1 className="text-2xl font-semibold text-ink mb-1">Locataires</h1>
+      <p className="text-ink/75 mb-6">{tenants.length} locataire(s).</p>
 
       <div className="glass-card-light rounded-2xl p-5 mb-8" id="ajouter">
         <h2 className="text-sm font-semibold text-ink mb-3">Ajouter un locataire</h2>
@@ -45,7 +45,7 @@ export default async function LocatairesPage() {
               <tr key={t.id} className="border-t border-forest-50">
                 <td className="px-4 py-3">
                   {t.full_name}
-                  {t.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 align-middle">DEMO</span>}
+                  {t.is_demo && <span className="ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-600 align-middle">DEMO</span>}
                 </td>
                 <td className="px-4 py-3 text-ink/70">{t.email || "—"} {t.phone ? `· ${t.phone}` : ""}</td>
                 <td className="px-4 py-3 text-ink/70">{t.active_leases > 0 ? "Oui" : "Non"}</td>
