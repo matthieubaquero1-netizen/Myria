@@ -39,6 +39,7 @@ export default async function ProprietairesPage() {
               <th className="text-left px-4 py-2 font-medium">Contact</th>
               <th className="text-left px-4 py-2 font-medium">Biens</th>
               <th className="text-left px-4 py-2 font-medium">Portail</th>
+              <th className="text-left px-4 py-2 font-medium">État locatif</th>
               <th></th>
             </tr>
           </thead>
@@ -56,6 +57,11 @@ export default async function ProprietairesPage() {
                     Ouvrir →
                   </a>
                 </td>
+                <td className="px-4 py-3">
+                  <a href={`/dashboard/proprietaires/${o.id}`} className="text-forest-700 text-xs font-medium hover:underline">
+                    Voir le relevé →
+                  </a>
+                </td>
                 <td className="px-4 py-3 text-right">
                   <form action={deleteOwner}>
                     <input type="hidden" name="id" value={o.id} />
@@ -65,7 +71,7 @@ export default async function ProprietairesPage() {
               </tr>
             ))}
             {owners.length === 0 && (
-              <tr><td colSpan={5} className="px-4 py-6 text-center text-ink/50">Aucun propriétaire pour l'instant.</td></tr>
+              <tr><td colSpan={6} className="px-4 py-6 text-center text-ink/50">Aucun propriétaire pour l'instant.</td></tr>
             )}
           </tbody>
         </table>

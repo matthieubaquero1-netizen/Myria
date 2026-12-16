@@ -270,9 +270,22 @@ export async function createLease(formData: FormData) {
       ? Number(formData.get("agent_id"))
       : null;
 
+  const bailCategory = String(formData.get("bail_category") || "habitation") === "commercial" ? "commercial" : "habitation";
+  const indiceType = String(formData.get("indice_type") || (bailCategory === "commercial" ? "ILC" : "IRL"));
+  const indiceRefValeur = formData.get("indice_reference_valeur") ? Number(formData.get("indice_reference_valeur")) : null;
+  const indiceRefTrimestre = formData.get("indice_reference_trimestre") ? String(formData.get("indice_reference_trimestre")) : null;
+  const startDate = String(formData.get("start_date"));
+  // Révision annuelle à la date anniversaire du bail, tant qu'une référence d'indice est connue.
+  const prochaineRevision = indiceRefValeur ? addYearsToDate(startDate, 1) : null;
+
   await query(
-    `INSERT INTO leases (agency_id, property_id, tenant_id, agent_id, rent_amount, charges_amount, deposit_amount, start_date, end_date, irl_index, location_fee, gestion_fee_pct, status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'actif')`,
+    `INSERT INTO leases (
+       agency_id, property_id, tenant_id, agent_id, rent_amount, charges_amount, deposit_amount,
+       start_date, end_date, irl_index, location_fee, gestion_fee_pct, status,
+       bail_category, destination, duree_ferme_annees, clause_resolutoire, charges_refacturables, rent_ht,
+       indice_type, indice_reference_valeur, indice_reference_trimestre, prochaine_revision_date
+     )
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'actif', $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)`,
     [
       session.agencyId,
       propertyId,
@@ -281,11 +294,21 @@ export async function createLease(formData: FormData) {
       Number(formData.get("rent_amount")),
       Number(formData.get("charges_amount") || 0),
       Number(formData.get("deposit_amount") || 0),
-      String(formData.get("start_date")),
+      startDate,
       formData.get("end_date") ? String(formData.get("end_date")) : null,
       formData.get("irl_index") ? Number(formData.get("irl_index")) : null,
       Number(formData.get("location_fee") || 0),
       Number(formData.get("gestion_fee_pct") || 8),
+      bailCategory,
+      bailCategory === "commercial" ? String(formData.get("destination") || "").trim() || null : null,
+      bailCategory === "commercial" && formData.get("duree_ferme_annees") ? Number(formData.get("duree_ferme_annees")) : null,
+      bailCategory === "commercial" && formData.get("clause_resolutoire") === "on",
+      bailCategory === "commercial" ? String(formData.get("charges_refacturables") || "").trim() || null : null,
+      bailCategory === "commercial" && formData.get("rent_ht") === "on",
+      indiceType,
+      indiceRefValeur,
+      indiceRefTrimestre,
+      prochaineRevision,
     ]
   );
 
@@ -296,6 +319,13 @@ export async function createLease(formData: FormData) {
 
   revalidatePath("/dashboard/baux");
   revalidatePath("/dashboard/biens");
+}
+
+// Ajoute n années à une date "YYYY-MM-DD" en restant sur la même date calendaire.
+function addYearsToDate(dateStr: string, years: number): string {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const date = new Date(Date.UTC(y + years, (m || 1) - 1, d || 1));
+  return date.toISOString().slice(0, 10);
 }
 
 export async function updateLeaseFees(formData: FormData) {
@@ -311,6 +341,62 @@ export async function updateLeaseFees(formData: FormData) {
   );
   revalidatePath("/dashboard/baux");
   revalidatePath("/dashboard");
+}
+
+// ---------- INDEXATION DES LOYERS ----------
+// L'agence saisit elle-même, à chaque publication trimestrielle de l'INSEE,
+// la valeur officielle de l'indice (IRL pour l'habitation, ILC/ILAT pour le
+// commercial). Le moteur calcule ensuite le nouveau loyer de chaque bail dû
+// à révision : nouveau loyer = loyer actuel × (indice le plus récent connu
+// du même type ÷ indice de référence capté à la signature ou dernière révision).
+
+export async function addRentIndex(formData: FormData) {
+  const session = await requireAgency();
+  if (session.role !== "admin") return;
+  const indexType = String(formData.get("index_type") || "").trim().toUpperCase();
+  const quarter = String(formData.get("quarter") || "").trim();
+  const value = Number(formData.get("value"));
+  if (!["IRL", "ILC", "ILAT"].includes(indexType)) return;
+  if (!quarter || !Number.isFinite(value) || value <= 0) return;
+
+  await query(
+    `INSERT INTO rent_indices (agency_id, index_type, quarter, value)
+     VALUES ($1, $2, $3, $4)
+     ON CONFLICT (agency_id, index_type, quarter) DO UPDATE SET value = EXCLUDED.value`,
+    [session.agencyId, indexType, quarter, value]
+  );
+  revalidatePath("/dashboard/baux/indexation");
+}
+
+export async function applyRentRevision(formData: FormData) {
+  const session = await requireAgency();
+  if (session.role !== "admin") return;
+  const leaseId = Number(formData.get("lease_id"));
+  const rentIndexId = Number(formData.get("rent_index_id"));
+
+  const lease = await queryOne<any>("SELECT * FROM leases WHERE id = $1 AND agency_id = $2", [leaseId, session.agencyId]);
+  if (!lease || !lease.indice_reference_valeur) return;
+
+  const newIndex = await queryOne<any>("SELECT * FROM rent_indices WHERE id = $1 AND agency_id = $2", [rentIndexId, session.agencyId]);
+  if (!newIndex || newIndex.index_type !== lease.indice_type) return;
+
+  const newRent = Math.round(Number(lease.rent_amount) * (Number(newIndex.value) / Number(lease.indice_reference_valeur)) * 100) / 100;
+  const nextRevision = addYearsToDate(String(lease.prochaine_revision_date), 1);
+
+  await query(
+    `INSERT INTO rent_revisions (agency_id, lease_id, old_rent, new_rent, old_index_value, new_index_value, index_type, quarter, applied_by)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+    [session.agencyId, leaseId, lease.rent_amount, newRent, lease.indice_reference_valeur, newIndex.value, lease.indice_type, newIndex.quarter, session.userId]
+  );
+
+  await query(
+    `UPDATE leases SET rent_amount = $1, indice_reference_valeur = $2, indice_reference_trimestre = $3, prochaine_revision_date = $4
+     WHERE id = $5 AND agency_id = $6`,
+    [newRent, newIndex.value, newIndex.quarter, nextRevision, leaseId, session.agencyId]
+  );
+
+  revalidatePath("/dashboard/baux/indexation");
+  revalidatePath("/dashboard/baux");
 }
 
 // ---------- AGENDA PARTAGÉ ----------
@@ -419,6 +505,72 @@ export async function markReceiptPaid(formData: FormData) {
     [id, session.agencyId]
   );
   revalidatePath("/dashboard/quittances");
+}
+
+// ---------- ÉTAT LOCATIF ----------
+// Relevé réel par propriétaire : loyers encaissés, commission de gestion
+// retenue, net reversé, impayés — calculé sur les quittances déjà en base
+// (aucune donnée inventée).
+
+export async function getEtatLocatif(ownerId: number) {
+  const session = await requireAgency();
+
+  const owner = await queryOne<any>("SELECT * FROM owners WHERE id = $1 AND agency_id = $2", [ownerId, session.agencyId]);
+  if (!owner) return null;
+
+  const properties = await query<any>(
+    "SELECT * FROM properties WHERE owner_id = $1 AND agency_id = $2 ORDER BY label",
+    [ownerId, session.agencyId]
+  );
+
+  const rows = await query<any>(
+    `SELECT r.*, p.label as property_label, l.gestion_fee_pct, l.rent_amount as lease_rent
+     FROM receipts r
+     JOIN leases l ON l.id = r.lease_id
+     JOIN properties p ON p.id = l.property_id
+     WHERE p.owner_id = $1 AND r.agency_id = $2
+     ORDER BY r.period DESC, p.label`,
+    [ownerId, session.agencyId]
+  );
+
+  const currentYear = String(new Date().getFullYear());
+  let totalEncaisse = 0;
+  let totalCommission = 0;
+  let totalNetReverse = 0;
+  let totalImpaye = 0;
+  let cumulAnneeNet = 0;
+
+  const lines = rows.map((r: any) => {
+    const commission = Number(r.rent_amount) * (Number(r.gestion_fee_pct) / 100);
+    const netReverse = Number(r.total_amount) - commission;
+    const paid = r.status === "payee";
+    if (paid) {
+      totalEncaisse += Number(r.total_amount);
+      totalCommission += commission;
+      totalNetReverse += netReverse;
+      if (String(r.period).startsWith(currentYear)) cumulAnneeNet += netReverse;
+    } else {
+      totalImpaye += Number(r.total_amount);
+    }
+    return {
+      ...r,
+      commission: Math.round(commission * 100) / 100,
+      net_reverse: Math.round(netReverse * 100) / 100,
+    };
+  });
+
+  return {
+    owner,
+    properties,
+    lines,
+    totals: {
+      encaisse: Math.round(totalEncaisse * 100) / 100,
+      commission: Math.round(totalCommission * 100) / 100,
+      netReverse: Math.round(totalNetReverse * 100) / 100,
+      impaye: Math.round(totalImpaye * 100) / 100,
+      cumulAnneeNet: Math.round(cumulAnneeNet * 100) / 100,
+    },
+  };
 }
 
 // ---------- CONDOS (syndic) ----------

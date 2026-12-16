@@ -290,6 +290,54 @@ CREATE TABLE IF NOT EXISTS call_requests (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_call_requests_created ON call_requests(created_at DESC);
+
+-- Bail commercial (3/6/9) : un bail peut être 'habitation' ou 'commercial'.
+-- Les clauses spécifiques au commercial (destination, durée ferme, clause
+-- résolutoire, charges refacturables) ne s'affichent que pour ce type.
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS bail_category TEXT NOT NULL DEFAULT 'habitation';
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS destination TEXT;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS duree_ferme_annees INTEGER;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS clause_resolutoire BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS charges_refacturables TEXT;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS rent_ht BOOLEAN NOT NULL DEFAULT false;
+
+-- Indexation des loyers : chaque bail référence un indice (IRL pour l'habitation,
+-- ILC/ILAT possibles pour le commercial), avec la valeur et le trimestre captés
+-- à la signature (ou lors de la dernière révision), et la date anniversaire
+-- de la prochaine révision. L'agence saisit elle-même les valeurs d'indice
+-- publiées par l'INSEE (pas de flux officiel automatique) dans rent_indices.
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS indice_type TEXT NOT NULL DEFAULT 'IRL';
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS indice_reference_valeur DOUBLE PRECISION;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS indice_reference_trimestre TEXT;
+-- TEXT (pas DATE) volontairement : évite le décalage de fuseau horaire que pg
+-- introduit en convertissant une colonne DATE en objet JS Date local (même
+-- convention que start_date / end_date ci-dessus).
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS prochaine_revision_date TEXT;
+
+CREATE TABLE IF NOT EXISTS rent_indices (
+  id SERIAL PRIMARY KEY,
+  agency_id INTEGER NOT NULL REFERENCES agencies(id) ON DELETE CASCADE,
+  index_type TEXT NOT NULL,
+  quarter TEXT NOT NULL,
+  value DOUBLE PRECISION NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(agency_id, index_type, quarter)
+);
+
+CREATE TABLE IF NOT EXISTS rent_revisions (
+  id SERIAL PRIMARY KEY,
+  agency_id INTEGER NOT NULL REFERENCES agencies(id) ON DELETE CASCADE,
+  lease_id INTEGER NOT NULL REFERENCES leases(id) ON DELETE CASCADE,
+  old_rent DOUBLE PRECISION NOT NULL,
+  new_rent DOUBLE PRECISION NOT NULL,
+  old_index_value DOUBLE PRECISION NOT NULL,
+  new_index_value DOUBLE PRECISION NOT NULL,
+  index_type TEXT NOT NULL,
+  quarter TEXT NOT NULL,
+  applied_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_rent_revisions_lease ON rent_revisions(lease_id);
 `;
 
 let initPromise: Promise<void> | null = null;

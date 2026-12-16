@@ -74,7 +74,7 @@ export const POLES: Pole[] = [
     homeHref: "/dashboard",
     matches: (p) =>
       p === "/dashboard" ||
-      p === "/dashboard/baux" ||
+      p.startsWith("/dashboard/baux") ||
       p === "/dashboard/quittances" ||
       p === "/dashboard/exploitation" ||
       p === "/dashboard/agenda",
@@ -90,6 +90,7 @@ export const POLES: Pole[] = [
         label: "Location & finance",
         items: [
           { href: "/dashboard/baux", label: "Baux", icon: "📄" },
+          { href: "/dashboard/baux/indexation", label: "Indexation des loyers", icon: "📈" },
           { href: "/dashboard/quittances", label: "Finance", icon: "💶" },
         ],
       },

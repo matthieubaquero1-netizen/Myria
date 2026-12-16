@@ -1,9 +1,11 @@
 import { getSession } from "@/lib/auth";
 import { query } from "@/lib/db";
-import { createLease, terminateLease, updateLeaseFees } from "@/lib/actions";
+import { terminateLease, updateLeaseFees } from "@/lib/actions";
 import { redirect } from "next/navigation";
 import { defaultPathFor } from "@/lib/rbac";
 import Modal from "@/components/Modal";
+import CreateLeaseForm from "@/components/CreateLeaseForm";
+import Link from "next/link";
 
 export default async function BauxPage() {
   const session = await getSession();
@@ -38,36 +40,17 @@ export default async function BauxPage() {
     <div>
       <div className="flex items-start justify-between gap-4 mb-1">
         <h1 className="text-2xl font-semibold text-ink">Baux</h1>
-        <Modal buttonLabel="Créer un bail" title="Créer un bail" id="ajouter">
-          <form action={createLease} className="grid grid-cols-2 gap-3">
-            <select name="property_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-              <option value="">Bien</option>
-              {properties.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-            </select>
-            <select name="tenant_id" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm">
-              <option value="">Locataire</option>
-              {tenants.map((t) => <option key={t.id} value={t.id}>{t.full_name}</option>)}
-            </select>
-            <input name="rent_amount" type="number" step="0.01" placeholder="Loyer (€)" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <input name="charges_amount" type="number" step="0.01" placeholder="Charges (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <input name="deposit_amount" type="number" step="0.01" placeholder="Dépôt de garantie (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <input name="start_date" type="date" required className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <input name="end_date" type="date" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <input name="irl_index" type="number" step="0.01" placeholder="Indice IRL" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <input name="location_fee" type="number" step="0.01" placeholder="Honoraires location (€)" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <input name="gestion_fee_pct" type="number" step="0.1" defaultValue={8} placeholder="% gestion" className="rounded-lg border border-forest-100 px-3 py-2 text-sm" />
-            <select name="agent_id" className="col-span-2 rounded-lg border border-forest-100 px-3 py-2 text-sm">
-              <option value="">Sans commercial (géré par vous)</option>
-              {agents.map((a) => <option key={a.id} value={a.id}>{a.full_name}</option>)}
-            </select>
-            <button type="submit" className="col-span-2 bg-forest-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-forest-900 transition">
-              Créer le bail
-            </button>
-          </form>
-          {properties.length === 0 && (
-            <p className="text-xs text-amber-600 mt-3">Aucun bien disponible — ajoutez d'abord un bien non loué.</p>
-          )}
-        </Modal>
+        <div className="flex items-center gap-3">
+          <Link href="/dashboard/baux/indexation" className="text-sm text-forest-700 font-medium hover:underline">
+            Indexation des loyers →
+          </Link>
+          <Modal buttonLabel="Créer un bail" title="Créer un bail" id="ajouter">
+            <CreateLeaseForm properties={properties} tenants={tenants} agents={agents} />
+            {properties.length === 0 && (
+              <p className="text-xs text-amber-600 mt-3">Aucun bien disponible — ajoutez d'abord un bien non loué.</p>
+            )}
+          </Modal>
+        </div>
       </div>
       <p className="text-ink/75 mb-6">{leases.length} bail / baux.</p>
 
@@ -77,6 +60,7 @@ export default async function BauxPage() {
             <tr>
               <th className="text-left px-4 py-2 font-medium">Bien</th>
               <th className="text-left px-4 py-2 font-medium">Locataire</th>
+              <th className="text-left px-4 py-2 font-medium">Catégorie</th>
               <th className="text-left px-4 py-2 font-medium">Loyer + charges</th>
               <th className="text-left px-4 py-2 font-medium">Commercial</th>
               <th className="text-left px-4 py-2 font-medium">Début</th>
@@ -90,6 +74,11 @@ export default async function BauxPage() {
               <tr key={l.id} className="border-t border-forest-50">
                 <td className="px-4 py-3">{l.property_label}</td>
                 <td className="px-4 py-3">{l.tenant_name}</td>
+                <td className="px-4 py-3">
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${l.bail_category === "commercial" ? "bg-amber-100 text-amber-700" : "bg-ink/5 text-ink/60"}`}>
+                    {l.bail_category === "commercial" ? "Commercial" : "Habitation"}
+                  </span>
+                </td>
                 <td className="px-4 py-3 text-ink/70">{(l.rent_amount + l.charges_amount).toLocaleString("fr-FR")} €</td>
                 <td className="px-4 py-3 text-ink/70">{l.agent_name || "—"}</td>
                 <td className="px-4 py-3 text-ink/70">{l.start_date}</td>
@@ -137,7 +126,7 @@ export default async function BauxPage() {
               </tr>
             ))}
             {leases.length === 0 && (
-              <tr><td colSpan={8} className="px-4 py-6 text-center text-ink/50">Aucun bail pour l'instant.</td></tr>
+              <tr><td colSpan={9} className="px-4 py-6 text-center text-ink/50">Aucun bail pour l'instant.</td></tr>
             )}
           </tbody>
         </table>
