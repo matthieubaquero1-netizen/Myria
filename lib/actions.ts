@@ -330,9 +330,11 @@ export async function createAgendaEvent(formData: FormData) {
   const endTime = String(formData.get("end_time") || "");
   const endAt = !allDay && endTime ? `${endDate}T${endTime}:00` : null;
 
+  // Les heures saisies sont des heures locales françaises : on le précise explicitement
+  // à Postgres (AT TIME ZONE) pour ne pas dépendre du fuseau par défaut de la session DB.
   await query(
     `INSERT INTO agenda_events (agency_id, title, description, category, start_at, end_at, all_day, created_by, created_by_name)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+     VALUES ($1, $2, $3, $4, ($5::timestamp AT TIME ZONE 'Europe/Paris'), ($6::timestamp AT TIME ZONE 'Europe/Paris'), $7, $8, $9)`,
     [
       session.agencyId,
       title,
