@@ -8,11 +8,17 @@ import { POLES, poleForPath, polesForRole } from "@/lib/nav-structure";
 export default function Sidebar({ role }: { role?: string }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("myria_sidebar_collapsed");
     if (saved === "1") setCollapsed(true);
   }, []);
+
+  // Ferme le tiroir mobile à chaque changement de page.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   function toggle() {
     setCollapsed((c) => {
@@ -26,11 +32,31 @@ export default function Sidebar({ role }: { role?: string }) {
   const singlePole = poles.length === 1;
 
   return (
-    <aside
-      className={`glass-sidebar shrink-0 h-screen sticky top-0 flex flex-col transition-all duration-200 ${
-        collapsed ? "w-[72px]" : "w-64"
-      }`}
-    >
+    <>
+      {/* Bouton hamburger — visible uniquement sur mobile/tablette (<768px) */}
+      <button
+        onClick={() => setMobileOpen((o) => !o)}
+        className="md:hidden fixed top-3 left-3 z-50 glass-pill h-10 w-10 rounded-lg flex items-center justify-center text-white"
+        style={{ background: "rgba(18,18,20,0.85)" }}
+        aria-label="Ouvrir le menu"
+      >
+        <span className="text-lg leading-none">{mobileOpen ? "✕" : "☰"}</span>
+      </button>
+
+      {/* Backdrop mobile */}
+      {mobileOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
+      <aside
+        className={`glass-sidebar shrink-0 h-screen flex flex-col transition-all duration-200 z-50
+          fixed inset-y-0 left-0 md:sticky md:top-0
+          ${mobileOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0
+          ${collapsed ? "md:w-[72px]" : "md:w-64"} w-64`}
+      >
       <div className="flex items-center gap-2 px-4 h-16 shrink-0">
         <img src="/icon-mark.png" alt="" className="h-6 w-auto shrink-0" />
         {!collapsed && <span className="text-lg font-bold text-white truncate">Myria</span>}
@@ -105,6 +131,7 @@ export default function Sidebar({ role }: { role?: string }) {
       >
         {collapsed ? "»" : "« Réduire"}
       </button>
-    </aside>
+      </aside>
+    </>
   );
 }

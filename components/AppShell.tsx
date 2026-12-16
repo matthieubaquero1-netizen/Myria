@@ -23,7 +23,7 @@ export default function AppShell({
     <div className="min-h-screen app-gradient-bg flex">
       <Sidebar role={role} />
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="flex items-center justify-between gap-3 px-6 h-16 shrink-0">
+        <header className="flex items-center justify-between gap-3 pl-16 pr-4 md:pl-6 md:pr-6 h-16 shrink-0">
           <GlobalSearch />
           <div className="flex items-center gap-3 shrink-0">
             <QuickCreate role={role} />
@@ -40,7 +40,7 @@ export default function AppShell({
             </div>
           </div>
         </header>
-        <main className="px-6 pb-10 flex-1 min-w-0">{children}</main>
+        <main className="px-4 md:px-6 pb-10 flex-1 min-w-0 overflow-x-hidden">{children}</main>
       </div>
     </div>
   );

@@ -72,11 +72,11 @@ export default function GlobalSearch() {
           setOpen(true);
           setTimeout(() => inputRef.current?.focus(), 0);
         }}
-        className="glass-pill rounded-lg px-3 py-2 text-sm text-ink/65 hover:text-ink flex items-center gap-2 w-64"
+        className="glass-pill rounded-lg px-3 py-2 text-sm text-ink/65 hover:text-ink flex items-center gap-2 w-10 sm:w-64 justify-center sm:justify-start"
       >
         <span>🔍</span>
-        <span className="flex-1 text-left">Rechercher…</span>
-        <span className="text-xs text-ink/40 border border-ink/15 rounded px-1.5 py-0.5">⌘K</span>
+        <span className="flex-1 text-left hidden sm:inline">Rechercher…</span>
+        <span className="text-xs text-ink/40 border border-ink/15 rounded px-1.5 py-0.5 hidden sm:inline">⌘K</span>
       </button>
 
       {open && (

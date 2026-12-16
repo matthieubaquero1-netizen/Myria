@@ -297,11 +297,21 @@ label {
 }
 
 /* Tableaux CRM — en-têtes sobres, lignes aérées, hover net */
+/* Les tableaux restent lisibles sur mobile : on fait défiler le tableau
+   horizontalement plutôt que d'écraser les colonnes ou casser la page. */
+.glass-card:has(table), .glass-card-light:has(table) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 table {
   border-collapse: separate;
   border-spacing: 0;
   width: 100%;
+  min-width: 560px;
   font-size: 0.875rem;
+}
+@media (min-width: 768px) {
+  table { min-width: 0; }
 }
 thead th {
   text-align: left;
