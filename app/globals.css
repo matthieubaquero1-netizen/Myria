@@ -1,27 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f6fb;
-  --foreground: #13111c;
+  --background: #f5f5f6;
+  --foreground: #121214;
 
-  /* Myria palette v3 — identité renouvelée : indigo/violet profond + cyan électrique + corail,
-     plus "2026", plus tech. Les noms de variables (forest/emerald/amber) sont conservés pour
-     ne pas casser les classes Tailwind déjà utilisées dans tout le produit. */
-  --color-ink: #13111c;
-  --color-cream: #f6f6fb;
-  --color-cream-dark: #e9e7f7;
-  --color-forest-50: #eef0ff;
-  --color-forest-100: #dadeff;
-  --color-forest-300: #9496ff;
-  --color-forest-500: #6457f5;
-  --color-forest-700: #4433c7;
-  --color-forest-900: #1d1750;
-  --color-emerald-400: #3fe8dd;
-  --color-emerald-500: #18c9c0;
-  --color-amber-100: #ffe6d6;
-  --color-amber-400: #ff9d61;
-  --color-amber-500: #ff6a3d;
-  --color-amber-600: #e04f24;
+  /* Myria palette v4 — sobre et "corporate" : noir/graphite/blanc, UNE seule couleur
+     d'accent (bleu électrique) qui porte toutes les actions, montants clés et focus.
+     Les noms de variables (forest/emerald/amber) sont conservés pour ne pas casser les
+     classes Tailwind déjà utilisées dans tout le produit : forest = l'accent bleu,
+     emerald = le même accent en version claire (halos/focus), amber = la gamme de gris
+     neutre (texte, bordures, actions secondaires). */
+  --color-ink: #121214;
+  --color-cream: #f5f5f6;
+  --color-cream-dark: #e4e4e7;
+  --color-forest-50: #eaf1ff;
+  --color-forest-100: #d3e2ff;
+  --color-forest-300: #7aa6ff;
+  --color-forest-500: #2f6bff;
+  --color-forest-700: #1f4fd1;
+  --color-forest-900: #0f1f4d;
+  --color-emerald-400: #7aa6ff;
+  --color-emerald-500: #2f6bff;
+  --color-amber-100: #e4e4e7;
+  --color-amber-400: #8a8a92;
+  --color-amber-500: #3f3f46;
+  --color-amber-600: #26262b;
 }
 
 @theme inline {
@@ -65,11 +68,9 @@ h1, h2, h3 {
 /* ---------------------------------------------------------------- */
 .app-gradient-bg {
   background:
-    radial-gradient(circle at 8% 8%, rgba(255, 106, 61, 0.28), transparent 42%),
-    radial-gradient(circle at 92% 12%, rgba(63, 232, 221, 0.32), transparent 48%),
-    radial-gradient(circle at 60% 85%, rgba(100, 87, 245, 0.30), transparent 55%),
-    radial-gradient(circle at 15% 95%, rgba(255, 106, 61, 0.14), transparent 50%),
-    linear-gradient(150deg, #0d0b2b 0%, #1d1750 38%, #4433c7 78%, #1d1750 100%);
+    radial-gradient(circle at 92% 6%, rgba(47, 107, 255, 0.20), transparent 48%),
+    radial-gradient(circle at 10% 100%, rgba(47, 107, 255, 0.08), transparent 55%),
+    linear-gradient(165deg, #0a0a0c 0%, #141417 45%, #1c1c20 100%);
   background-attachment: fixed;
   background-size: 140% 140%;
 }
@@ -80,15 +81,15 @@ h1, h2, h3 {
 .glass-card {
   position: relative;
   background:
-    radial-gradient(120% 140% at 15% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025));
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  backdrop-filter: blur(32px) saturate(190%);
-  -webkit-backdrop-filter: blur(32px) saturate(190%);
+    radial-gradient(120% 140% at 15% 0%, rgba(255, 255, 255, 0.10), transparent 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(32px) saturate(140%);
+  -webkit-backdrop-filter: blur(32px) saturate(140%);
   box-shadow:
-    0 10px 36px rgba(13, 11, 43, 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    0 10px 36px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
   isolation: isolate;
   overflow: hidden;
   transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -98,18 +99,18 @@ h1, h2, h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.18) 0%, transparent 38%);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%);
   pointer-events: none;
   z-index: -1;
 }
 
 .glass-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(47, 107, 255, 0.35);
   box-shadow:
-    0 16px 44px rgba(13, 11, 43, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    0 16px 44px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* Surface claire — devenue légère et plate : pour les formulaires/tableaux intégrés
@@ -117,31 +118,32 @@ h1, h2, h3 {
    présence pour rester lisible sur le fond vert. */
 .glass-card-light {
   position: relative;
-  background: rgba(255, 255, 255, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-top: 1px solid rgba(255, 255, 255, 0.46);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  box-shadow: 0 1px 2px rgba(13, 11, 43, 0.06);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .glass-card-light:hover {
-  background: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.6);
 }
 
-/* Variante "émeraude" — pour les surfaces à mettre en avant (CA, montants clés) */
+/* Variante "accent" — pour les surfaces à mettre en avant (CA, montants clés) :
+   la seule couleur qui "pète" dans toute l'interface, utilisée avec parcimonie. */
 .glass-emerald {
   position: relative;
   background:
-    radial-gradient(120% 140% at 15% 0%, rgba(63, 232, 221, 0.38), transparent 55%),
-    linear-gradient(160deg, rgba(24, 201, 192, 0.22), rgba(68, 51, 199, 0.20));
-  border: 1px solid rgba(63, 232, 221, 0.38);
-  backdrop-filter: blur(32px) saturate(190%);
-  -webkit-backdrop-filter: blur(32px) saturate(190%);
+    radial-gradient(120% 140% at 15% 0%, rgba(47, 107, 255, 0.40), transparent 55%),
+    linear-gradient(160deg, rgba(47, 107, 255, 0.28), rgba(15, 31, 77, 0.35));
+  border: 1px solid rgba(122, 166, 255, 0.45);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
   box-shadow:
-    0 10px 36px rgba(13, 11, 43, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    0 10px 36px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   isolation: isolate;
   overflow: hidden;
   transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease;
@@ -150,7 +152,7 @@ h1, h2, h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, transparent 40%);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%);
   pointer-events: none;
   z-index: -1;
 }
@@ -159,30 +161,30 @@ h1, h2, h3 {
 /* Variante "fumée" — surfaces secondaires, discrètes */
 .glass-smoke {
   position: relative;
-  background: linear-gradient(160deg, rgba(29, 23, 80, 0.42), rgba(29, 23, 80, 0.20));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   border: 1px solid rgba(255, 255, 255, 0.10);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .glass-sidebar {
   position: relative;
-  background: linear-gradient(160deg, rgba(29, 23, 80, 0.56), rgba(29, 23, 80, 0.30));
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(34px) saturate(190%);
-  -webkit-backdrop-filter: blur(34px) saturate(190%);
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.88), rgba(10, 10, 12, 0.68));
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(34px) saturate(150%);
+  -webkit-backdrop-filter: blur(34px) saturate(150%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04);
 }
 
 /* Pilules / boutons compacts en verre */
 .glass-pill {
   position: relative;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .glass-pill:hover {
@@ -202,14 +204,13 @@ h1, h2, h3 {
   }
   /* Boutons pleins (bg-amber-*, bg-forest-*) : légère dilatation + lueur au survol */
   button.bg-amber-500:hover,
-  a.bg-amber-500:hover,
-  button.bg-forest-700:hover,
-  a.bg-forest-700:hover {
-    filter: brightness(1.08);
-    box-shadow: 0 6px 18px rgba(255, 106, 61, 0.35);
+  a.bg-amber-500:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
   button.bg-forest-700:hover, a.bg-forest-700:hover {
-    box-shadow: 0 6px 18px rgba(68, 51, 199, 0.45);
+    filter: brightness(1.08);
+    box-shadow: 0 6px 18px rgba(47, 107, 255, 0.45);
   }
 }
 
@@ -235,45 +236,45 @@ input[type="search"],
 input:not([type]),
 textarea,
 select {
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(68, 51, 199, 0.18);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 0.65rem;
   padding: 0.55rem 0.75rem;
   font-size: 0.875rem;
   color: var(--color-ink);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
-  box-shadow: inset 0 1px 2px rgba(29, 23, 80, 0.04);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
   outline: none;
 }
 
 input::placeholder, textarea::placeholder {
-  color: rgba(19, 17, 28, 0.42);
+  color: rgba(18, 18, 20, 0.42);
 }
 
 input:hover, textarea:hover, select:hover {
-  border-color: rgba(68, 51, 199, 0.32);
+  border-color: rgba(0, 0, 0, 0.26);
 }
 
 input:focus, textarea:focus, select:focus {
   border-color: var(--color-emerald-500);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 0 0 3px rgba(24, 201, 192, 0.24);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.22);
 }
 
 /* Les selects dans un contexte sombre (sidebar, header) restent lisibles */
 .glass-card select, .glass-card input, .glass-card textarea,
 .glass-emerald select, .glass-emerald input, .glass-emerald textarea,
 .glass-sidebar select, .glass-sidebar input {
-  background: rgba(255, 255, 255, 0.78);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234433c7' stroke-width='2'%3E%3Cpath d='M5 7l5 6 5-6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232f6bff' stroke-width='2'%3E%3Cpath d='M5 7l5 6 5-6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.6rem center;
   background-size: 1rem;
@@ -289,7 +290,7 @@ select:disabled, input:disabled, textarea:disabled {
 label {
   font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(19, 17, 28, 0.68);
+  color: rgba(18, 18, 20, 0.68);
 }
 .glass-card label, .glass-emerald label, .glass-sidebar label {
   color: rgba(255, 255, 255, 0.72);
@@ -313,8 +314,8 @@ thead th {
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 .glass-card-light thead th, .bg-white thead th {
-  color: rgba(19, 17, 28, 0.5);
-  border-bottom-color: rgba(68, 51, 199, 0.14);
+  color: rgba(18, 18, 20, 0.5);
+  border-bottom-color: rgba(0, 0, 0, 0.12);
 }
 tbody td {
   padding: 0.65rem 0.9rem;
@@ -327,7 +328,7 @@ tbody tr:hover {
   background: rgba(255, 255, 255, 0.06);
 }
 .glass-card-light tbody tr:hover, .bg-white tbody tr:hover {
-  background: rgba(68, 51, 199, 0.05);
+  background: rgba(47, 107, 255, 0.05);
 }
 
 /* Badges de statut — surface douce + liseré, jamais criard */
@@ -338,15 +339,15 @@ tbody tr:hover {
 /* Scrollbar discrète, cohérente avec l'identité verre */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(63, 232, 221, 0.4) transparent;
+  scrollbar-color: rgba(47, 107, 255, 0.4) transparent;
 }
 *::-webkit-scrollbar { width: 9px; height: 9px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb {
-  background: rgba(63, 232, 221, 0.35);
+  background: rgba(47, 107, 255, 0.35);
   border-radius: 999px;
 }
-*::-webkit-scrollbar-thumb:hover { background: rgba(63, 232, 221, 0.55); }
+*::-webkit-scrollbar-thumb:hover { background: rgba(47, 107, 255, 0.55); }
 
 /* États vides — toujours une direction artistique, jamais un bloc nu */
 .empty-state {
