@@ -265,6 +265,31 @@ CREATE TABLE IF NOT EXISTS agenda_events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_agenda_events_agency_start ON agenda_events(agency_id, start_at);
+
+-- Fiche d'identité de l'agence (checklist d'onboarding + conformité loi Hoguet).
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS logo_url TEXT;
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS siret TEXT;
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS address TEXT;
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS iban TEXT;
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS carte_pro_number TEXT;
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS caisse_garantie TEXT;
+ALTER TABLE agencies ADD COLUMN IF NOT EXISTS plan TEXT NOT NULL DEFAULT 'gratuit';
+
+-- Demandes d'appel de 30 min depuis la version gratuite (levier de closing côté vendeur Myria).
+CREATE TABLE IF NOT EXISTS call_requests (
+  id SERIAL PRIMARY KEY,
+  agency_id INTEGER NOT NULL REFERENCES agencies(id) ON DELETE CASCADE,
+  requested_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  full_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  availability TEXT,
+  message TEXT,
+  status TEXT NOT NULL DEFAULT 'nouveau',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_call_requests_created ON call_requests(created_at DESC);
 `;
 
 let initPromise: Promise<void> | null = null;

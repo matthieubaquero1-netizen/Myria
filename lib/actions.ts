@@ -5,6 +5,7 @@ import { createSession, destroySession, getSession, hashPassword, verifyPassword
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import crypto from "crypto";
+import { isMyriaOwner } from "./rbac";
 
 async function requireAgency() {
   const session = await getSession();
@@ -1004,7 +1005,120 @@ export async function loadDemoData() {
   revalidatePath("/dashboard/proprietaires");
   revalidatePath("/dashboard/locataires");
   revalidatePath("/dashboard/baux");
-  revalidatePath("/transaction");
-  revalidatePath("/transaction/mandats");
   revalidatePath("/dashboard/parametres");
+}
+
+// ---------- FICHE D'IDENTITÉ DE L'AGENCE (onboarding + conformité loi Hoguet) ----------
+
+export async function getAgencyProfile(agencyId: number) {
+  return queryOne<{
+    id: number;
+    name: string;
+    logo_url: string | null;
+    siret: string | null;
+    address: string | null;
+    phone: string | null;
+    iban: string | null;
+    carte_pro_number: string | null;
+    caisse_garantie: string | null;
+    plan: string;
+  }>(
+    `SELECT id, name, logo_url, siret, address, phone, iban, carte_pro_number, caisse_garantie, plan
+     FROM agencies WHERE id = $1`,
+    [agencyId]
+  );
+}
+
+/** Statut de la checklist d'onboarding, calculé sur les vraies données en base (aucune étape fictive). */
+export async function getOnboardingStatus(agencyId: number) {
+  const a = await getAgencyProfile(agencyId);
+  return {
+    plan: a?.plan ?? "gratuit",
+    logo: Boolean(a?.logo_url),
+    identite: Boolean(a?.siret && a?.address && a?.phone && a?.iban),
+    cartePro: Boolean(a?.carte_pro_number && a?.caisse_garantie),
+  };
+}
+
+export async function updateAgencyProfile(formData: FormData) {
+  const session = await requireAgency();
+  if (session.role !== "admin") throw new Error("Réservé au patron de l'agence.");
+
+  const logoUrl = String(formData.get("logoUrl") || "").trim() || null;
+  const siret = String(formData.get("siret") || "").trim() || null;
+  const address = String(formData.get("address") || "").trim() || null;
+  const phone = String(formData.get("phone") || "").trim() || null;
+  const iban = String(formData.get("iban") || "").trim() || null;
+  const cartePro = String(formData.get("cartePro") || "").trim() || null;
+  const caisseGarantie = String(formData.get("caisseGarantie") || "").trim() || null;
+
+  await query(
+    `UPDATE agencies
+     SET logo_url = $2, siret = $3, address = $4, phone = $5, iban = $6, carte_pro_number = $7, caisse_garantie = $8
+     WHERE id = $1`,
+    [session.agencyId, logoUrl, siret, address, phone, iban, cartePro, caisseGarantie]
+  );
+
+  revalidatePath("/dashboard/parametres");
+  revalidatePath("/dashboard/parametres/agence");
+  revalidatePath("/dashboard");
+}
+
+// ---------- DEMANDES D'APPEL DE 30 MIN (closing version gratuite) ----------
+
+export async function createCallRequest(formData: FormData) {
+  const session = await requireAgency();
+
+  const fullName = String(formData.get("fullName") || session.fullName || "").trim();
+  const email = String(formData.get("email") || session.email || "").trim();
+  const phone = String(formData.get("phone") || "").trim() || null;
+  const availability = String(formData.get("availability") || "").trim() || null;
+  const message = String(formData.get("message") || "").trim() || null;
+
+  if (!fullName || !email) throw new Error("Nom et email requis.");
+
+  await query(
+    `INSERT INTO call_requests (agency_id, requested_by, full_name, email, phone, availability, message)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+    [session.agencyId, session.userId, fullName, email, phone, availability, message]
+  );
+
+  revalidatePath("/dashboard/parametres");
+  revalidatePath("/admin/demandes-rdv");
+}
+
+export async function listCallRequests() {
+  const session = await requireAgency();
+  if (!isMyriaOwner(session)) throw new Error("Accès réservé.");
+
+  return query<{
+    id: number;
+    agency_id: number;
+    agency_name: string;
+    full_name: string;
+    email: string;
+    phone: string | null;
+    availability: string | null;
+    message: string | null;
+    status: string;
+    created_at: string;
+  }>(
+    `SELECT cr.id, cr.agency_id, a.name as agency_name, cr.full_name, cr.email, cr.phone,
+            cr.availability, cr.message, cr.status, cr.created_at
+     FROM call_requests cr
+     JOIN agencies a ON a.id = cr.agency_id
+     ORDER BY cr.created_at DESC`
+  );
+}
+
+export async function updateCallRequestStatus(formData: FormData) {
+  const session = await requireAgency();
+  if (!isMyriaOwner(session)) throw new Error("Accès réservé.");
+
+  const id = Number(formData.get("id"));
+  const status = String(formData.get("status") || "nouveau");
+  if (!id) throw new Error("Demande invalide.");
+
+  await query("UPDATE call_requests SET status = $2 WHERE id = $1", [id, status]);
+  revalidatePath("/admin/demandes-rdv");
 }

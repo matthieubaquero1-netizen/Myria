@@ -5,7 +5,12 @@ import { getDemoStatus } from "@/lib/actions";
 import DemoModeSection from "@/components/DemoModeSection";
 
 const SECTIONS = [
-  { title: "Paramètres de l'agence", desc: "Nom, logo, coordonnées, mentions légales.", status: "disponible" },
+  {
+    title: "Paramètres de l'agence",
+    desc: "Logo, SIRET, adresse, IBAN, carte professionnelle et caisse de garantie.",
+    status: "disponible",
+    href: "/dashboard/parametres/agence",
+  },
   {
     title: "Équipe et accès",
     desc: "Inviter des commerciaux (Location, Transaction) et suivre leur CA individuel.",

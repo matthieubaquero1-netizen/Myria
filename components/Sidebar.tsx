@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { POLES, poleForPath, polesForRole } from "@/lib/nav-structure";
 
-export default function Sidebar({ role }: { role?: string }) {
+export default function Sidebar({ role, isOwner }: { role?: string; isOwner?: boolean }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -123,6 +123,19 @@ export default function Sidebar({ role }: { role?: string }) {
           </div>
         ))}
       </nav>
+
+      {isOwner && (
+        <Link
+          href="/dashboard/admin/demandes-rdv"
+          title="Demandes de rendez-vous (vendeur Myria)"
+          className={`mx-3 mb-2 rounded-lg py-2 text-xs text-amber-300 hover:text-amber-200 transition flex items-center gap-2 ${
+            collapsed ? "justify-center" : "px-3"
+          }`}
+        >
+          <span>☎️</span>
+          {!collapsed && <span className="truncate">Demandes de RDV</span>}
+        </Link>
+      )}
 
       <button
         onClick={toggle}

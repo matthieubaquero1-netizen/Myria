@@ -8,10 +8,12 @@ import { logoutAction } from "@/lib/actions";
 export default function AppShell({
   fullName,
   role,
+  isOwner,
   children,
 }: {
   fullName: string;
   role?: string;
+  isOwner?: boolean;
   children: React.ReactNode;
 }) {
   const initials = fullName
@@ -23,7 +25,7 @@ export default function AppShell({
 
   return (
     <div className="min-h-screen app-gradient-bg flex">
-      <Sidebar role={role} />
+      <Sidebar role={role} isOwner={isOwner} />
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="flex items-center gap-3 pl-16 pr-4 md:pl-6 md:pr-6 h-16 shrink-0">
           <Breadcrumb />

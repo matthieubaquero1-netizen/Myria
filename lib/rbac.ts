@@ -43,3 +43,14 @@ export function roleLabel(role: string) {
       return role;
   }
 }
+
+/**
+ * Identifie le vendeur Myria lui-même (Matthieu), tous comptes/agences confondus —
+ * distinct du rôle "admin" qui n'est admin que de SA propre agence cliente.
+ * Sert à limiter l'accès à /dashboard/admin/demandes-rdv (pipeline de closing).
+ */
+const MYRIA_OWNER_EMAIL = process.env.MYRIA_OWNER_EMAIL || "matthieubaquero1@gmail.com";
+
+export function isMyriaOwner(session: Pick<SessionPayload, "email">) {
+  return session.email.toLowerCase() === MYRIA_OWNER_EMAIL.toLowerCase();
+}

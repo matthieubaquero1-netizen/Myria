@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { defaultPathFor } from "@/lib/rbac";
 import AssistantBox from "@/components/AssistantBox";
+import OnboardingChecklist from "@/components/OnboardingChecklist";
 import { GESTION_LOCATION_ROUTES, GESTION_SUGGESTIONS } from "@/lib/assistant-routes";
 
 export default async function DashboardHome() {
@@ -151,6 +152,8 @@ export default async function DashboardHome() {
 
   return (
     <div>
+      <OnboardingChecklist agencyId={agencyId} fullName={session.fullName} email={session.email} />
+
       {/* Hero */}
       <div className="glass-card rounded-3xl p-8 mb-6 flex flex-col md:flex-row items-center justify-between gap-8">
         <div>
